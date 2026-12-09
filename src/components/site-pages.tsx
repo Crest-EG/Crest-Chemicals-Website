@@ -32,7 +32,7 @@ function PageFrame({
       <SiteHeader locale={locale} strings={landingStrings} />
       <main id="main-content" className="site-content-page page-gutter">
         <div className="content-page-heading">
-          <span className="eyebrow"><span className="eyebrow-dot" />{eyebrow}</span>
+          {eyebrow.trim() && <span className="eyebrow">{eyebrow}</span>}
           <h1>{title}</h1>
         </div>
         {children}
@@ -85,7 +85,6 @@ export function AboutPage({
               const descriptions = [copy.supportText, copy.sourcingText, copy.paymentText];
               return (
                 <article className="about-pillar" key={heading}>
-                  <span className="about-pillar-index">0{index + 1}</span>
                   <div>
                     <h2>{heading}</h2>
                     <p>{descriptions[index]}</p>

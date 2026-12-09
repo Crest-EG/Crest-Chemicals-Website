@@ -1,4 +1,4 @@
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Youtube } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import type { LandingStrings } from "../../content/strings/types";
@@ -31,7 +31,7 @@ export function SiteFooter({ locale, strings }: Props) {
               <span className="social-letter">in</span>
             </a>
             <a href={siteConfig.social.youtube} aria-label={strings.footer.socialNames.youtube} target="_blank" rel="noreferrer">
-              <span className="social-play" aria-hidden="true">▶</span>
+              <Youtube className="social-play" aria-hidden="true" />
             </a>
             <a href={siteConfig.social.facebook} aria-label={strings.footer.socialNames.facebook} target="_blank" rel="noreferrer">
               <span className="social-letter">f</span>

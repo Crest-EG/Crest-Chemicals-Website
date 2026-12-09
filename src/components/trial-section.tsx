@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import { Play } from "lucide-react";
 import type { Trial } from "../../content/trials";
 import { products } from "../../content/products";
 import type { Locale } from "../lib/routes";
@@ -118,6 +119,7 @@ function TrialCard({ trial, locale, copy }: Omit<Props, "trials"> & { trial: Tri
             ref={videoRef}
             className="trial-preview"
             src={`/trials/${trial.preview}`}
+            poster={thumbnail ?? undefined}
             muted
             loop
             playsInline
@@ -127,7 +129,7 @@ function TrialCard({ trial, locale, copy }: Omit<Props, "trials"> & { trial: Tri
             onPause={(event) => event.currentTarget.classList.remove("is-playing")}
           />
         )}
-        <span className="trial-play-mark" aria-hidden="true">▶</span>
+        <span className="trial-play-mark" aria-hidden="true"><Play size={22} fill="currentColor" /></span>
       </button>
       <div className="trial-card-copy">
         <span className="trial-crop">{trial.crop[locale]}</span>
