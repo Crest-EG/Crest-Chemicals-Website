@@ -3,14 +3,12 @@ import localFont from "next/font/local";
 import "../globals.css";
 import { siteConfig } from "../../../site.config";
 import { GlobalStructuredData } from "@/components/structured-data";
+import { RouteScrollReset } from "@/components/route-scroll-reset";
 
 const arabic = localFont({
-  src: [
-    { path: "../../../public/fonts/ibm-plex-sans-arabic-400.woff2", weight: "400", style: "normal" },
-    { path: "../../../public/fonts/ibm-plex-sans-arabic-500.woff2", weight: "500", style: "normal" },
-    { path: "../../../public/fonts/ibm-plex-sans-arabic-600.woff2", weight: "600", style: "normal" },
-    { path: "../../../public/fonts/ibm-plex-sans-arabic-700.woff2", weight: "700", style: "normal" },
-  ],
+  src: "../../../public/fonts/Montserrat-Arabic-Regular.woff2",
+  weight: "400",
+  style: "normal",
   variable: "--font-arabic",
   display: "swap",
   preload: false,
@@ -45,8 +43,9 @@ export const metadata: Metadata = {
 
 export default function EnglishLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" dir="ltr" className={`${arabic.variable} ${latin.variable}`}>
-      <body>
+    <html lang="en" dir="ltr" data-scroll-behavior="smooth" className={`${arabic.variable} ${latin.variable}`}>
+      <body id="top">
+        <RouteScrollReset />
         <GlobalStructuredData locale="en" />
         {children}
       </body>

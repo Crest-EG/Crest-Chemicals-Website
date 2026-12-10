@@ -112,7 +112,7 @@ export function AboutPage({
               </div>
             </section>
           )}
-          <Link className="button button-primary about-contact-link" href={localePath(locale, "/contact/")}>
+          <Link className="button button-primary about-contact-link" href={localePath(locale, "/contact/")} scroll={false}>
             {copy.contactLink}
             <Arrow size={18} aria-hidden="true" />
           </Link>

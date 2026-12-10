@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ChevronDown, Menu, X } from "lucide-react";
+import { ChevronDown, Languages } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -14,6 +14,7 @@ import { QuoteDialog } from "./quote-dialog";
 type Props = {
   locale: "ar" | "en";
   strings: LandingStrings;
+  overlay?: boolean;
 };
 
 const categoryOrder: Category[] = [
@@ -30,7 +31,35 @@ const subtypeOrder: PesticideSubtype[] = [
   "herbicides",
 ];
 
-export function SiteHeader({ locale, strings }: Props) {
+function LanguageSwitcher({
+  locale,
+  href,
+  label,
+  onClick,
+}: {
+  locale: "ar" | "en";
+  href: string;
+  label: string;
+  onClick?: () => void;
+}) {
+  const targetLocale = locale === "ar" ? "en" : "ar";
+
+  return (
+    <Link
+      className="language-switch"
+      href={href}
+      lang={targetLocale}
+      aria-label={label}
+      title={label}
+      onClick={onClick}
+    >
+      <Languages className="language-switch-icon" size={18} aria-hidden="true" />
+      <span>{label}</span>
+    </Link>
+  );
+}
+
+export function SiteHeader({ locale, strings, overlay = false }: Props) {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -82,16 +111,13 @@ export function SiteHeader({ locale, strings }: Props) {
   const contactHref = localePath(locale, "/contact/");
 
   return (
-    <header className="site-header" id="top">
+    <header className={`site-header${overlay ? " site-header-overlay" : ""}`}>
       <div className="header-inner">
-        <Link className="brand-lockup" href={homeHref} aria-label={strings.siteName}>
-          <Image src="/brand/crest-mark.svg" alt="" width={44} height={44} priority />
-          <span className="brand-word">
-            <strong>{strings.siteName}</strong>
-          </span>
+        <Link className="brand-lockup" href={homeHref} aria-label={strings.siteName} data-scroll-to-top>
+          <Image src="/brand/crest-horizontal.svg" alt="" width={250} height={100} priority />
         </Link>
         <nav className="desktop-nav" aria-label={strings.nav.navigation}>
-          <Link href={homeHref}>{strings.nav.home}</Link>
+          <Link href={homeHref} data-scroll-to-top>{strings.nav.home}</Link>
           <div
             className="mega-menu-wrap"
             onMouseEnter={scheduleOpen}
@@ -114,6 +140,7 @@ export function SiteHeader({ locale, strings }: Props) {
                   <Link
                     className="mega-all-link"
                     href={productsHref}
+                    data-scroll-to-top
                     onClick={closeMenus}
                   >
                     {strings.nav.products}
@@ -160,16 +187,18 @@ export function SiteHeader({ locale, strings }: Props) {
                             >
                               {label}
                             </Link>
-                            {subtypeProducts.map((product) => (
-                              <Link
-                                className="mega-product-link"
-                                href={productPath(locale, product.id)}
-                                key={product.id}
-                                onClick={closeMenus}
-                              >
-                                {product.name[locale]}
-                              </Link>
-                            ))}
+                            <div className="mega-subtype-products">
+                              {subtypeProducts.map((product) => (
+                                <Link
+                                  className="mega-product-link"
+                                  href={productPath(locale, product.id)}
+                                  key={product.id}
+                                  onClick={closeMenus}
+                                >
+                                  {product.name[locale]}
+                                </Link>
+                              ))}
+                            </div>
                           </section>
                         );
                       })}
@@ -192,13 +221,11 @@ export function SiteHeader({ locale, strings }: Props) {
               </div>
             )}
           </div>
-          <Link href={aboutHref}>{strings.nav.about}</Link>
-          <Link href={contactHref}>{strings.nav.contact}</Link>
+          <Link href={aboutHref} scroll={false}>{strings.nav.about}</Link>
+          <Link href={contactHref} scroll={false}>{strings.nav.contact}</Link>
         </nav>
         <div className="header-actions">
-          <Link className="language-switch" href={switchHref} lang={locale === "ar" ? "en" : "ar"}>
-            {strings.nav.language}
-          </Link>
+          <LanguageSwitcher locale={locale} href={switchHref} label={strings.nav.language} />
           <QuoteDialog locale={locale} strings={strings} triggerClassName="header-quote" />
           <button
             className="mobile-menu-toggle"
@@ -207,13 +234,16 @@ export function SiteHeader({ locale, strings }: Props) {
             aria-expanded={mobileOpen}
             onClick={() => setMobileOpen((open) => !open)}
           >
-            {mobileOpen ? <X size={22} /> : <Menu size={22} />}
+            <span className="mobile-menu-icon" aria-hidden="true">
+              <span />
+              <span />
+            </span>
           </button>
         </div>
       </div>
       {mobileOpen && (
         <nav className="mobile-drawer" aria-label={strings.nav.openMenu}>
-          <Link href={homeHref} onClick={closeMenus}>{strings.nav.home}</Link>
+          <Link href={homeHref} data-scroll-to-top onClick={closeMenus}>{strings.nav.home}</Link>
           <div className="mobile-accordions">
             {categoryOrder.map((category) => {
               const copy = strings.categories.items.find((item) => item.slug === category);
@@ -267,11 +297,9 @@ export function SiteHeader({ locale, strings }: Props) {
               );
             })}
           </div>
-          <Link href={aboutHref} onClick={closeMenus}>{strings.nav.about}</Link>
-          <Link href={contactHref} onClick={closeMenus}>{strings.nav.contact}</Link>
-          <Link href={switchHref} lang={locale === "ar" ? "en" : "ar"} onClick={closeMenus}>
-            {strings.nav.language}
-          </Link>
+          <Link href={aboutHref} scroll={false} onClick={closeMenus}>{strings.nav.about}</Link>
+          <Link href={contactHref} scroll={false} onClick={closeMenus}>{strings.nav.contact}</Link>
+          <LanguageSwitcher locale={locale} href={switchHref} label={strings.nav.language} onClick={closeMenus} />
         </nav>
       )}
     </header>

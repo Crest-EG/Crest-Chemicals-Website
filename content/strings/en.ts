@@ -40,7 +40,9 @@ export const en = {
   },
   hero: {
     eyebrow: "Agricultural inputs",
-    title: "Imported quality,\ncloser to your field.",
+    title: "Imported quality,\ncloser to your field",
+    titleLead: "Imported quality,\ncloser to your ",
+    titleWords: ["field", "crop", "farm"],
     text: "Pesticides, fertilizers, growth regulators and salinity treatments sourced from agencies around the world, with field technical support and a local price.",
     browse: "Explore products",
     quote: "Request a quotation",

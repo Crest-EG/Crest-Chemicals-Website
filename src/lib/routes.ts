@@ -31,6 +31,6 @@ export function categoryPath(
 
 export function localizedPath(locale: Locale, pathname: string) {
   const path = pathname || "/";
-  const unprefixed = locale === "en" ? path.replace(/^\/en(?=\/|$)/, "") || "/" : path;
+  const unprefixed = path.replace(/^\/en(?=\/|$)/, "") || "/";
   return localePath(locale, unprefixed);
 }

@@ -41,6 +41,8 @@ export interface LandingStrings {
   hero: {
     eyebrow: string;
     title: string;
+    titleLead: string;
+    titleWords: string[];
     text: string;
     browse: string;
     quote: string;

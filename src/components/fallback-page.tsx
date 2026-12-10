@@ -24,7 +24,7 @@ export function FallbackPage({ locale, strings, kind, reset }: Props) {
       <main className="fallback-main page-gutter">
         <div className="fallback-content">
           {eyebrow && (
-            <span className="eyebrow"><span className="eyebrow-dot" />{eyebrow}</span>
+            <span className="eyebrow">{eyebrow}</span>
           )}
           <h1>{content.title}</h1>
           <p>{content.text}</p>

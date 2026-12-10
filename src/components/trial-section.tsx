@@ -170,7 +170,7 @@ export function TrialSection({ locale, copy, trials }: Props) {
     <section className="trial-section section-pad" aria-labelledby="trials-heading">
       <div className="page-gutter">
         <div className="section-heading">
-          <span className="eyebrow"><span className="eyebrow-dot" />{copy.eyebrow}</span>
+          <span className="eyebrow">{copy.eyebrow}</span>
           <h2 id="trials-heading">{copy.title}</h2>
         </div>
         <div className="trial-grid">

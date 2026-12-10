@@ -69,7 +69,7 @@ export function CatalogPage({ locale, landingStrings, category, subtype }: Props
               </>
             )}
           </nav>
-          <span className="eyebrow"><span className="eyebrow-dot" />{landingStrings.featured.eyebrow}</span>
+          <span className="eyebrow">{landingStrings.featured.eyebrow}</span>
           <h1 id="catalog-title">{title}</h1>
           <p>{copy.catalog.description}</p>
         </section>
