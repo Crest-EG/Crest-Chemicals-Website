@@ -11,7 +11,8 @@ export const pageStrings = {
       eyebrow: "عن كرست",
       title: "مستلزمات زراعية مستوردة، ودعم قريب من أرضك.",
       intro:
-        "توفر كرست للكيماويات مستلزمات الإنتاج الزراعي والمخصبات والأسمدة والمبيدات من خلال الاستيراد من وكالات حول العالم، تحت علامة كرست وبسعر محلي.",
+        "كرست للكيماويات إحدى الشركات المصرية التي تهدف إلى الاستثمار في المجالات الزراعية من خلال توفير مستلزمات الإنتاج الزراعي والمخصبات والأسمدة والمبيدات، عبر منظومة عمل متكاملة تضم كفاءات إدارية وفنية.",
+      strengthsLabel: "نقاط قوة كرست",
       supportTitle: "دعم فني ميداني",
       supportText:
         "يساند مهندسون زراعيون المزارعين من خلال زيارة المزارع والتواصل حول احتياجات المحصول.",
@@ -20,6 +21,13 @@ export const pageStrings = {
         "تعمل كرست على توفير منتجات مستوردة مع اهتمام بتوافر مستلزمات الإنتاج الزراعي واحتياجات السوق.",
       paymentTitle: "مرونة في السداد",
       paymentText: "يمكن الشراء اليوم والسداد بالتقسيط أو بعد فترة.",
+      visionMissionLabel: "رؤية ورسالة كرست",
+      visionTitle: "رؤيتنا",
+      visionText:
+        "نسعى إلى استقطاب أفضل المنتجات العالمية المتخصصة في المجال الزراعي وأحدث التقنيات والمواد الزراعية الحديثة للإفادة منها في السوق المصري.",
+      missionTitle: "رسالتنا",
+      missionText:
+        "نسعى لأن يكون لنا دور واضح في السوق المصري والعربي، وأن ننمي ونطور أداء أكبر عدد ممكن من المزارع والشركات الزراعية؛ حتى يكون لهم الريادة في مجال أعمالهم ونساعدهم على الحفاظ على استثماراتهم وتنميتها وتحقيق أعلى عائد ممكن لهم.",
       contactLink: "تواصل مع فريق كرست",
       suppliersTitle: "الوكالات والشركاء",
     },
@@ -31,7 +39,6 @@ export const pageStrings = {
       emailLabel: "البريد الإلكتروني",
       addressLabel: "العنوان",
       whatsappLabel: "تواصل عبر واتساب",
-      mapTitle: "موقع كرست في سموحة، الإسكندرية",
       mapButton: "افتح الموقع على خرائط Google",
       formTitle: "أرسل استفسارك",
       faqTitle: "أسئلة شائعة",
@@ -123,7 +130,8 @@ export const pageStrings = {
       eyebrow: "About Crest",
       title: "Imported agricultural inputs, with support close to your field.",
       intro:
-        "Crest Chemicals supplies agricultural inputs, amendments, fertilizers and pesticides imported from agencies around the world, under the Crest brand and at a local price.",
+        "Crest Chemicals is an Egyptian company investing across agricultural fields by supplying agricultural production inputs, amendments, fertilizers and pesticides through an integrated operation supported by experienced administrative and technical teams.",
+      strengthsLabel: "Crest strengths",
       supportTitle: "Field technical support",
       supportText:
         "Agricultural engineers support farmers by visiting farms and discussing crop needs.",
@@ -132,6 +140,13 @@ export const pageStrings = {
         "Crest works to provide imported products while attending to the availability of agricultural inputs and market needs.",
       paymentTitle: "Flexible payment",
       paymentText: "Buy today and pay in installments or after a period.",
+      visionMissionLabel: "Crest vision and mission",
+      visionTitle: "Our vision",
+      visionText:
+        "We strive to attract the best specialised global agricultural products and the latest technologies and modern agricultural materials for the benefit of the Egyptian market.",
+      missionTitle: "Our mission",
+      missionText:
+        "We seek to have a clear role and influence in the Egyptian and Arab markets, developing and improving the performance of as many farms and agricultural companies as possible so they can lead in their field and maintain, grow and realise the strongest possible return on their investments.",
       contactLink: "Contact the Crest team",
       suppliersTitle: "Agencies and partners",
     },
@@ -143,7 +158,6 @@ export const pageStrings = {
       emailLabel: "Email",
       addressLabel: "Address",
       whatsappLabel: "Contact us on WhatsApp",
-      mapTitle: "Crest location in Smouha, Alexandria",
       mapButton: "Open in Google Maps",
       formTitle: "Send an enquiry",
       faqTitle: "Frequently asked questions",

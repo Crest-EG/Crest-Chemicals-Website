@@ -9,7 +9,7 @@ import { ProductPackshot } from "./products/product-packshot";
 type Item = { id: string; name: string; href: string; image: string };
 
 const drift = [
-  [-4, -3], [4, -4], [4, -2], [-4, 3], [4, 3], [-3, 4], [-3, 0],
+  [-18, -14], [16, -17], [18, -10], [-18, 12], [16, 14], [-14, 17], [-12, 0],
 ];
 
 function FloatingProduct({ item, index, progress, reduceMotion }: {
@@ -23,7 +23,6 @@ function FloatingProduct({ item, index, progress, reduceMotion }: {
     <motion.article className={`product-orbit-card product-orbit-card-${index + 1}`} style={reduceMotion ? undefined : { x, y }}>
       <Link className="product-orbit-link" href={item.href}>
         <span className="product-orbit-image"><ProductPackshot src={item.image} name={item.name} sizes="(max-width: 680px) 44vw, 240px" /></span>
-        <span className="product-orbit-caption">{item.name}</span>
       </Link>
     </motion.article>
   );

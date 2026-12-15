@@ -26,14 +26,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { category } = await params;
   if (!categories.includes(category as Category)) notFound();
-  const typedCategory = category as Category;
-  const copy = productStrings.en.catalog;
-  return pageMetadata({
-    locale: "en",
-    path: `/products/category/${typedCategory}/`,
-    title: `${copy.categories[typedCategory]} | Crest Chemicals`,
-    description: copy.categoryDescriptions[typedCategory],
-  });
+  return pageMetadata({ locale: "en", path: `/products/category/${category}/`, title: productStrings.en.catalog.categories[category as Category], description: productStrings.en.catalog.categoryDescriptions[category as Category] });
 }
 
 export default async function EnglishCategoryPage({

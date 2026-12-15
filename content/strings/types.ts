@@ -27,10 +27,8 @@ export interface LandingStrings {
     productPlaceholder: string;
     packSize: string;
     packSizePlaceholder: string;
-    channel: string;
     whatsapp: string;
     emailChannel: string;
-    submit: string;
     close: string;
     consentBeforeLink: string;
     privacyLinkLabel: string;
@@ -41,8 +39,6 @@ export interface LandingStrings {
   hero: {
     eyebrow: string;
     title: string;
-    titleLead: string;
-    titleWords: string[];
     text: string;
     browse: string;
     quote: string;
@@ -60,6 +56,7 @@ export interface LandingStrings {
     eyebrow: string;
     title: string;
     link: string;
+    viewAll: string;
     items: { slug: Category; title: string; description: string }[];
     subtypeLabels: Record<PesticideSubtype, string>;
   };

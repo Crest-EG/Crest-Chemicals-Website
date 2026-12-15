@@ -1,7 +1,15 @@
 "use client";
 
 import Image from "next/image";
-import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScroll } from "motion/react";
+import { ArrowDown } from "lucide-react";
+import {
+  AnimatePresence,
+  motion,
+  useMotionValueEvent,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+} from "motion/react";
 import { useRef, useState } from "react";
 
 type ReasonCopy = {
@@ -10,147 +18,167 @@ type ReasonCopy = {
   items: { number: string; title: string; text: string }[];
 };
 
-const pageImages = [
-  { src: "/images/why-crest/product-availability.png", width: 520, height: 305, className: "why-image-wide" },
-  { src: "/images/why-crest/local-price.png", width: 427, height: 760, className: "why-image-tall why-image-price" },
+const reasonImages = [
+  { src: "/images/why-crest/technical-support-in-the-field.png", width: 507, height: 760 },
+  { src: "/images/why-crest/flexible-payment.png", width: 450, height: 450 },
+  { src: "/images/why-crest/product-availability.png", width: 520, height: 305 },
+  { src: "/images/why-crest/agency-location.jpg", width: 675, height: 1200 },
+  { src: "/images/why-crest/local-price.png", width: 427, height: 760 },
 ];
 
-function WhyCrestScene({
-  items,
-  image,
-  index,
-  isStatic = false,
+function getStoryIndex(progress: number, count: number) {
+  const storyProgress = Math.max(0, Math.min(0.999, (progress - 0.18) / 0.7));
+  return Math.min(count - 1, Math.floor(storyProgress * count));
+}
+
+export function WhyCrestSection({
+  copy,
+  intro,
 }: {
-  items: ReasonCopy["items"];
-  image: (typeof pageImages)[number];
-  index: number;
-  isStatic?: boolean;
+  copy: ReasonCopy;
+  intro: string;
 }) {
-  const reverse = index % 2 === 1;
-  return (
-    <motion.article
-      className={`why-scene${reverse ? " why-scene-reversed" : ""}${isStatic ? " why-scene-static" : ""}`}
-      initial={false}
-      animate={{ opacity: 1 }}
-      // Keep the frame steady while its text and image run their own exits.
-      exit={isStatic ? undefined : { opacity: 1 }}
-      transition={{ duration: isStatic ? 0 : 0.58, ease: "easeOut" }}
-      aria-label={items.map((item) => item.title).join("; ")}
-    >
-      <div className={`why-visual ${image.className}`}>
-        <AnimatePresence mode="wait" initial={false} propagate>
-          <motion.div
-            key={`why-image-${index}`}
-            className="why-image-motion"
-            initial={isStatic ? false : { opacity: 0, scale: 0.96 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={isStatic ? undefined : { opacity: 0, scale: 0.98 }}
-            transition={{ duration: isStatic ? 0 : 0.58, ease: [0.2, 0.75, 0.25, 1] }}
-          >
-            <Image
-              src={image.src}
-              alt=""
-              width={image.width}
-              height={image.height}
-              sizes="(max-width: 760px) 82vw, 46vw"
-              className="why-item-image"
-              preload={index === 0}
-            />
-          </motion.div>
-        </AnimatePresence>
-      </div>
-      <div className="why-scene-copy">
-        <AnimatePresence mode="wait" initial={false} propagate>
-          <motion.div
-            key={`why-copy-${index}`}
-            className="why-reason-list"
-            initial={isStatic ? false : { opacity: 0, y: 34 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={isStatic ? undefined : { opacity: 0, y: -34 }}
-            transition={{ duration: isStatic ? 0 : 0.48, ease: [0.2, 0.75, 0.25, 1] }}
-          >
-            {items.map((item) => (
-              <section className="why-reason" key={item.title}>
-                <p>
-                  <strong>{item.title}:</strong> {item.text}
-                </p>
-              </section>
-            ))}
-          </motion.div>
-        </AnimatePresence>
-      </div>
-    </motion.article>
-  );
-}
-
-function getActiveIndex(progress: number, count: number) {
-  if (progress < 0.12) return -1;
-  return Math.min(count - 1, Math.floor(((progress - 0.12) / 0.83) * count));
-}
-
-export function WhyCrestSection({ copy, intro }: { copy: ReasonCopy; intro: string }) {
-  const sectionRef = useRef<HTMLElement>(null);
+  const storyRef = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({
-    target: sectionRef,
+    target: storyRef,
     offset: ["start start", "end end"],
   });
-  const pages = [copy.items.slice(0, 3), copy.items.slice(3)].filter((items) => items.length > 0);
-  const [activeIndex, setActiveIndex] = useState(() => getActiveIndex(scrollYProgress.get(), pages.length));
+  const items = copy.items;
+  const initialProgress = scrollYProgress.get();
+  const [activeIndex, setActiveIndex] = useState(() => getStoryIndex(initialProgress, items.length));
+  const [revealedCount, setRevealedCount] = useState(() => initialProgress < 0.18
+    ? 0
+    : Math.min(items.length, Math.floor(((initialProgress - 0.18) / 0.7) * items.length) + 1));
+  const [storyStarted, setStoryStarted] = useState(initialProgress >= 0.18);
   const reduceMotion = useReducedMotion();
+  const activeItem = items[activeIndex];
+  const activeImage = reasonImages[activeIndex] ?? reasonImages[0];
+  const introOpacity = useTransform(scrollYProgress, [0, 0.06, 0.2], [1, 1, 0]);
+  const introY = useTransform(scrollYProgress, [0, 0.2], [0, -64]);
+  const visualOpacity = useTransform(scrollYProgress, [0.84, 1], [1, 0.55]);
+  const visualScale = useTransform(scrollYProgress, [0.84, 1], [1, 1.055]);
+  const connectorProgress = useTransform(scrollYProgress, [0.18, 0.88], [0, 1]);
 
-  useMotionValueEvent(scrollYProgress, "change", (progress) => {
-    setActiveIndex(getActiveIndex(progress, pages.length));
+  useMotionValueEvent(scrollYProgress, "change", (value) => {
+    const nextIndex = getStoryIndex(value, items.length);
+    const nextRevealedCount = value < 0.18
+      ? 0
+      : Math.min(items.length, Math.floor(((value - 0.18) / 0.7) * items.length) + 1);
+    const nextStoryStarted = value >= 0.18;
+
+    setActiveIndex((current) => current === nextIndex ? current : nextIndex);
+    setRevealedCount((current) => current === nextRevealedCount ? current : nextRevealedCount);
+    setStoryStarted((current) => current === nextStoryStarted ? current : nextStoryStarted);
   });
 
   return (
-    <section
-      ref={sectionRef}
-      className="why-section"
-      id="why"
-      aria-label={copy.eyebrow}
-      style={{ height: `${160 + pages.length * 80}svh` }}
-    >
-      <div className="why-pin">
-        <span className="eyebrow eyebrow-light why-kicker">{copy.eyebrow}</span>
-        <div className={`why-content-stage${reduceMotion ? " why-content-stage-static" : ""}`}>
-          {reduceMotion ? (
-            <>
-              <header className="why-intro why-intro-static">
-                <h2 id="why-title">{copy.title}</h2>
+    <>
+      <section
+        ref={storyRef}
+        className="why-story-track"
+        id="why"
+        aria-label={copy.eyebrow}
+        style={{ height: `${reduceMotion ? 100 : 380}svh` }}
+      >
+        <div className="why-story-scene">
+          <span className="eyebrow eyebrow-light why-story-kicker">{copy.eyebrow}</span>
+          <div className="why-story-layout">
+            <div className="why-story-copy">
+              <motion.div
+                className="why-story-intro"
+                style={reduceMotion ? undefined : { opacity: introOpacity, y: introY }}
+              >
+                <h2>{copy.title}</h2>
                 <p>{intro}</p>
-              </header>
-              {pages.map((items, index) => {
-                const image = pageImages[index];
-                return image ? (
-                  <WhyCrestScene key={index} items={items} image={image} index={index} isStatic />
-                ) : null;
-              })}
-            </>
-          ) : (
-            <AnimatePresence mode="wait" initial={false}>
-              {activeIndex < 0 ? (
-                <motion.header
-                  key="why-intro"
-                  className="why-intro"
-                  initial={{ opacity: 0, y: 16 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -24 }}
-                  transition={{ duration: 0.32, ease: "easeOut" }}
-                >
-                  <h2 id="why-title">{copy.title}</h2>
-                  <p>{intro}</p>
-                </motion.header>
-              ) : (() => {
-                const items = pages[activeIndex];
-                const image = pageImages[activeIndex];
-                return items && image ? (
-                  <WhyCrestScene key={`why-scene-${activeIndex}`} items={items} image={image} index={activeIndex} />
-                ) : null;
-              })()}
-            </AnimatePresence>
-          )}
+                <span className="why-scroll-cue" aria-hidden="true">
+                  <ArrowDown size={17} strokeWidth={1.7} />
+                </span>
+              </motion.div>
+
+              {!reduceMotion && (
+                <div className="why-active-copy" aria-live="polite" aria-atomic="true">
+                  <AnimatePresence mode="wait" initial={false}>
+                    {storyStarted && activeItem && (
+                      <motion.div
+                        key={activeItem.title}
+                        initial={{ opacity: 0, y: 28 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -28 }}
+                        transition={{ duration: 0.42, ease: [0.2, 0.75, 0.25, 1] }}
+                      >
+                        <span className="why-active-label">{copy.eyebrow}</span>
+                        <h3>{activeItem.title}</h3>
+                        <p>{activeItem.text}</p>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              )}
+            </div>
+
+            <div className="why-story-media-column">
+              <motion.figure
+                className="why-story-visual"
+                style={reduceMotion ? undefined : { opacity: visualOpacity, scale: visualScale }}
+              >
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.div
+                    key={activeImage.src}
+                    className="why-story-image-motion"
+                    initial={reduceMotion ? false : { opacity: 0, scale: 0.97 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={reduceMotion ? undefined : { opacity: 0 }}
+                    transition={{ duration: reduceMotion ? 0 : 0.48, ease: [0.2, 0.75, 0.25, 1] }}
+                  >
+                    <Image
+                      src={activeImage.src}
+                      width={activeImage.width}
+                      height={activeImage.height}
+                      alt={activeItem?.title ?? copy.eyebrow}
+                      sizes="(max-width: 760px) 88vw, 52vw"
+                      className="why-story-image"
+                      preload={activeIndex === 0}
+                    />
+                  </motion.div>
+                </AnimatePresence>
+                {!reduceMotion && items.length > 1 && (
+                  <svg className="why-story-connectors" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                    <motion.path
+                      d="M12 30 C25 24 27 49 41 43 S58 26 67 46 S79 73 91 67"
+                      pathLength={1}
+                      style={{ pathLength: connectorProgress }}
+                    />
+                  </svg>
+                )}
+                {!reduceMotion && (
+                  <div className="why-story-points" aria-hidden="true">
+                    {items.map((item, index) => (
+                      <motion.span
+                        key={item.title}
+                        className={`why-story-point why-story-point-${index + 1}${index < revealedCount ? " is-revealed" : ""}${index === activeIndex && storyStarted ? " is-active" : ""}`}
+                        initial={false}
+                        animate={index < revealedCount ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.7 }}
+                        transition={{ duration: 0.3, ease: "easeOut" }}
+                      >
+                        <i />
+                        <span>{item.title}</span>
+                      </motion.span>
+                    ))}
+                  </div>
+                )}
+              </motion.figure>
+            </div>
+
+            <div className="why-static-reasons">
+              {items.map((item) => (
+                <p key={item.title}>
+                  <strong>{item.title}.</strong> {item.text}
+                </p>
+              ))}
+            </div>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </>
   );
 }

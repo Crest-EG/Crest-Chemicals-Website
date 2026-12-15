@@ -14,9 +14,9 @@ const entries = [
   ["011", "pesticides", "fungicides", "فينكسد", "FINEXD"],
   ["012", "pesticides", "fungicides", "فاريان", "VARIAN"],
   ["013", "pesticides", "fungicides", "ماكسزول", "MAXZOL"],
-  ["014", "pesticides", "fungicides", "فيرجينتر", "VIRGINTR"],
+  ["014", "pesticides", "fungicides", "فيرجينتر", "VERGENTER"],
   ["015", "pesticides", "fungicides", "ديمجرو", "DIMGRO"],
-  ["016", "pesticides", "fungicides", "سوفاير", "SOFAIR"],
+  ["016", "pesticides", "fungicides", "سوفاير", "SOVAIR"],
   ["017", "pesticides", "fungicides", "برفاتي", "BRAVATY"],
   ["018", "pesticides", "fungicides", "بروكرست", "PROCREST"],
   ["019", "pesticides", "insecticides", "بينومكت", "BINOMECT"],
@@ -73,12 +73,1250 @@ const entries = [
 
 const featuredIds = new Set(["001", "004", "019", "037", "050", "067"]);
 const verifiedProductDetails = {
+  "001": {
+    typeLabel: { ar: "مبيد نيماتودي", en: "Nematicide" },
+    summary: {
+      ar: "مبيد نيماتودي جهازي وبالملامسة، يحتوي على أوكساميل ويكافح نيماتودا تعقد الجذور وتقرحها والتدهور البطيء.",
+      en: "A systemic and contact nematicide containing oxamyl, for root-knot, root-lesion and slow-decline nematodes.",
+    },
+    composition: [{ ingredient: { ar: "أوكساميل", en: "Oxamyl" }, amount: "240 g/L" }],
+    formulation: "SL 24%",
+    properties: {
+      ar: "مبيد جهازي كامل، يعمل بالملامسة ويمتصه النبات من الجذور وينتقل خلال العصارة. يكافح نيماتودا تعقد الجذور وتقرحها والتدهور البطيء ونيماتودا الحويصلات والتقصف.",
+      en: "A fully systemic contact nematicide absorbed through roots and transported in the plant sap. The catalogue lists root-knot, root-lesion, slow-decline, cyst and stubby-root nematodes among its targets.",
+    },
+    modeOfAction: {
+      ar: "يؤثر على نقل الإشارات العصبية ويثبط إنزيم أستيل كولين إستريز، ما يؤدي إلى الشلل وموت الآفة.",
+      en: "It disrupts nerve-signal transmission by inhibiting acetylcholinesterase, leading to paralysis and pest death.",
+    },
+    advantages: [
+      { ar: "يذوب في الماء لتسهيل توزيعه المتجانس في التربة أو على الأوراق عند الرش.", en: "Water-soluble formulation supports even distribution in soil or on foliage when sprayed." },
+      { ar: "يكافح كذلك بعض الحشرات الثاقبة الماصة مثل المن والتربس والجاسيد والبق الدقيقي.", en: "Also controls some sucking pests, including aphids, thrips, leafhoppers and mealybugs." },
+    ],
+    usageMinistry: [
+      { crop: { ar: "الخضروات", en: "Vegetables" }, target: { ar: "نيماتودا تعقد الجذور", en: "Root-knot nematodes" }, rate: { ar: "2–3 لتر / فدان", en: "2–3 L / feddan" } },
+      { crop: { ar: "المحاصيل الحقلية", en: "Field crops" }, target: { ar: "نيماتودا تعقد الجذور", en: "Root-knot nematodes" }, rate: { ar: "2–3 لتر / فدان", en: "2–3 L / feddan" } },
+      { crop: { ar: "الخضروات", en: "Vegetables" }, target: { ar: "نيماتودا تقرح الجذور", en: "Root-lesion nematodes" }, rate: { ar: "2–3 لتر / فدان", en: "2–3 L / feddan" } },
+      { crop: { ar: "المحاصيل الحقلية", en: "Field crops" }, target: { ar: "نيماتودا الحويصلات", en: "Cyst nematodes" }, rate: { ar: "2–3 لتر / فدان", en: "2–3 L / feddan" } },
+      { crop: { ar: "الفاكهة", en: "Fruit crops" }, target: { ar: "نيماتودا تقرح الجذور", en: "Root-lesion nematodes" }, rate: { ar: "2–3 لتر / فدان", en: "2–3 L / feddan" } },
+      { crop: { ar: "الخضروات", en: "Vegetables" }, target: { ar: "نيماتودا تقصف الجذور", en: "Stubby-root nematodes" }, rate: { ar: "2–3 لتر / فدان", en: "2–3 L / feddan" } },
+      { crop: { ar: "الفاكهة", en: "Fruit crops" }, target: { ar: "نيماتودا تعقد الجذور", en: "Root-knot nematodes" }, rate: { ar: "2–3 لتر / فدان", en: "2–3 L / feddan" } },
+      { crop: { ar: "الموالح", en: "Citrus" }, target: { ar: "نيماتودا التدهور البطيء", en: "Slow-decline nematodes" }, rate: { ar: "2–3 لتر / فدان", en: "2–3 L / feddan" } },
+    ],
+    variants: [{ size: "5 L" }],
+    origin: { ar: "جمهورية الدومينيكان", en: "Dominican Republic" },
+  },
+  "002": {
+    typeLabel: { ar: "مبيد نيماتودي", en: "Nematicide" },
+    summary: {
+      ar: "مبيد نيماتودي جهازي وبالملامسة يحتوي على فيناميفوس، ويكافح أنواعًا متعددة من النيماتودا وبعض الحشرات والأكاروسات.",
+      en: "A systemic and contact nematicide containing fenamiphos, for several nematodes as well as some insects and mites.",
+    },
+    composition: [{ ingredient: { ar: "فيناميفوس", en: "Fenamiphos" }, amount: "400 g/L" }],
+    formulation: "EC 40%",
+    origin: { ar: "تركيا", en: "Türkiye" },
+    variants: [{ size: "5 L" }],
+    properties: {
+      ar: "مبيد نيماتودي جهازي يمتصه النبات عبر الجذور وينتقل مع العصارة، ويؤثر بالملامسة على الآفات المتحركة في التربة. يكافح النيماتودا الداخلية والخارجية وبعض الحشرات الثاقبة الماصة والأكاروسات.",
+      en: "A systemic nematicide absorbed through roots and transported in plant sap, also acting by contact on mobile soil pests. Controls endoparasitic and ectoparasitic nematodes as well as some sucking insects and mites.",
+    },
+    modeOfAction: {
+      ar: "يثبط إنزيم أستيل كولين إستريز في الجهاز العصبي للنيماتودا، فيسبب اضطراب الإشارات العصبية والشلل.",
+      en: "Inhibits acetylcholinesterase in the nematode nervous system, disrupting nerve signals and causing paralysis.",
+    },
+    advantages: [
+      { ar: "ممتد المفعول ويوفر فترة حماية طويلة نسبيًا، كما يتحمل مدى واسعًا من درجات الحرارة.", en: "Provides relatively long-lasting protection and tolerates a wide temperature range." },
+    ],
+    usageMinistry: [
+      { crop: { ar: "العنب", en: "Grapes" }, target: { ar: "نيماتودا تعقد الجذور", en: "Root-knot nematodes" }, rate: { ar: "3 لتر / فدان", en: "3 L / feddan" }, phi: { ar: "60 يومًا", en: "60 days" } },
+    ],
+    usageGlobal: [
+      { crop: { ar: "الموالح", en: "Citrus" }, target: { ar: "نيماتودا التدهور البطيء", en: "Slow-decline nematodes" }, rate: { ar: "2–2.5 لتر / فدان", en: "2–2.5 L / feddan" } },
+      { crop: { ar: "الموالح", en: "Citrus" }, target: { ar: "نيماتودا تعقد الجذور", en: "Root-knot nematodes" }, rate: { ar: "2–2.5 لتر / فدان", en: "2–2.5 L / feddan" } },
+      { crop: { ar: "الخضر والطماطم والبطاطس", en: "Vegetables, tomatoes and potatoes" }, target: { ar: "نيماتودا تعقد الجذور", en: "Root-knot nematodes" }, rate: { ar: "2–3 لتر / فدان", en: "2–3 L / feddan" } },
+      { crop: { ar: "المحاصيل الحقلية والفول السوداني", en: "Field crops and peanuts" }, target: { ar: "نيماتودا تقرح الجذور", en: "Root-lesion nematodes" }, rate: { ar: "2–2.5 لتر / فدان", en: "2–2.5 L / feddan" } },
+    ],
+  },
+  "003": {
+    typeLabel: { ar: "مبيد نيماتودي", en: "Nematicide" },
+    summary: {
+      ar: "مبيد نيماتودي بالملامسة لمعاملة التربة وحماية منطقة الجذور من النيماتودا وبعض حشرات التربة.",
+      en: "A contact nematicide for soil treatment and protection of the root zone against nematodes and some soil insects.",
+    },
+    composition: [{ ingredient: { ar: "إيثوبروفوس", en: "Ethoprophos" }, amount: "200 g/L" }],
+    formulation: "EC 20%",
+    origin: { ar: "تركيا", en: "Türkiye" },
+    variants: [{ size: "5 L" }],
+    properties: {
+      ar: "مبيد بالملامسة غير جهازي، يعمل في التربة بتأثير إبادي وقائي وعلاجي لحماية منطقة الجذور من النيماتودا وحشرات التربة.",
+      en: "A non-systemic contact nematicide with preventive and curative soil activity that protects the root zone against nematodes and soil insects.",
+    },
+    modeOfAction: {
+      ar: "يؤثر بالملامسة على الجهاز العصبي للآفات المستهدفة.",
+      en: "It acts by contact on the nervous system of the target pests.",
+    },
+    advantages: [
+      { ar: "ينتشر في المنطقة المحيطة بالجذور للمساعدة على حمايتها.", en: "Spreads around the root zone to help protect roots." },
+      { ar: "يؤثر كذلك على بعض حشرات التربة مثل الديدان السلكية.", en: "Also acts on some soil insects, including wireworms." },
+    ],
+    usageMinistry: [
+      { crop: { ar: "الجزر", en: "Carrots" }, target: { ar: "نيماتودا تعقد الجذور", en: "Root-knot nematodes" }, rate: { ar: "2–3 لتر / فدان", en: "2–3 L / feddan" }, phi: { ar: "60 يومًا", en: "60 days" } },
+    ],
+    usageGlobal: [
+      { crop: { ar: "البطاطس", en: "Potatoes" }, target: { ar: "نيماتودا تعقد الجذور", en: "Root-knot nematodes" }, rate: { ar: "2–3 لتر / فدان", en: "2–3 L / feddan" } },
+      { crop: { ar: "البطاطس", en: "Potatoes" }, target: { ar: "نيماتودا الحويصلات", en: "Cyst nematodes" }, rate: { ar: "2–3 لتر / فدان", en: "2–3 L / feddan" } },
+      { crop: { ar: "الطماطم والخضروات", en: "Tomatoes and vegetables" }, target: { ar: "نيماتودا تعقد الجذور", en: "Root-knot nematodes" }, rate: { ar: "2–3 لتر / فدان", en: "2–3 L / feddan" } },
+      { crop: { ar: "الموز", en: "Bananas" }, target: { ar: "نيماتودا تعقد الجذور وتقرحها", en: "Root-knot and root-lesion nematodes" }, rate: { ar: "2–3 لتر / فدان", en: "2–3 L / feddan" } },
+      { crop: { ar: "أشجار الفاكهة والموالح", en: "Fruit trees and citrus" }, target: { ar: "نيماتودا التدهور البطيء وتعقد الجذور", en: "Slow-decline and root-knot nematodes" }, rate: { ar: "2–3 لتر / فدان", en: "2–3 L / feddan" } },
+      { crop: { ar: "المحاصيل الحقلية", en: "Field crops" }, target: { ar: "نيماتودا تقصف الجذور", en: "Stubby-root nematodes" }, rate: { ar: "2–3 لتر / فدان", en: "2–3 L / feddan" } },
+    ],
+  },
+  "004": {
+    typeLabel: { ar: "مبيد فطري", en: "Fungicide" },
+    summary: {
+      ar: "مبيد فطري وقائي وعلاجي سريع الامتصاص لمكافحة البياض الزغبي والندوة المتأخرة.",
+      en: "A fast-absorbing preventive and curative fungicide for downy mildew and late blight.",
+    },
+    composition: [{ ingredient: { ar: "سيموكسانيل", en: "Cymoxanil" }, amount: "500 g/kg" }],
+    formulation: "WP 50%",
+    origin: { ar: "تركيا", en: "Türkiye" },
+    properties: {
+      ar: "مبيد فطري جهازي موضعي سريع الامتصاص والانتشار لمكافحة البياض الزغبي والندوة المتأخرة على العنب والبطاطس والقرعيات.",
+      en: "A fast-absorbing, locally systemic fungicide for downy mildew and late blight in grapes, potatoes and cucurbits.",
+    },
+    advantages: [
+      { ar: "ينتقل سريعًا في أنسجة النبات ولا يتأثر بسقوط الأمطار بعد الرش.", en: "Moves quickly through plant tissues and is not washed off by rain after spraying." },
+      { ar: "منخفض السمية وآمن على البيئة والأعداء الحيوية، ومناسب للمحاصيل التصديرية.", en: "Low toxicity, safer for the environment and beneficial organisms, and suitable for export crops." },
+    ],
+    usageMinistry: [
+      { crop: { ar: "الخيار", en: "Cucumber" }, target: { ar: "البياض الزغبي", en: "Downy mildew" }, rate: { ar: "50 جم / 100 لتر ماء", en: "50 g / 100 L water" }, phi: { ar: "7 أيام", en: "7 days" } },
+    ],
+  },
+  "005": {
+    typeLabel: { ar: "مبيد فطري", en: "Fungicide" },
+    summary: {
+      ar: "مبيد فطري للوقاية من أعفان الثمار، ومنها العفن الرمادي، على عدد من المحاصيل.",
+      en: "A fungicide for preventing fruit rots, including grey mould, in a range of crops.",
+    },
+    composition: [{ ingredient: { ar: "بيريميثانيل", en: "Pyrimethanil" }, amount: "800 g/kg" }],
+    formulation: "WG 80%",
+    origin: { ar: "الصين", en: "China" },
+    properties: {
+      ar: "مبيد فطري متخصص للوقاية من أعفان الثمار، خاصة العفن الرمادي الناتج عن فطر البوترايتس.",
+      en: "A specialist fungicide for preventing fruit rots, particularly grey mould caused by Botrytis." ,
+    },
+    modeOfAction: {
+      ar: "يعمل بالملامسة ويثبط تكوين البروتينات والأحماض الأمينية في الخلايا الفطرية.",
+      en: "Acts by contact and inhibits protein and amino-acid formation in fungal cells.",
+    },
+    advantages: [
+      { ar: "للوقاية والعلاج من العفن الرمادي على محاصيل متعددة.", en: "For prevention and treatment of grey mould in multiple crops." },
+      { ar: "مناسب لمحاصيل التصدير وفق ما يورده الكتالوج.", en: "Suitable for export crops as stated in the catalogue." },
+    ],
+    usageMinistry: [
+      { crop: { ar: "العنب", en: "Grapes" }, target: { ar: "أعفان الثمار", en: "Fruit rots" }, rate: { ar: "75 جم / 100 لتر ماء", en: "75 g / 100 L water" }, phi: { ar: "10 أيام", en: "10 days" } },
+    ],
+    usageGlobal: [
+      { crop: { ar: "الطماطم", en: "Tomatoes" }, target: { ar: "أعفان الثمار", en: "Fruit rots" }, rate: { ar: "75 جم / 100 لتر ماء", en: "75 g / 100 L water" } },
+      { crop: { ar: "الخوخ", en: "Peaches" }, target: { ar: "العفن الرمادي", en: "Grey mould" }, rate: { ar: "75 جم / 100 لتر ماء", en: "75 g / 100 L water" } },
+      { crop: { ar: "الفراولة", en: "Strawberries" }, target: { ar: "أعفان الثمار", en: "Fruit rots" }, rate: { ar: "75 جم / 100 لتر ماء", en: "75 g / 100 L water" } },
+    ],
+  },
+  "006": {
+    typeLabel: { ar: "مبيد فطري", en: "Fungicide" },
+    summary: {
+      ar: "مبيد فطري جهازي وقائي وعلاجي يحتوي على بروبيكونازول.",
+      en: "A systemic preventive and curative fungicide containing propiconazole.",
+    },
+    composition: [{ ingredient: { ar: "بروبيكونازول", en: "Propiconazole" }, amount: "250 g/L" }],
+    formulation: "EC 25%",
+    origin: { ar: "الصين", en: "China" },
+    properties: {
+      ar: "مبيد فطري جهازي وقائي وعلاجي، يمتص عبر الأوراق والسيقان وينتقل داخل العصارة النباتية.",
+      en: "A systemic preventive and curative fungicide absorbed through leaves and stems and transported in the plant sap.",
+    },
+    modeOfAction: {
+      ar: "يثبط التخليق الحيوي للإرغوستيرول الضروري لبناء أغشية الفطريات، فيوقف نمو الميسيليوم وتكوين الجراثيم.",
+      en: "Inhibits biosynthesis of ergosterol, needed for fungal cell membranes, stopping mycelial growth and spore formation.",
+    },
+    advantages: [
+      { ar: "يوفر حماية للنموات الحديثة، ويقاوم الغسيل بمياه الأمطار بعد فترة قصيرة من الرش.", en: "Protects new growth and resists rain wash-off after a short period following application." },
+    ],
+    usageMinistry: [
+      { crop: { ar: "المانجو", en: "Mango" }, target: { ar: "البياض الدقيقي", en: "Powdery mildew" }, rate: { ar: "15 سم³ / 100 لتر ماء", en: "15 mL / 100 L water" }, phi: { ar: "90 يومًا", en: "90 days" } },
+    ],
+    usageGlobal: [
+      { crop: { ar: "القمح", en: "Wheat" }, target: { ar: "الصدأ الأصفر", en: "Yellow rust" }, rate: { ar: "25 سم³ / 100 لتر ماء", en: "25 mL / 100 L water" } },
+      { crop: { ar: "محاصيل حقلية وخضروات", en: "Field crops and vegetables" }, target: { ar: "الأصداء والتبقعات والندوة البدرية", en: "Rusts, leaf spots and early blight" }, rate: { ar: "100 سم³ / 100 لتر ماء", en: "100 mL / 100 L water" } },
+    ],
+  },
+  "007": {
+    typeLabel: { ar: "مبيد فطري", en: "Fungicide" },
+    summary: {
+      ar: "مبيد فطري لمكافحة أعفان الجذور والتصمغات والبياض الزغبي والندوة المتأخرة.",
+      en: "A fungicide for root rots and gummosis, as well as downy mildew and late blight.",
+    },
+    composition: [{ ingredient: { ar: "فوسيتيل ألومنيوم", en: "Fosetyl-aluminium" }, amount: "900 g/kg" }],
+    formulation: "SP 90%",
+    origin: { ar: "الصين", en: "China" },
+    properties: {
+      ar: "مبيد فطري وقائي وعلاجي جهازي كامل لمكافحة أعفان الجذور والتصمغات والبياض الزغبي والندوة المتأخرة.",
+      en: "A fully systemic preventive and curative fungicide for root rots, gummosis, downy mildew and late blight.",
+    },
+    modeOfAction: {
+      ar: "ينتقل في الخشب واللحاء ويثبط تكوين الفوسفوليبيدات في جدار الخلية الفطرية.",
+      en: "Moves through both xylem and phloem and inhibits phospholipid synthesis in fungal cell walls.",
+    },
+    advantages: [
+      { ar: "واسع المدى، ويمكن استخدامه حقنًا مع الري أو رشًا على المجموع الخضري.", en: "Broad-spectrum and can be applied through irrigation or sprayed on foliage." },
+      { ar: "آمن على البيئة والأعداء الحيوية.", en: "Safe for the environment and beneficial organisms." },
+    ],
+    usageMinistry: [
+      { crop: { ar: "الموالح", en: "Citrus" }, target: { ar: "التصمغ", en: "Gummosis" }, rate: { ar: "900 جم / فدان حقنًا مع مياه الري", en: "900 g / feddan through irrigation" }, phi: { ar: "60 يومًا", en: "60 days" } },
+    ],
+  },
   "008": {
     typeLabel: { ar: "مبيد فطري", en: "Fungicide" },
+    summary: {
+      ar: "مبيد كبريت ميكروني للوقاية من البياض الدقيقي والجرب، ومذكور بالكتالوج للاستخدام على محاصيل منها العنب والقرعيات والمانجو.",
+      en: "A micronized sulphur fungicide for powdery mildew and scab; the catalogue lists crops including grapes, cucurbits and mango.",
+    },
+    composition: [{ ingredient: { ar: "كبريت ميكروني", en: "Micronized sulphur" }, amount: "800 g/kg" }],
     formulation: "WDG 80%",
-    variants: [{ size: "10 kg" }],
     origin: { ar: "الهند", en: "India" },
-    pack: "bag",
+    properties: {
+      ar: "مبيد كبريت ميكروني للوقاية من البياض الدقيقي والجرب، ويمد النبات بالكبريت. يعمل بالملامسة ويساعد على الحد من الأكاروسات.",
+      en: "A micronized sulphur fungicide for powdery mildew and scab that also supplies sulphur. It acts by contact and helps suppress mites.",
+    },
+    advantages: [
+      { ar: "آمن على الأعداء الحيوية ومناسب لبرامج المكافحة المتكاملة والمحاصيل التصديرية.", en: "Safe for beneficial organisms and suitable for integrated pest management and export crops." },
+    ],
+    modeOfAction: {
+      ar: "يؤثر بالملامسة ويسبب ترسيب محتويات الخلية الفطرية.",
+      en: "Acts by contact and causes fungal cell contents to precipitate.",
+    },
+    mixingCompatibility: {
+      ar: "لا يقبل الخلط مع الزيوت المعدنية.",
+      en: "Do not mix with mineral oils.",
+    },
+    usageMinistry: [
+      { crop: { ar: "الشمام", en: "Melon" }, target: { ar: "البياض الدقيقي", en: "Powdery mildew" }, rate: { ar: "250 جم / 100 لتر ماء", en: "250 g / 100 L water" }, phi: { ar: "5 أيام", en: "5 days" } },
+    ],
+    usageGlobal: [
+      { crop: { ar: "العنب", en: "Grapes" }, target: { ar: "البياض الدقيقي", en: "Powdery mildew" }, rate: { ar: "250 جم / 100 لتر ماء", en: "250 g / 100 L water" } },
+      { crop: { ar: "القرعيات", en: "Cucurbits" }, target: { ar: "الأكاروسات", en: "Mites" }, rate: { ar: "200–300 جم / 100 لتر ماء", en: "200–300 g / 100 L water" } },
+      { crop: { ar: "المانجو", en: "Mango" }, target: { ar: "البياض الدقيقي", en: "Powdery mildew" }, rate: { ar: "250 جم / 100 لتر ماء", en: "250 g / 100 L water" } },
+    ],
+  },
+  "009": {
+    typeLabel: { ar: "مبيد فطري", en: "Fungicide" },
+    summary: {
+      ar: "مبيد فطري جهازي واسع المدى لمكافحة البياض الدقيقي وأعفان الثمار وبعض أمراض التربة.",
+      en: "A broad-spectrum systemic fungicide for powdery mildew, fruit rots and some soil-borne diseases.",
+    },
+    composition: [{ ingredient: { ar: "ثيوفانات ميثيل", en: "Thiophanate-methyl" }, amount: "700 g/kg" }],
+    formulation: "WP 70%",
+    origin: { ar: "الصين", en: "China" },
+    properties: {
+      ar: "مبيد فطري جهازي واسع المدى لمكافحة البياض الدقيقي والتبقعات وأعفان الثمار وبعض أمراض التربة مثل الفيوزاريوم والفيرتيسيليوم.",
+      en: "A broad-spectrum systemic fungicide for powdery mildew, leaf spots, fruit rots and some soil diseases, including Fusarium and Verticillium.",
+    },
+    modeOfAction: {
+      ar: "يمتصه النبات عبر الأوراق والجذور وينتقل في العصارة. يوقف الانقسام الميتوزي للخلايا الفطرية ويثبط تكوين الخيوط المغزلية.",
+      en: "Absorbed through leaves and roots and transported in the plant sap. It stops fungal cell mitosis and inhibits spindle formation.",
+    },
+    advantages: [
+      { ar: "يمكن استخدامه حقنًا مع مياه الري لمكافحة بعض أمراض التربة.", en: "Can be applied through irrigation against some soil diseases." },
+      { ar: "آمن على الأعداء الحيوية والمفترسات.", en: "Safe for beneficial organisms and predators." },
+    ],
+    mixingCompatibility: {
+      ar: "يقبل الخلط مع معظم المبيدات والأسمدة الشائعة، مع إجراء تجربة خلط أولًا.",
+      en: "Compatible with most commonly used pesticides and fertilizers; perform a jar test first.",
+    },
+    usageMinistry: [
+      { crop: { ar: "التفاح", en: "Apples" }, target: { ar: "الجرب", en: "Scab" }, rate: { ar: "65 جم / 100 لتر ماء", en: "65 g / 100 L water" }, phi: { ar: "14 يومًا", en: "14 days" } },
+    ],
+    usageGlobal: [
+      { crop: { ar: "العنب", en: "Grapes" }, target: { ar: "البياض الدقيقي والعفن الرمادي", en: "Powdery mildew and grey mould" }, rate: { ar: "65–80 جم / 100 لتر ماء", en: "65–80 g / 100 L water" } },
+      { crop: { ar: "القرعيات", en: "Cucurbits" }, target: { ar: "البياض الدقيقي", en: "Powdery mildew" }, rate: { ar: "65–80 جم / 100 لتر ماء", en: "65–80 g / 100 L water" } },
+      { crop: { ar: "التفاح والكمثرى", en: "Apples and pears" }, target: { ar: "البياض الدقيقي وأعفان الثمار", en: "Powdery mildew and fruit rots" }, rate: { ar: "65–80 جم / 100 لتر ماء", en: "65–80 g / 100 L water" } },
+      { crop: { ar: "الفراولة", en: "Strawberries" }, target: { ar: "البياض الدقيقي وتبقعات الأوراق", en: "Powdery mildew and leaf spots" }, rate: { ar: "65–80 جم / 100 لتر ماء", en: "65–80 g / 100 L water" } },
+      { crop: { ar: "البقوليات", en: "Legumes" }, target: { ar: "العفن الرمادي والعفن الأبيض والأنثراكنوز", en: "Grey mould, white rot and anthracnose" }, rate: { ar: "65–80 جم / 100 لتر ماء", en: "65–80 g / 100 L water" } },
+      { crop: { ar: "المانجو", en: "Mango" }, target: { ar: "البياض الدقيقي والأنثراكنوز", en: "Powdery mildew and anthracnose" }, rate: { ar: "65–80 جم / 100 لتر ماء", en: "65–80 g / 100 L water" } },
+    ],
+  },
+  "010": {
+    typeLabel: { ar: "مبيد فطري", en: "Fungicide" },
+    summary: { ar: "مبيد فطري وقائي وعلاجي يحتوي على دايميثومورف وبيراكلوستروبين لمكافحة البياض والندوات وأعفان الثمار.", en: "A preventive and curative fungicide containing dimethomorph and pyraclostrobin for mildews, blights and fruit rots." },
+    composition: [
+      { ingredient: { ar: "دايميثومورف", en: "Dimethomorph" }, amount: "120 g/kg" },
+      { ingredient: { ar: "بيراكلوستروبين", en: "Pyraclostrobin" }, amount: "67 g/kg" },
+    ],
+    formulation: "WG 12% + WG 6.7%",
+    origin: { ar: "الصين", en: "China" },
+    properties: {
+      ar: "مبيد فطري وقائي وعلاجي واسع المجال وسريع الامتصاص لمكافحة البياض الزغبي والدقيقي والندوات وأعفان الثمار.",
+      en: "A broad-spectrum, fast-absorbing preventive and curative fungicide for mildews, blights and fruit rots.",
+    },
+    modeOfAction: {
+      ar: "يمنع الدايميثومورف تكوين جدار الخلية الفطرية، بينما يؤثر البيراكلوستروبين في الميتوكوندريا ومصادر الطاقة.",
+      en: "Dimethomorph inhibits fungal cell-wall formation, while pyraclostrobin affects mitochondrial energy production.",
+    },
+    usageMinistry: [
+      { crop: { ar: "العنب", en: "Grapes" }, target: { ar: "البياض الدقيقي", en: "Powdery mildew" }, rate: { ar: "100 جم / 100 لتر ماء", en: "100 g / 100 L water" }, phi: { ar: "7 أيام", en: "7 days" } },
+    ],
+    usageGlobal: [
+      { crop: { ar: "البطاطس", en: "Potatoes" }, target: { ar: "الندوة المتأخرة", en: "Late blight" }, rate: { ar: "100 جم / 100 لتر ماء", en: "100 g / 100 L water" } },
+      { crop: { ar: "العنب", en: "Grapes" }, target: { ar: "البياض الدقيقي والبياض الزغبي وأعفان الثمار", en: "Powdery mildew, downy mildew and fruit rots" }, rate: { ar: "200–300 جم / 100 لتر ماء", en: "200–300 g / 100 L water" } },
+      { crop: { ar: "القرعيات", en: "Cucurbits" }, target: { ar: "البياض الدقيقي والبياض الزغبي", en: "Powdery mildew and downy mildew" }, rate: { ar: "100 جم / 100 لتر ماء", en: "100 g / 100 L water" } },
+      { crop: { ar: "البصل", en: "Onions" }, target: { ar: "البياض الزغبي واللطعة الأرجوانية", en: "Downy mildew and purple blotch" }, rate: { ar: "300–400 جم / فدان", en: "300–400 g / feddan" } },
+    ],
+  },
+  "011": {
+    typeLabel: { ar: "مبيد فطري", en: "Fungicide" },
+    summary: {
+      ar: "مبيد فطري وقائي وعلاجي يحتوي على كلوروثالونيل وأزوكسي ستروبين.",
+      en: "A preventive and curative fungicide containing chlorothalonil and azoxystrobin.",
+    },
+    composition: [
+      { ingredient: { ar: "كلوروثالونيل", en: "Chlorothalonil" }, amount: "500 g/L" },
+      { ingredient: { ar: "أزوكسي ستروبين", en: "Azoxystrobin" }, amount: "60 g/L" },
+    ],
+    formulation: "SC 50% + SC 6%",
+    origin: { ar: "الصين", en: "China" },
+    properties: {
+      ar: "مبيد فطري وقائي وعلاجي واسع المدى لمكافحة أمراض مثل لفحة الساق الصمغية في القرعيات وتبقعات الأوراق والندوات المبكرة والمتأخرة.",
+      en: "A broad-spectrum preventive and curative fungicide for diseases including gummy stem blight in cucurbits, leaf spots, and early and late blights.",
+    },
+    modeOfAction: {
+      ar: "يعمل الكلوروثالونيل بالملامسة ويؤثر في بروتوبلازم الخلية الفطرية، بينما يمتص النبات الأزوكسى ستروبين وينتقل في العصارة ليوقف التنفس في الميتوكوندريا.",
+      en: "Chlorothalonil acts by contact on fungal cell protoplasm. Azoxystrobin is absorbed and transported in the plant sap, where it inhibits mitochondrial respiration.",
+    },
+    advantages: [
+      { ar: "يوفر حماية لأنسجة النبات من مهاجمة الفطريات.", en: "Protects plant tissues from fungal attack." },
+      { ar: "يؤثر على أمراض فطرية متعددة، ومناسب للاستخدام ضمن برامج المكافحة.", en: "Acts on multiple fungal diseases and is suited to use in crop protection programmes." },
+    ],
+    usageMinistry: [
+      { crop: { ar: "الكنتالوب", en: "Cantaloupe" }, target: { ar: "لفحة الساق الصمغية", en: "Gummy stem blight" }, rate: { ar: "250 سم³ / 100 لتر ماء", en: "250 mL / 100 L water" }, phi: { ar: "7 أيام", en: "7 days" } },
+    ],
+    usageGlobal: [
+      { crop: { ar: "الطماطم", en: "Tomatoes" }, target: { ar: "تبقع رأس المسمار والندوتان المبكرة والمتأخرة", en: "Nailhead spot, early blight and late blight" }, rate: { ar: "500 سم³ / فدان", en: "500 mL / feddan" } },
+      { crop: { ar: "بنجر السكر", en: "Sugar beet" }, target: { ar: "التبقع السركسبوري", en: "Cercospora leaf spot" }, rate: { ar: "500 سم³ / فدان", en: "500 mL / feddan" } },
+      { crop: { ar: "الفلفل", en: "Peppers" }, target: { ar: "البياض الدقيقي", en: "Powdery mildew" }, rate: { ar: "500 سم³ / فدان", en: "500 mL / feddan" } },
+      { crop: { ar: "الفراولة", en: "Strawberries" }, target: { ar: "تبقعات الأوراق", en: "Leaf spots" }, rate: { ar: "500 سم³ / فدان", en: "500 mL / feddan" } },
+      { crop: { ar: "البسلة", en: "Peas" }, target: { ar: "لفحة الأسكوكيتا", en: "Ascochyta blight" }, rate: { ar: "500 سم³ / فدان", en: "500 mL / feddan" } },
+    ],
+  },
+  "012": {
+    typeLabel: { ar: "مبيد فطري", en: "Fungicide" },
+    summary: {
+      ar: "مبيد فطري وقائي وعلاجي يحتوي على سيموكسانيل وفاموكسادون لمكافحة أمراض منها الندوة المتأخرة والبياض الزغبي.",
+      en: "A preventive and curative fungicide containing cymoxanil and famoxadone for diseases including late blight and downy mildew.",
+    },
+    composition: [
+      { ingredient: { ar: "سيموكسانيل", en: "Cymoxanil" }, amount: "30%" },
+      { ingredient: { ar: "فاموكسادون", en: "Famoxadone" }, amount: "22.5%" },
+    ],
+    formulation: "WG 52.5%",
+    origin: { ar: "الصين", en: "China" },
+    properties: {
+      ar: "مبيد فطري وقائي وعلاجي سريع الامتصاص والانتشار لمكافحة الندوة المتأخرة والبياض الزغبي.",
+      en: "A fast-absorbing and spreading preventive and curative fungicide for late blight and downy mildew.",
+    },
+    advantages: [
+      { ar: "يحقق حماية سريعة وفعالية مزدوجة، ولا يتأثر بسقوط الأمطار بعد الرش.", en: "Provides fast, dual-action protection and is not washed off by rain after spraying." },
+      { ar: "مناسب لبرامج المكافحة المتكاملة وآمن على البيئة وفق الكتالوج.", en: "Suitable for integrated pest management and described as environmentally safe in the catalogue." },
+    ],
+    usageMinistry: [
+      { crop: { ar: "العنب", en: "Grapes" }, target: { ar: "البياض الزغبي", en: "Downy mildew" }, rate: { ar: "30 جم / 100 لتر ماء", en: "30 g / 100 L water" }, phi: { ar: "15 يومًا للأوراق، 10 أيام للثمار", en: "15 days for leaves, 10 days for fruit" } },
+    ],
+    usageGlobal: [
+      { crop: { ar: "البطاطس", en: "Potatoes" }, target: { ar: "الندوة المتأخرة", en: "Late blight" }, rate: { ar: "240 جم / فدان", en: "240 g / feddan" } },
+      { crop: { ar: "البصل والقرعيات", en: "Onions and cucurbits" }, target: { ar: "البياض الزغبي", en: "Downy mildew" }, rate: { ar: "50 جم / 100 لتر ماء", en: "50 g / 100 L water" } },
+      { crop: { ar: "الطماطم", en: "Tomatoes" }, target: { ar: "الندوة المتأخرة", en: "Late blight" }, rate: { ar: "50 جم / 100 لتر ماء", en: "50 g / 100 L water" } },
+      { crop: { ar: "العنب", en: "Grapes" }, target: { ar: "البياض الزغبي", en: "Downy mildew" }, rate: { ar: "50 جم / 100 لتر ماء", en: "50 g / 100 L water" } },
+    ],
+  },
+  "013": {
+    typeLabel: { ar: "مبيد فطري", en: "Fungicide" },
+    summary: {
+      ar: "مبيد فطري متخصص لمعاملة التربة ومكافحة أعفان الجذور، ويذكر الكتالوج تأثيره على نمو الجذور.",
+      en: "A soil-treatment fungicide for root rots; the catalogue also notes an effect on root growth.",
+    },
+    composition: [{ ingredient: { ar: "هيمكسازول", en: "Hymexazol" }, amount: "700 g/kg" }],
+    formulation: "SP 70%",
+    origin: { ar: "الصين", en: "China" },
+    properties: {
+      ar: "مبيد فطري متخصص لمكافحة أعفان الجذور الناتجة عن الفيوزاريوم والفيرتيسيليوم والبيثيوم، ويستخدم مع مياه الري.",
+      en: "A specialist fungicide for root rots caused by Fusarium, Verticillium and Pythium, applied through irrigation.",
+    },
+    modeOfAction: {
+      ar: "ينتقل مع العصارة خلال الخشب ويؤثر على نواة الخلية الفطرية، كما يساهم في تنشيط نمو الجذور والشعيرات الجذرية.",
+      en: "Moves in the xylem sap and affects the fungal cell nucleus; the catalogue also notes stimulation of roots and root hairs.",
+    },
+    advantages: [
+      { ar: "يوفر حماية ممتدة من أعفان الجذور، وآمن على البيئة والأعداء الحيوية.", en: "Provides extended root-rot protection and is described as safe for the environment and beneficial organisms." },
+    ],
+    usageMinistry: [
+      { crop: { ar: "الخيار", en: "Cucumber" }, target: { ar: "أعفان الجذور", en: "Root rots" }, rate: { ar: "250 جم / فدان", en: "250 g / feddan" }, phi: { ar: "45 يومًا", en: "45 days" } },
+    ],
+  },
+  "014": {
+    typeLabel: { ar: "مبيد فطري", en: "Fungicide" },
+    summary: { ar: "مبيد فطري جهازي مزدوج الفعالية لمعاملة البذور والتربة ومكافحة أعفان الجذور وموت البادرات.", en: "A dual-action systemic fungicide for seed and soil treatment against root rots and seedling damping-off." },
+    composition: [
+      { ingredient: { ar: "هيمكسازول", en: "Hymexazol" }, amount: "250 g/kg" },
+      { ingredient: { ar: "ميتالاكسيل-إم", en: "Metalaxyl-M" }, amount: "50 g/kg" },
+    ],
+    formulation: "SL 25% + SL 5%",
+    origin: { ar: "الصين", en: "China" },
+    properties: {
+      ar: "مبيد فطري جهازي مزدوج الفعالية لمعاملة البذور أو الحقن مع مياه الري ومكافحة أعفان الجذور وموت البادرات.",
+      en: "A dual-action systemic fungicide for seed treatment or application through irrigation against root rots and seedling damping-off.",
+    },
+    modeOfAction: {
+      ar: "يتداخل الهيمكسازول مع تكوين الأحماض النووية في الفطر، بينما يثبط ميتالاكسيل-إم تكوين البروتين في الفطريات البيضية.",
+      en: "Hymexazol interferes with fungal nucleic-acid synthesis, while metalaxyl-M inhibits protein synthesis in oomycetes.",
+    },
+    advantages: [
+      { ar: "يساعد الهيمكسازول على تنشيط نمو المجموع الجذري، ويجمع المنتج بين طريقتي تأثير مختلفتين.", en: "Hymexazol supports root growth, and the product combines two different modes of action." },
+    ],
+    usageMinistry: [
+      { crop: { ar: "الفول السوداني", en: "Peanuts" }, target: { ar: "أعفان الجذور وموت البادرات", en: "Root rots and seedling damping-off" }, rate: { ar: "1 سم³ / 3 كجم تقاوي", en: "1 mL / 3 kg seed" }, phi: { ar: "120 يومًا", en: "120 days" } },
+    ],
+  },
+  "015": {
+    typeLabel: { ar: "مبيد فطري", en: "Fungicide" },
+    summary: {
+      ar: "مبيد فطري وقائي وعلاجي لمكافحة أمراض منها الندوة المتأخرة والعفن الأبيض والجرب المسحوقي.",
+      en: "A preventive and curative fungicide for diseases including late blight, white rot and powdery scab.",
+    },
+    composition: [{ ingredient: { ar: "فلوازينام", en: "Fluazinam" }, amount: "500 g/L" }],
+    formulation: "SC 50%",
+    origin: { ar: "الصين", en: "China" },
+    properties: {
+      ar: "مبيد فطري وقائي وعلاجي سريع التأثير لمكافحة الندوة المتأخرة والعفن الأبيض والجرب المسحوقي في البطاطس.",
+      en: "A fast-acting preventive and curative fungicide for late blight, white rot and powdery scab in potatoes.",
+    },
+    modeOfAction: {
+      ar: "ينفذ خلال المجموع الخضري ويمنع إنبات الجراثيم ويؤثر على الفطر في الميتوكوندريا.",
+      en: "Penetrates foliage, inhibits spore germination and affects fungal mitochondria.",
+    },
+    advantages: [
+      { ar: "يوفر حماية ممتدة لجميع أجزاء النبات، ولم تُسجل له حالات مقاومة حسب الكتالوج.", en: "Provides extended protection to the plant; the catalogue reports no recorded resistance cases." },
+      { ar: "منخفض السمية وآمن على البيئة والأعداء الحيوية وفق الكتالوج.", en: "Described in the catalogue as low-toxicity and safe for the environment and beneficial organisms." },
+    ],
+    usageMinistry: [
+      { crop: { ar: "العنب", en: "Grapes" }, target: { ar: "البياض الزغبي", en: "Downy mildew" }, rate: { ar: "50 سم³ / 100 لتر ماء", en: "50 mL / 100 L water" }, phi: { ar: "12 يومًا", en: "12 days" } },
+    ],
+    usageGlobal: [
+      { crop: { ar: "البطاطس", en: "Potatoes" }, target: { ar: "الندوة المتأخرة", en: "Late blight" }, rate: { ar: "50 سم³ / 100 لتر ماء", en: "50 mL / 100 L water" } },
+      { crop: { ar: "العنب", en: "Grapes" }, target: { ar: "البياض الزغبي", en: "Downy mildew" }, rate: { ar: "50 سم³ / 100 لتر ماء", en: "50 mL / 100 L water" } },
+      { crop: { ar: "البصل", en: "Onions" }, target: { ar: "البياض الزغبي", en: "Downy mildew" }, rate: { ar: "50 سم³ / 100 لتر ماء", en: "50 mL / 100 L water" } },
+    ],
+  },
+  "016": {
+    typeLabel: { ar: "مبيد فطري", en: "Fungicide" },
+    summary: {
+      ar: "مبيد فطري وقائي وعلاجي يحتوي على دايميثومورف وأزوكسي ستروبين لمكافحة طيف من الأمراض الفطرية.",
+      en: "A preventive and curative fungicide for late blight, downy mildew and leaf spots.",
+    },
+    composition: [
+      { ingredient: { ar: "دايميثومورف", en: "Dimethomorph" }, amount: "500 g/kg" },
+      { ingredient: { ar: "أزوكسي ستروبين", en: "Azoxystrobin" }, amount: "200 g/kg" },
+    ],
+    formulation: "WG 50% + WG 20%",
+    origin: { ar: "الصين", en: "China" },
+    properties: {
+      ar: "مبيد فطري وقائي وعلاجي واسع المدى لمكافحة الندوات المتأخرة والبياض الزغبي وتبقعات الأوراق واللطعة الأرجوانية.",
+      en: "A broad-spectrum preventive and curative fungicide for late blights, downy mildew, leaf spots and purple blotch.",
+    },
+    modeOfAction: {
+      ar: "يمتص الدايميثومورف ويُخزن في الأوراق ويمنع تكوين الجدار الخلوي، بينما ينتقل الأزوكسى ستروبين في العصارة ويثبط التنفس في الميتوكوندريا.",
+      en: "Dimethomorph is absorbed and stored in leaves, inhibiting cell-wall formation; azoxystrobin moves in the sap and inhibits mitochondrial respiration.",
+    },
+    usageMinistry: [
+      { crop: { ar: "الثوم", en: "Garlic" }, target: { ar: "البياض الزغبي", en: "Downy mildew" }, rate: { ar: "200 جم / فدان", en: "200 g / feddan" }, phi: { ar: "45 يومًا", en: "45 days" } },
+    ],
+    usageGlobal: [
+      { crop: { ar: "الطماطم", en: "Tomatoes" }, target: { ar: "البياض الزغبي والندوة المتأخرة", en: "Downy mildew and late blight" }, rate: { ar: "200 جم / فدان", en: "200 g / feddan" } },
+      { crop: { ar: "البطاطس", en: "Potatoes" }, target: { ar: "الندوة المتأخرة", en: "Late blight" }, rate: { ar: "200 جم / فدان", en: "200 g / feddan" } },
+      { crop: { ar: "بنجر السكر", en: "Sugar beet" }, target: { ar: "التبقع السركسبوري", en: "Cercospora leaf spot" }, rate: { ar: "200 جم / فدان", en: "200 g / feddan" } },
+    ],
+  },
+  "017": {
+    typeLabel: { ar: "مبيد فطري", en: "Fungicide" },
+    summary: {
+      ar: "مبيد فطري وقائي وعلاجي لمكافحة أمراض التربة وأعفان الجذور.",
+      en: "A preventive and curative fungicide for soil-borne diseases and root rots.",
+    },
+    composition: [
+      { ingredient: { ar: "أزوكسي ستروبين", en: "Azoxystrobin" }, amount: "282 g/L" },
+      { ingredient: { ar: "ميتالاكسيل-إم", en: "Metalaxyl-M" }, amount: "108 g/L" },
+    ],
+    formulation: "SC 39%",
+    origin: { ar: "الصين", en: "China" },
+    properties: {
+      ar: "مبيد فطري وقائي وعلاجي لمكافحة أمراض المجموع الجذري مثل البيثيوم والفيتوفثورا والريزوكتونيا.",
+      en: "A preventive and curative fungicide for root diseases including Pythium, Phytophthora and Rhizoctonia.",
+    },
+    modeOfAction: {
+      ar: "يؤثر بالملامسة حول منطقة الجذور، كما ينتقل خلال العصارة؛ ويوقف الأزوكسى ستروبين التنفس ويؤثر ميتالاكسيل-إم في تكوين الأحماض النووية.",
+      en: "Acts by contact around roots and moves in the plant sap; azoxystrobin inhibits respiration while metalaxyl-M interferes with nucleic-acid formation.",
+    },
+    advantages: [
+      { ar: "يوفر حماية طويلة نسبيًا ويساعد على الحفاظ على الجذور وجودة الثمار.", en: "Provides relatively long protection and helps maintain root health and fruit quality." },
+      { ar: "متوافق مع برامج المكافحة المتكاملة.", en: "Compatible with integrated pest management programmes." },
+    ],
+    usageMinistry: [
+      { crop: { ar: "الخيار", en: "Cucumber" }, target: { ar: "أعفان الجذور", en: "Root rots" }, rate: { ar: "500 سم³ / فدان", en: "500 mL / feddan" }, phi: { ar: "45 يومًا", en: "45 days" } },
+    ],
+  },
+  "018": {
+    typeLabel: { ar: "مبيد فطري", en: "Fungicide" },
+    summary: {
+      ar: "مبيد فطري جهازي يجمع بين دايفينوكونازول وبروبيكونازول لمكافحة طيف واسع من الأمراض الفطرية.",
+      en: "A systemic fungicide combining difenoconazole and propiconazole for a broad range of fungal diseases.",
+    },
+    composition: [
+      { ingredient: { ar: "دايفينوكونازول", en: "Difenoconazole" }, amount: "150 g/L" },
+      { ingredient: { ar: "بروبيكونازول", en: "Propiconazole" }, amount: "150 g/L" },
+    ],
+    formulation: "EC 15% + EC 15%",
+    origin: { ar: "الصين", en: "China" },
+    properties: {
+      ar: "مبيد فطري جهازي واسع المدى بخصائص وقائية وعلاجية، لمكافحة أعفان الثمار والتبقعات والأصداء والبياض الدقيقي واللفحات والتفحمات.",
+      en: "A broad-spectrum systemic preventive and curative fungicide for fruit rots, leaf spots, rusts, powdery mildew, blights and smuts.",
+    },
+    modeOfAction: {
+      ar: "يثبط المادتان تكوين الإرغوستيرول في أغشية الفطريات، ما يوقف نمو الميسيليوم وتطور المرض.",
+      en: "Both active ingredients inhibit ergosterol formation in fungal membranes, stopping mycelial growth and disease development.",
+    },
+    advantages: [
+      { ar: "يمتص سريعًا وينتقل جهازيًا لحماية أجزاء النبات، مع فترة حماية ممتدة.", en: "Rapidly absorbed and transported systemically to protect plant tissues, with extended protection." },
+    ],
+    usageMinistry: [
+      { crop: { ar: "الموالح", en: "Citrus" }, target: { ar: "عفن السرة", en: "Navel-end rot" }, rate: { ar: "40 سم³ / 100 لتر ماء", en: "40 mL / 100 L water" }, phi: { ar: "10 أيام", en: "10 days" } },
+    ],
+  },
+  "019": {
+    typeLabel: { ar: "مبيد حشري", en: "Insecticide" },
+    summary: {
+      ar: "مبيد حيوي شبه اصطناعي لمكافحة عدد من الآفات الحشرية، خاصة يرقات حرشفية الأجنحة وصانعات الأنفاق.",
+      en: "A semi-synthetic biological insecticide for several pests, especially lepidopteran larvae and leaf miners.",
+    },
+    composition: [{ ingredient: { ar: "إيمامكتين بنزوات", en: "Emamectin benzoate" }, amount: "91 g/kg" }],
+    formulation: "WG 9.1%",
+    origin: { ar: "الصين", en: "China" },
+    properties: {
+      ar: "مبيد حيوي شبه اصطناعي لمكافحة الآفات، خاصة يرقات حرشفية الأجنحة وصانعات الأنفاق، ويعمل بالملامسة وكسم معدي.",
+      en: "A semi-synthetic biological insecticide for several pests, especially lepidopteran larvae and leaf miners; it acts by contact and ingestion.",
+    },
+    modeOfAction: {
+      ar: "ينشط قنوات الكلوريد في الخلايا العصبية للحشرة، فيقطع الإشارات العصبية ويؤدي إلى الشلل ثم الموت.",
+      en: "Activates chloride channels in insect nerve cells, interrupting nerve signals and causing paralysis followed by death.",
+    },
+    advantages: [
+      { ar: "سريع النفاذية ويختزن داخل الأنسجة النباتية، ومناسب لبرامج المكافحة المتكاملة.", en: "Penetrates and remains within plant tissues, and is suitable for integrated pest management." },
+      { ar: "يُفضّل استخدامه آخر النهار، ولا يُنصح به عند انخفاض الحرارة عن 18°م.", en: "Apply late in the day; use is not recommended below 18°C." },
+    ],
+    mixingCompatibility: {
+      ar: "يقبل الخلط مع كثير من المبيدات والأسمدة بعد اختبار الخلط، ولا يخلط مع الفبرونيل أو المبيدات الفطرية.",
+      en: "Can be mixed with many pesticides and fertilizers after a compatibility test. Do not mix with fipronil or fungicides.",
+    },
+    usageMinistry: [
+      { crop: { ar: "البطاطس", en: "Potatoes" }, target: { ar: "دودة ورق القطن", en: "Cotton leafworm" }, rate: { ar: "50 جم / فدان", en: "50 g / feddan" }, phi: { ar: "7 أيام", en: "7 days" } },
+    ],
+  },
+  "020": {
+    typeLabel: { ar: "مبيد حشري", en: "Insecticide" },
+    summary: {
+      ar: "مبيد حشري لمكافحة الذبابة البيضاء والحشرات القشرية، ويحتوي على بيريبروكسيفين.",
+      en: "An insecticide for whiteflies and scale insects, containing pyriproxyfen.",
+    },
+    composition: [{ ingredient: { ar: "بيريبروكسيفين", en: "Pyriproxyfen" }, amount: "100 g/L" }],
+    formulation: "EC 10%",
+    origin: { ar: "تركيا", en: "Türkiye" },
+    properties: {
+      ar: "مبيد حشري لمكافحة الذبابة البيضاء والحشرات القشرية، طويل المفعول وفعال على الحشرات المقاومة لبعض المبيدات التقليدية.",
+      en: "An insecticide for whiteflies and scale insects, with extended activity and efficacy against pests resistant to some conventional insecticides.",
+    },
+    modeOfAction: {
+      ar: "يؤثر على هرمون النمو في الحشرات، فيمنع فقس البيض والانسلاخ والتطور، ويؤثر في خصوبة الحشرات الكاملة.",
+      en: "Acts on insect growth hormones, preventing egg hatch, moulting and development, and affecting adult fertility.",
+    },
+    mixingCompatibility: {
+      ar: "يقبل الخلط مع معظم المبيدات الحشرية، ويُفضّل إجراء تجربة خلط قبل الاستخدام.",
+      en: "Compatible with most insecticides; perform a compatibility test before use.",
+    },
+    usageMinistry: [
+      { crop: { ar: "الموالح", en: "Citrus" }, target: { ar: "الحشرة القشرية", en: "Scale insects" }, rate: { ar: "50 سم³ / 100 لتر ماء", en: "50 mL / 100 L water" }, phi: { ar: "10 أيام", en: "10 days" } },
+    ],
+    usageGlobal: [
+      { crop: { ar: "القرعيات", en: "Cucurbits" }, target: { ar: "الذبابة البيضاء", en: "Whitefly" }, rate: { ar: "50 سم³ / 100 لتر ماء", en: "50 mL / 100 L water" } },
+      { crop: { ar: "الطماطم والباذنجان", en: "Tomatoes and eggplants" }, target: { ar: "الذبابة البيضاء", en: "Whitefly" }, rate: { ar: "50 سم³ / 100 لتر ماء", en: "50 mL / 100 L water" } },
+      { crop: { ar: "قصب السكر", en: "Sugarcane" }, target: { ar: "الحشرة القشرية", en: "Scale insects" }, rate: { ar: "50 سم³ / 100 لتر ماء", en: "50 mL / 100 L water" } },
+      { crop: { ar: "الموالح", en: "Citrus" }, target: { ar: "الحشرة القشرية", en: "Scale insects" }, rate: { ar: "50 سم³ / 100 لتر ماء", en: "50 mL / 100 L water" } },
+    ],
+  },
+  "021": {
+    typeLabel: { ar: "مبيد حشري", en: "Insecticide" },
+    summary: { ar: "مبيد حشري لمكافحة عدد من الآفات، خاصة يرقات حرشفية الأجنحة.", en: "An insecticide for several pests, especially lepidopteran larvae." },
+    composition: [{ ingredient: { ar: "إندوكساكارب", en: "Indoxacarb" }, amount: "300 g/kg" }],
+    formulation: "WG 30%",
+    origin: { ar: "تركيا", en: "Türkiye" },
+    properties: {
+      ar: "مبيد حشري للمحاصيل الحقلية والخضر والفاكهة، خاصة آفات حرشفية الأجنحة.",
+      en: "An insecticide for field, vegetable and fruit crops, especially lepidopteran pests.",
+    },
+    modeOfAction: {
+      ar: "يغلق قنوات الصوديوم في الخلايا العصبية للحشرة، فيسبب شلل اليرقات خلال 4–6 ساعات ثم موتها.",
+      en: "Blocks sodium channels in insect nerve cells, paralysing larvae within 4–6 hours and then causing death.",
+    },
+    advantages: [
+      { ar: "مناسب لبرامج المكافحة المتكاملة والمحاصيل التصديرية، وفعال على بعض الآفات المقاومة.", en: "Suitable for integrated pest management and export crops, and effective against some resistant pests." },
+    ],
+    usageMinistry: [
+      { crop: { ar: "البطاطس", en: "Potatoes" }, target: { ar: "دودة ورق القطن", en: "Cotton leafworm" }, rate: { ar: "60 جم / فدان", en: "60 g / feddan" }, phi: { ar: "7 أيام", en: "7 days" } },
+    ],
+    usageGlobal: [
+      { crop: { ar: "بنجر السكر", en: "Sugar beet" }, target: { ar: "دودة ورق القطن", en: "Cotton leafworm" }, rate: { ar: "80 جم / فدان", en: "80 g / feddan" } },
+      { crop: { ar: "العنب", en: "Grapes" }, target: { ar: "دودة ثمار العنب", en: "Grape berry moth" }, rate: { ar: "15 جم / 100 لتر ماء", en: "15 g / 100 L water" } },
+      { crop: { ar: "البطاطس", en: "Potatoes" }, target: { ar: "فراشة درنات البطاطس", en: "Potato tuber moth" }, rate: { ar: "20 جم / 100 لتر ماء", en: "20 g / 100 L water" } },
+      { crop: { ar: "الطماطم", en: "Tomatoes" }, target: { ar: "الدودة الخضراء", en: "Green worm" }, rate: { ar: "20 جم / 100 لتر ماء", en: "20 g / 100 L water" } },
+      { crop: { ar: "البرسيم", en: "Alfalfa" }, target: { ar: "دودة ورق القطن", en: "Cotton leafworm" }, rate: { ar: "80 جم / فدان", en: "80 g / feddan" } },
+    ],
+  },
+  "022": {
+    typeLabel: { ar: "مبيد حشري", en: "Insecticide" },
+    summary: { ar: "مبيد حشري جهازي لمكافحة الحشرات الثاقبة الماصة وصانعات الأنفاق.", en: "A systemic insecticide for sucking pests and leaf miners." },
+    composition: [{ ingredient: { ar: "إيميداكلوبرايد", en: "Imidacloprid" }, amount: "700 g/kg" }],
+    formulation: "WS 70%",
+    origin: { ar: "تركيا", en: "Türkiye" },
+    properties: {
+      ar: "مبيد حشري جهازي للآفات الثاقبة الماصة مثل المن والتربس والجاسيد والذبابة البيضاء والبق الدقيقي والحشرات القشرية وصانعات الأنفاق.",
+      en: "A systemic insecticide for sucking pests including aphids, thrips, leafhoppers, whiteflies, mealybugs, scales and leaf miners.",
+    },
+    modeOfAction: {
+      ar: "يمتص عبر الأوراق والجذور وينتقل خلال الخشب واللحاء، ويؤثر في استقبال ونقل الإشارات العصبية.",
+      en: "Absorbed through leaves and roots and translocated through xylem and phloem, where it disrupts nerve-signal reception and transmission.",
+    },
+    advantages: [
+      { ar: "يمكن تطبيقه بالرش أو الحقن في شبكات الري؛ وتجنب استخدامه أثناء نشاط النحل.", en: "Can be applied by spraying or through irrigation systems; avoid application while bees are active." },
+    ],
+    usageMinistry: [
+      { crop: { ar: "البطاطس", en: "Potatoes" }, target: { ar: "المن", en: "Aphids" }, rate: { ar: "150 جم / طن تقاوي", en: "150 g / tonne of seed potatoes" }, phi: { ar: "70 يومًا", en: "70 days" } },
+    ],
+  },
+  "023": {
+    typeLabel: { ar: "مبيد حشري", en: "Insecticide" },
+    summary: { ar: "مبيد حشري لمكافحة الحشرات الثاقبة الماصة، ويعمل بالملامسة وكسم معدي.", en: "An insecticide for sucking pests that acts by contact and ingestion." },
+    composition: [{ ingredient: { ar: "أسيتامبريد", en: "Acetamiprid" }, amount: "700 g/kg" }],
+    formulation: "WG 70%",
+    origin: { ar: "الصين", en: "China" },
+    properties: {
+      ar: "مبيد حشري جهازي يتحرك من الجذور إلى الأوراق عبر الخشب، ويعمل أيضًا بالملامسة والسم المعدي. يستهدف المن والتربس والجاسيد والبق الأخضر وصانعات الأنفاق والذبابة البيضاء والحشرات القشرية.",
+      en: "A systemic insecticide translocated from roots to leaves through the xylem, also acting by contact and ingestion. It targets aphids, thrips, leafhoppers, green bugs, leaf miners, whiteflies and scale insects.",
+    },
+    modeOfAction: {
+      ar: "يؤثر على مستقبلات النيكوتينيك أستيل كولين، فيعطل استقبال الإشارات العصبية ونقلها.",
+      en: "Acts on nicotinic acetylcholine receptors, disrupting the reception and transmission of nerve signals.",
+    },
+    usageMinistry: [
+      { crop: { ar: "البطاطا", en: "Sweet potatoes" }, target: { ar: "الذبابة البيضاء", en: "Whitefly" }, rate: { ar: "50 جم / فدان", en: "50 g / feddan" }, phi: { ar: "7 أيام", en: "7 days" } },
+    ],
+    usageGlobal: [
+      { crop: { ar: "الخيار", en: "Cucumbers" }, target: { ar: "الجاسيد والذبابة البيضاء", en: "Leafhoppers and whitefly" }, rate: { ar: "15 جم / 100 لتر ماء", en: "15 g / 100 L water" } },
+      { crop: { ar: "الموالح", en: "Citrus" }, target: { ar: "المن وصانعات الأنفاق والحشرات القشرية والتربس والبق الدقيقي", en: "Aphids, leaf miners, scales, thrips and mealybugs" }, rate: { ar: "10–15 جم / 100 لتر ماء", en: "10–15 g / 100 L water" } },
+      { crop: { ar: "القمح والشعير والذرة", en: "Wheat, barley and maize" }, target: { ar: "المن", en: "Aphids" }, rate: { ar: "10 جم / 100 لتر ماء", en: "10 g / 100 L water" } },
+      { crop: { ar: "الطماطم والقطن والعنب وبنجر السكر", en: "Tomatoes, cotton, grapes and sugar beet" }, target: { ar: "آفات ماصة وثاقبة حسب المحصول", en: "Sucking pests by crop" }, rate: { ar: "10–15 جم / 100 لتر ماء", en: "10–15 g / 100 L water" } },
+    ],
+  },
+  "024": {
+    typeLabel: { ar: "مبيد حشري", en: "Insecticide" },
+    summary: { ar: "مبيد حشري لمكافحة الآفات الحشرية، ويحتوي على لمبادا سيهالوثرين.", en: "An insecticide containing lambda-cyhalothrin." },
+    composition: [{ ingredient: { ar: "لمبادا سيهالوثرين", en: "Lambda-cyhalothrin" }, amount: "100 g/L" }],
+    formulation: "EW 10%",
+    origin: { ar: "الصين", en: "China" },
+    properties: {
+      ar: "مبيد حشري سريع التأثير لمكافحة الذبابة والحشرات القشرية، بصيغة مستحلب زيتي في الماء تساعد على تحسين توزيع المادة الفعالة على سطح الورقة.",
+      en: "A fast-acting insecticide for flies and scale insects. Its oil-in-water emulsion improves active-ingredient distribution across leaf surfaces.",
+    },
+    modeOfAction: {
+      ar: "يؤثر في نقل الإشارات العصبية، ويتميز بظاهرة الصعق السريع.",
+      en: "Disrupts nerve-signal transmission and provides rapid knockdown.",
+    },
+    advantages: [
+      { ar: "حماية ممتدة ورائحة مقبولة، مع أمان أفضل على البيئة والحشرات النافعة مقارنة بالمستحضرات التقليدية.", en: "Provides extended protection, has an acceptable odour, and is safer for the environment and beneficial insects than conventional formulations." },
+    ],
+    usageMinistry: [
+      { crop: { ar: "المانجو", en: "Mango" }, target: { ar: "الحشرات القشرية", en: "Scale insects" }, rate: { ar: "25 سم³ / 100 لتر ماء", en: "25 mL / 100 L water" }, phi: { ar: "14 يومًا", en: "14 days" } },
+    ],
+    usageGlobal: [
+      { crop: { ar: "الجوافة والموالح", en: "Guava and citrus" }, target: { ar: "ذبابة الفاكهة", en: "Fruit fly" }, rate: { ar: "50–75 سم³ / 100 لتر ماء", en: "50–75 mL / 100 L water" } },
+    ],
+  },
+  "025": {
+    typeLabel: { ar: "مبيد حشري", en: "Insecticide" },
+    summary: { ar: "مبيد حشري يجمع مادتين فعالتين لمكافحة طيف من الحشرات، ومنها بعض الآفات الثاقبة الماصة.", en: "An insecticide combining two active ingredients for a range of pests, including sucking insects." },
+    composition: [
+      { ingredient: { ar: "كلورفينابير", en: "Chlorfenapyr" }, amount: "200 g/kg" },
+      { ingredient: { ar: "بيريبروكسيفين", en: "Pyriproxyfen" }, amount: "100 g/kg" },
+    ],
+    formulation: "SC 20% + SC 10%",
+    origin: { ar: "الصين", en: "China" },
+    properties: {
+      ar: "مبيد يجمع مادتين فعالتين لمكافحة طيف واسع من الحشرات الماصة والآفات مثل العنكبوت الأحمر والحشرات القشرية والذبابة البيضاء والبق الدقيقي.",
+      en: "Combines two active ingredients to control a wide range of sucking pests, including spider mites, scales, whiteflies and mealybugs.",
+    },
+    modeOfAction: {
+      ar: "يعمل بالملامسة والسم المعدي؛ يعطل كلورفينابير إنتاج الطاقة، بينما يؤثر بيريبروكسيفين في نمو الحشرة وانسلاخها.",
+      en: "Acts by contact and ingestion. Chlorfenapyr disrupts energy production, while pyriproxyfen interferes with insect development and moulting.",
+    },
+    advantages: [
+      { ar: "يبدأ تأثيره بعد المعاملة بفترة قصيرة ويوفر حماية ممتدة؛ يفضل استخدامه عند بداية ظهور الإصابة.", en: "Begins working soon after application and provides extended protection; apply at the first sign of infestation." },
+    ],
+    usageMinistry: [
+      { crop: { ar: "الكرنب", en: "Cabbage" }, target: { ar: "الفراشة ذات الظهر الماسي", en: "Diamondback moth" }, rate: { ar: "100 سم³ / 100 لتر ماء", en: "100 mL / 100 L water" }, phi: { ar: "45 يومًا", en: "45 days" } },
+    ],
+  },
+  "026": {
+    typeLabel: { ar: "مبيد أكاروسي", en: "Acaricide" },
+    summary: { ar: "مبيد أكاروسي لمكافحة الأطوار غير الكاملة، ويؤثر على البيض والحوريات.", en: "An acaricide for immature mite stages, with activity on eggs and nymphs." },
+    composition: [{ ingredient: { ar: "إيتوكسازول", en: "Etoxazole" }, amount: "110 g/L" }],
+    formulation: "SC 11%",
+    origin: { ar: "تركيا", en: "Türkiye" },
+    properties: { ar: "مبيد أكاروسي لمكافحة الأطوار غير الكاملة من الأكاروسات على الموالح والفراولة والخوخ والباذنجان والفلفل ومحاصيل أخرى.", en: "An acaricide for immature mite stages on citrus, strawberries, peaches, eggplants, peppers and other crops." },
+    modeOfAction: { ar: "يعمل بالملامسة ويمنع الانسلاخ؛ يؤثر في البيض والحوريات وخصوبة الإناث البالغة.", en: "Acts by contact and prevents moulting; it affects eggs, nymphs and the fertility of adult females." },
+    usageMinistry: [{ crop: { ar: "التفاح", en: "Apples" }, target: { ar: "العنكبوت الأحمر", en: "Red spider mite" }, rate: { ar: "25 سم³ / 100 لتر ماء", en: "25 mL / 100 L water" }, phi: { ar: "10 أيام", en: "10 days" } }],
+    usageGlobal: [
+      { crop: { ar: "الخضراوات", en: "Vegetables" }, target: { ar: "العنكبوت الأحمر والعنكبوت ذو البقعتين", en: "Red spider mite and two-spotted spider mite" }, rate: { ar: "25 سم³ / 100 لتر ماء", en: "25 mL / 100 L water" } },
+      { crop: { ar: "الفاكهة", en: "Fruit crops" }, target: { ar: "عنكبوت صدأ الموالح والعنكبوت الأحمر وذو البقعتين", en: "Citrus rust mite, red spider mite and two-spotted spider mite" }, rate: { ar: "25 سم³ / 100 لتر ماء", en: "25 mL / 100 L water" } },
+    ],
+  },
+  "027": {
+    typeLabel: { ar: "مبيد أكاروسي", en: "Acaricide" },
+    summary: { ar: "مبيد أكاروسي بالملامسة وسم معدي لمكافحة أنواع مختلفة من الأكاروسات.", en: "A contact and stomach-action acaricide for various mite species." },
+    composition: [{ ingredient: { ar: "تيبوفينبيراد", en: "Tebufenpyrad" }, amount: "200 g/kg" }],
+    formulation: "WP 20%",
+    origin: { ar: "تركيا", en: "Türkiye" },
+    properties: { ar: "مبيد أكاروسي متخصص للمحاصيل الحقلية والخضر والفاكهة، ويؤثر على جميع أطوار الأكاروس بما فيها البيض والأفراد الكاملة.", en: "A specialist acaricide for field, vegetable and fruit crops, active on all mite stages including eggs and adults." },
+    modeOfAction: { ar: "يعمل بالملامسة والسم المعدي ويعطل النقل الإلكتروني في ميتوكوندريا الأكاروس.", en: "Acts by contact and ingestion, disrupting electron transport in mite mitochondria." },
+    advantages: [{ ar: "آمن على الأعداء الحيوية ومدرج في بعض قوائم المحاصيل التصديرية.", en: "Safe for beneficial organisms and listed for some export crops." }],
+    usageMinistry: [{ crop: { ar: "الموالح", en: "Citrus" }, target: { ar: "أكاروس الموالح البني", en: "Citrus brown mite" }, rate: { ar: "40 جم / 100 لتر ماء", en: "40 g / 100 L water" }, phi: { ar: "21 يومًا", en: "21 days" } }],
+  },
+  "028": {
+    typeLabel: { ar: "مبيد أكاروسي", en: "Acaricide" },
+    summary: { ar: "مبيد أكاروسي يؤثر على نمو وتطور الأكاروس، ويحتوي على هيكسيثيازوكس.", en: "An acaricide that affects mite development and contains hexythiazox." },
+    composition: [{ ingredient: { ar: "هيكسيثيازوكس", en: "Hexythiazox" }, amount: "50 g/L" }],
+    formulation: "EC 5%",
+    origin: { ar: "تركيا", en: "Türkiye" },
+    properties: { ar: "مبيد أكاروسي متخصص لمكافحة أنواع عديدة من الأكاروس على معظم المحاصيل، ومدرج في عدد من قوائم التصدير.", en: "A specialist acaricide for many mite species on most crops, included in a number of export lists." },
+    modeOfAction: { ar: "يؤثر بالملامسة والسم المعدي على الأطوار غير الكاملة، كما يجعل الإناث تضع بيضًا غير مخصب.", en: "Acts by contact and ingestion against immature stages, and causes females to lay unfertilised eggs." },
+    advantages: [{ ar: "مناسب لبرامج المكافحة المتكاملة، وآمن على الأعداء الحيوية، ويوفر مكافحة طويلة الأمد.", en: "Suitable for integrated pest management, safe for beneficial organisms, and provides long-lasting control." }],
+    usageMinistry: [{ crop: { ar: "الموالح", en: "Citrus" }, target: { ar: "أكاروس الخوخ البني", en: "Peach brown mite" }, rate: { ar: "40 سم³ / 100 لتر ماء", en: "40 mL / 100 L water" }, phi: { ar: "7 أيام", en: "7 days" } }],
+  },
+  "029": {
+    typeLabel: { ar: "مبيد أكاروسي", en: "Acaricide" },
+    summary: { ar: "مبيد أكاروسي متخصص لمكافحة جميع أطوار الأكاروسات، بما فيها البيض والحوريات والأفراد الكاملة.", en: "A specialist acaricide for all mite stages, including eggs, nymphs and adults." },
+    composition: [{ ingredient: { ar: "بيريدابن", en: "Pyridaben" }, amount: "200 g/kg" }],
+    formulation: "WP 20%",
+    origin: { ar: "تركيا", en: "Türkiye" },
+    properties: { ar: "مبيد أكاروسي متخصص يكافح جميع أطوار الأكاروسات على محاصيل متعددة، ومنها الفراولة والعنب والموالح والفلفل والباذنجان.", en: "A specialist acaricide for all mite stages on crops including strawberries, grapes, citrus, peppers and eggplants." },
+    modeOfAction: { ar: "يعمل بالملامسة ويثبط تنفس الميتوكوندريا، كما يؤثر على البيض والحوريات والأفراد الكاملة.", en: "Acts by contact and inhibits mitochondrial respiration, affecting eggs, nymphs and adults." },
+    advantages: [{ ar: "آمن على الأعداء الحيوية ومناسب للمحاصيل التصديرية.", en: "Safe for beneficial organisms and suitable for export crops." }],
+    usageMinistry: [{ crop: { ar: "الجزر", en: "Carrots" }, target: { ar: "العنكبوت الأحمر", en: "Red spider mite" }, rate: { ar: "50 جم / 100 لتر ماء", en: "50 g / 100 L water" }, phi: { ar: "7 أيام", en: "7 days" } }],
+    usageGlobal: [
+      { crop: { ar: "الفراولة", en: "Strawberries" }, target: { ar: "العنكبوت الأحمر", en: "Red spider mite" }, rate: { ar: "50–75 جم / 100 لتر ماء", en: "50–75 g / 100 L water" } },
+      { crop: { ar: "الموالح", en: "Citrus" }, target: { ar: "عنكبوت صدأ الموالح", en: "Citrus rust mite" }, rate: { ar: "50–75 جم / 100 لتر ماء", en: "50–75 g / 100 L water" } },
+    ],
+  },
+  "030": {
+    typeLabel: { ar: "مبيد أكاروسي", en: "Acaricide" },
+    summary: { ar: "مبيد أكاروسي وحشري لمكافحة أنواع من الأكاروسات والآفات الحشرية.", en: "An acaricide and insecticide for various mites and insect pests." },
+    composition: [{ ingredient: { ar: "كلورفينابير", en: "Chlorfenapyr" }, amount: "360 g/L" }],
+    formulation: "SC 36%",
+    origin: { ar: "الصين", en: "China" },
+    properties: { ar: "مبيد أكاروسي وحشري فعال ضد مجموعة واسعة من الآفات، ومنها الأكاروسات وتوتا أبسليوتا.", en: "An acaricide and insecticide effective against a broad range of pests, including mites and Tuta absoluta." },
+    modeOfAction: { ar: "يعمل بالملامسة والسم المعدي، ويؤثر في الميتوكوندريا ويمنع الأكسدة الفوسفورية.", en: "Acts by contact and ingestion, affecting mitochondria and inhibiting oxidative phosphorylation." },
+    advantages: [{ ar: "يمتاز بفترة حماية طويلة ويختزن داخل الأوراق؛ قابل للخلط مع معظم المبيدات الحشرية ومانعات الانسلاخ.", en: "Provides long-lasting protection and remains in leaves; compatible with most insecticides and insect growth regulators." }],
+    usageMinistry: [{ crop: { ar: "الثوم", en: "Garlic" }, target: { ar: "أكاروس جفاف رؤوس الثوم", en: "Garlic dry bulb mite" }, rate: { ar: "55 سم³ / 100 لتر ماء", en: "55 mL / 100 L water" }, phi: { ar: "30 يومًا", en: "30 days" } }],
+    usageGlobal: [
+      { crop: { ar: "الطماطم والخضر والفاكهة", en: "Tomatoes, vegetables and fruit crops" }, target: { ar: "الأكاروسات وتوتا أبسليوتا وآفات ورقية", en: "Mites, Tuta absoluta and foliage pests" }, rate: { ar: "60 سم³ / 100 لتر ماء", en: "60 mL / 100 L water" } },
+    ],
+  },
+  "031": {
+    typeLabel: { ar: "مبيد أكاروسي", en: "Acaricide" },
+    summary: { ar: "مبيد أكاروسي وحشري يحتوي على أبامكتين، ويؤثر على الأطوار المتحركة للأكاروس.", en: "An acaricide and insecticide containing abamectin, active on mobile mite stages." },
+    composition: [{ ingredient: { ar: "أبامكتين", en: "Abamectin" }, amount: "100 g/L" }],
+    formulation: "SC 10%",
+    origin: { ar: "الصين", en: "China" },
+    properties: { ar: "مبيد حشري أكاروسي طبيعي الإنتاج، يستهدف الأطوار المتحركة للأكاروس وبعض الحشرات مثل صانعات الأنفاق والتربس والحلم الدودي.", en: "A naturally produced insecticide and acaricide targeting mobile mite stages and pests such as leaf miners, thrips and rust mites." },
+    modeOfAction: { ar: "يعمل بالملامسة والسم المعدي، وينشط قنوات الكلوريد في الخلايا العصبية مسببًا الشلل.", en: "Acts by contact and ingestion, activating chloride channels in nerve cells and causing paralysis." },
+    advantages: [{ ar: "آمن على الأعداء الحيوية ومناسب لمحاصيل الحقل والخضر والفاكهة.", en: "Safe for beneficial organisms and suitable for field, vegetable and fruit crops." }],
+    mixingCompatibility: { ar: "يقبل الخلط مع معظم المبيدات الحشرية والأكاروسية بعد إجراء اختبار الخلط. يفضل ضبط ماء الرش إلى pH بين 5 و7.", en: "Compatible with most insecticides and acaricides after a jar test. Adjust spray water to pH 5–7." },
+    usageMinistry: [{ crop: { ar: "الشمام", en: "Melon" }, target: { ar: "الذبابة البيضاء", en: "Whitefly" }, rate: { ar: "10 سم³ / 100 لتر ماء", en: "10 mL / 100 L water" }, phi: { ar: "5 أيام", en: "5 days" } }],
+    usageGlobal: [
+      { crop: { ar: "الطماطم والموالح والعنب والبطاطس والقرعيات", en: "Tomatoes, citrus, grapes, potatoes and cucurbits" }, target: { ar: "الأكاروسات", en: "Mites" }, rate: { ar: "20 سم³ / 100 لتر ماء", en: "20 mL / 100 L water" } },
+    ],
+  },
+  "032": {
+    typeLabel: { ar: "مبيد أكاروسي", en: "Acaricide" },
+    summary: { ar: "مبيد أكاروسي غير جهازي يعمل بالملامسة ويؤثر أساسًا على الأطوار غير الكاملة.", en: "A non-systemic contact acaricide that primarily affects immature stages." },
+    composition: [{ ingredient: { ar: "سبيرودايكلوفين", en: "Spirodiclofen" }, amount: "400 g/L" }],
+    formulation: "SC 40%",
+    origin: { ar: "الصين", en: "China" },
+    properties: { ar: "مبيد أكاروسي غير جهازي يعمل بالملامسة ويؤثر أساسًا على الأطوار غير الكاملة، كما يؤثر على خصوبة الأفراد الكاملة.", en: "A non-systemic contact acaricide acting mainly on immature stages and also affecting adult fertility." },
+    modeOfAction: { ar: "يثبط الإنزيم المسؤول عن التخليق الحيوي للدهون في الأكاروس.", en: "Inhibits the enzyme responsible for lipid biosynthesis in mites." },
+    advantages: [{ ar: "مناسب لبرامج المكافحة المتكاملة والمحاصيل التصديرية، ويحافظ على الأعداء الحيوية.", en: "Suitable for integrated pest management and export crops, and preserves beneficial organisms." }],
+    usageMinistry: [{ crop: { ar: "الجزر", en: "Carrots" }, target: { ar: "العنكبوت الأحمر", en: "Red spider mite" }, rate: { ar: "15 سم³ / 100 لتر ماء", en: "15 mL / 100 L water" }, phi: { ar: "10 أيام", en: "10 days" } }],
+    usageGlobal: [
+      { crop: { ar: "التفاح", en: "Apples" }, target: { ar: "العنكبوت الأحمر", en: "Red spider mite" }, rate: { ar: "25 سم³ / 100 لتر ماء", en: "25 mL / 100 L water" } },
+      { crop: { ar: "الموالح", en: "Citrus" }, target: { ar: "أكاروس صدأ الموالح", en: "Citrus rust mite" }, rate: { ar: "25 سم³ / 100 لتر ماء", en: "25 mL / 100 L water" } },
+    ],
+  },
+  "033": {
+    typeLabel: { ar: "مبيد أكاروسي", en: "Acaricide" },
+    summary: { ar: "مبيد أكاروسي بمادتين فعالتين لمكافحة أطوار الأكاروس المختلفة.", en: "A two-active acaricide for different mite life stages." },
+    composition: [
+      { ingredient: { ar: "بيفينازات", en: "Bifenazate" }, amount: "190 g/L" },
+      { ingredient: { ar: "أبامكتين", en: "Abamectin" }, amount: "10 g/L" },
+    ],
+    formulation: "SC 19% + SC 1%",
+    origin: { ar: "الصين", en: "China" },
+    properties: { ar: "مبيد أكاروسي يحتوي مادتين مختلفتين في التأثير ويكافح البيض والحوريات والأفراد الكاملة، كما يؤثر في الحلم الدودي.", en: "A two-active acaricide with different modes of action for eggs, nymphs and adults, also effective against rust mites." },
+    modeOfAction: { ar: "يؤثر بيفينازات في إنتاج الطاقة بالميتوكوندريا، بينما ينشط أبامكتين قنوات الكلوريد في الخلايا العصبية للأكاروس.", en: "Bifenazate disrupts mitochondrial energy production, while abamectin activates chloride channels in mite nerve cells." },
+    advantages: [{ ar: "آمن على البيئة والأعداء الحيوية، ويجمع بين طريقتي تأثير مختلفتين.", en: "Safe for the environment and beneficial organisms, combining two different modes of action." }],
+    usageMinistry: [{ crop: { ar: "الموالح", en: "Citrus" }, target: { ar: "أكاروس صدأ الموالح", en: "Citrus rust mite" }, rate: { ar: "70 سم³ / 100 لتر ماء", en: "70 mL / 100 L water" }, phi: { ar: "14 يومًا", en: "14 days" } }],
+  },
+  "034": {
+    typeLabel: { ar: "مبيد حشائش", en: "Herbicide" },
+    summary: { ar: "مبيد اختياري لمكافحة الحشائش في بنجر السكر.", en: "A selective herbicide for weed control in sugar beet." },
+    composition: [
+      { ingredient: { ar: "إيثوفيوميسات", en: "Ethofumesate" }, amount: "11.2%" },
+      { ingredient: { ar: "فينميديفام", en: "Phenmedipham" }, amount: "9.1%" },
+      { ingredient: { ar: "ديسميديفام", en: "Desmedipham" }, amount: "7.1%" },
+    ],
+    formulation: "EC",
+    origin: { ar: "تركيا", en: "Türkiye" },
+    properties: { ar: "مبيد حشائش اختياري متخصص لمكافحة الحشائش عريضة الأوراق وبعض الحشائش رفيعة الأوراق في بنجر السكر.", en: "A selective herbicide for broad-leaved and some narrow-leaved weeds in sugar beet." },
+    modeOfAction: { ar: "يمتص فينمديفام وديسمديفام عبر الأوراق ويثبطان التمثيل الضوئي، بينما يمتص إيثوفيوميسات عبر القمم النامية ويوقف نمو الخلايا وانقسامها.", en: "Phenmedipham and desmedipham are absorbed through leaves and inhibit photosynthesis; ethofumesate is absorbed through growing tips and stops cell growth and division." },
+    mixingCompatibility: { ar: "يمكن خلطه مع بعض مبيدات الحشائش رفيعة الأوراق مثل كليثوديم بعد اختبار الخلط.", en: "May be mixed with some narrow-leaved weed herbicides such as clethodim after a compatibility test." },
+    usageMinistry: [{ crop: { ar: "بنجر السكر", en: "Sugar beet" }, target: { ar: "الحشائش الحولية عريضة الأوراق", en: "Annual broad-leaved weeds" }, rate: { ar: "1 لتر / فدان", en: "1 L / feddan" }, phi: { ar: "70 يومًا", en: "70 days" } }],
+  },
+  "035": {
+    typeLabel: { ar: "مبيد حشائش", en: "Herbicide" },
+    summary: { ar: "مبيد اختياري لمكافحة الحشائش رفيعة الأوراق في المحاصيل عريضة الأوراق.", en: "A selective herbicide for narrow-leaved weeds in broad-leaved crops." },
+    composition: [
+      { ingredient: { ar: "كليثوديم", en: "Clethodim" }, amount: "15%" },
+      { ingredient: { ar: "هالوكسي فوب-بي-ميثيل", en: "Haloxyfop-P-methyl" }, amount: "7.5%" },
+    ],
+    formulation: "EC",
+    origin: { ar: "جمهورية الدومينيكان", en: "Dominican Republic" },
+    properties: { ar: "مبيد اختياري لمكافحة الحشائش رفيعة الأوراق في المحاصيل عريضة الأوراق مثل الفول السوداني والبسلة والفاصوليا والبرسيم والبصل والبنجر.", en: "A selective herbicide for narrow-leaved weeds in broad-leaved crops such as peanuts, peas, beans, clover, onions and beet." },
+    modeOfAction: { ar: "يمتص عبر المجموع الخضري وينتقل في العصارة، مثبطًا إنزيم ACC في الحشائش. يظهر الموت تدريجيًا خلال نحو 21 يومًا.", en: "Absorbed through foliage and translocated in sap, it inhibits ACC enzyme in weeds. Weed death develops gradually over about 21 days." },
+    advantages: [{ ar: "آمن على المحاصيل عريضة الأوراق، ويستخدم بمعدل منخفض.", en: "Safe for broad-leaved crops and used at a low application rate." }],
+    usageMinistry: [{ crop: { ar: "الفول السوداني", en: "Peanuts" }, target: { ar: "الحشائش الحولية والمعمرة رفيعة الأوراق", en: "Annual and perennial narrow-leaved weeds" }, rate: { ar: "400 سم³ / فدان", en: "400 mL / feddan" }, phi: { ar: "90 يومًا", en: "90 days" } }],
+  },
+  "036": {
+    typeLabel: { ar: "مبيد حشائش", en: "Herbicide" },
+    summary: { ar: "مبيد حشائش غير اختياري لمكافحة الحشائش الحولية والمعمرة.", en: "A non-selective herbicide for annual and perennial weeds." },
+    composition: [{ ingredient: { ar: "جلوفوسينات أمونيوم", en: "Glufosinate-ammonium" }, amount: "200 g/L" }],
+    formulation: "SL 20%",
+    origin: { ar: "الصين", en: "China" },
+    properties: { ar: "مبيد حشائش غير اختياري لمكافحة الحشائش الحولية والمعمرة مثل النجيل والبرنوف والعاقول والحلفا. يستخدم في بساتين الفاكهة وتجفيف عرش البطاطس.", en: "A non-selective herbicide for annual and perennial weeds including bermudagrass, purslane, camelthorn and sedges. Used in orchards and for potato haulm desiccation." },
+    modeOfAction: { ar: "يعمل بالملامسة مع صفات جهازية موضعية، ويثبط إنزيم جلوتامين سينثيتاز فيوقف البناء الضوئي.", en: "Acts by contact with local systemic properties, inhibiting glutamine synthetase and stopping photosynthesis." },
+    advantages: [{ ar: "سريع التأثير نسبيًا وآمن على الأشجار خلال التزهير والعقد وسريع التحلل في التربة.", en: "Relatively fast acting, safe for trees during flowering and fruit set, and rapidly degraded in soil." }],
+    usageMinistry: [{ crop: { ar: "الموالح", en: "Citrus" }, target: { ar: "الحشائش الحولية والمعمرة", en: "Annual and perennial weeds" }, rate: { ar: "1.5 لتر / فدان", en: "1.5 L / feddan" }, phi: { ar: "30 يومًا", en: "30 days" } }],
+  },
+  "037": {
+    typeLabel: { ar: "منظم نمو", en: "Plant growth regulator" },
+    summary: {
+      ar: "منظم نمو بتركيبة من الأوكسين والسيتوكينين لتنشيط النمو في مراحل النبات الحرجة.",
+      en: "A plant growth regulator combining auxin and cytokinin to support growth during critical stages.",
+    },
+    composition: [
+      { ingredient: { ar: "أوكسين", en: "Auxin" }, amount: "4%" },
+      { ingredient: { ar: "سيتوكينين", en: "Cytokinin" }, amount: "4%" },
+    ],
+    origin: { ar: "إسبانيا", en: "Spain" },
+    properties: { ar: "منظم نمو بتركيبة من الأوكسينات والسيتوكينين لتنشيط النمو في مراحل النبات الحرجة مثل بداية العمر والتزهير والتحجيم.", en: "A blend of auxins and cytokinin to support growth at critical stages such as early development, flowering and fruit sizing." },
+    advantages: [{ ar: "قابل للخلط مع معظم الأسمدة شائعة الاستخدام.", en: "Compatible with most commonly used fertilisers." }],
+    usageGlobal: [
+      { crop: { ar: "المحاصيل والخضر", en: "Crops and vegetables" }, target: { ar: "تنشيط النمو", en: "Growth support" }, rate: { ar: "30–50 سم³ / فدان", en: "30–50 mL / feddan" } },
+      { crop: { ar: "الأشجار", en: "Trees" }, target: { ar: "تنشيط النمو", en: "Growth support" }, rate: { ar: "25 سم³ / 100 لتر ماء", en: "25 mL / 100 L water" } },
+    ],
+  },
+  "038": {
+    typeLabel: { ar: "منظم نمو", en: "Plant growth regulator" },
+    summary: { ar: "مادة ناشرة ومبللة ولاصقة تضاف إلى خزان الرش لتحسين انتشار محلول الرش وتغطيته.", en: "A spreading, wetting and sticking agent added to spray tanks to improve spray coverage." },
+    composition: [{ ingredient: { ar: "بولي ألكيلين أكسيد معدل هيبتاميثيل تريسيلوكسان", en: "Modified heptamethyltrisiloxane polyalkylene oxide" }, amount: "98%" }],
+    origin: { ar: "الصين", en: "China" },
+    properties: { ar: "مادة ناشرة ومبللة ولاصقة تضاف إلى خزان الرش لتحسين تغطية الأسطح النباتية، خاصة الشمعية منها.", en: "A spreading, wetting and sticking agent added to spray tanks to improve coverage, especially on waxy plant surfaces." },
+    advantages: [{ ar: "يحسن امتصاص محلول الرش وقد يقلل حجمه المستخدم بنسبة 20–30%، ويساعد على وصوله إلى المواضع صعبة الوصول.", en: "Improves spray uptake, may reduce spray volume by 20–30%, and helps reach difficult-to-cover areas." }],
+    mixingCompatibility: { ar: "مناسب للاستخدام مع المبيدات والأسمدة ومنظمات النمو. يفضل ضبط pH بين 6 و8، واستخدام المحلول فور تحضيره وعدم تركه في الخزان أكثر من 24 ساعة.", en: "Suitable with pesticides, fertilisers and growth regulators. Keep spray pH between 6 and 8, use immediately after preparation and do not leave in the tank for more than 24 hours." },
+    usageGlobal: [{ crop: { ar: "جميع المحاصيل", en: "All crops" }, target: { ar: "إضافة إلى تانك الرش", en: "Spray-tank additive" }, rate: { ar: "25–50 مل / 100 لتر ماء", en: "25–50 mL / 100 L water" } }],
+  },
+  "039": {
+    typeLabel: { ar: "منظم نمو", en: "Plant growth regulator" },
+    summary: { ar: "منشط نمو نباتي يحتوي على داي إيثيل أمينو إيثيل هيكسانوات.", en: "A plant growth stimulant containing diethyl aminoethyl hexanoate." },
+    composition: [{ ingredient: { ar: "داي إيثيل أمينو إيثيل هيكسانوات", en: "Diethyl aminoethyl hexanoate" }, amount: "5%" }],
+    origin: { ar: "الصين", en: "China" },
+    properties: { ar: "منشط نمو يدعم انقسام الخلايا واستطالتها ونمو المجموع الجذري، ويحسن البناء الضوئي والتزهير والعقد وامتصاص العناصر.", en: "A growth stimulant supporting cell division and elongation, root growth, photosynthesis, flowering, fruit set and nutrient uptake." },
+    usageGlobal: [
+      { crop: { ar: "الخضراوات ومحاصيل الحبوب وأشجار الفاكهة", en: "Vegetables, cereals and fruit trees" }, target: { ar: "تنشيط النمو", en: "Growth support" }, rate: { ar: "50–100 جم / 100 لتر ماء", en: "50–100 g / 100 L water" } },
+      { crop: { ar: "العنب", en: "Grapes" }, target: { ar: "تنشيط النمو", en: "Growth support" }, rate: { ar: "50–75 جم / 100 لتر ماء", en: "50–75 g / 100 L water" } },
+    ],
+  },
+  "040": {
+    typeLabel: { ar: "منظم نمو", en: "Plant growth regulator" },
+    summary: { ar: "مركب منظم نمو يحتوي على أوكسينات وعناصر البورون والموليبدينوم لدعم التزهير والعقد.", en: "A growth regulator containing auxins, boron and molybdenum to support flowering and fruit set." },
+    composition: [
+      { ingredient: { ar: "نفثالوكسي أسيتيك أسيد", en: "Naphthoxyacetic acid" }, amount: "1.5%" },
+      { ingredient: { ar: "بورون", en: "Boron" }, amount: "1%" },
+      { ingredient: { ar: "نفثالين أسيتاميد", en: "Naphthalene acetamide" }, amount: "1.2%" },
+      { ingredient: { ar: "نفثالين أسيتيك أسيد", en: "Naphthalene acetic acid" }, amount: "0.4%" },
+      { ingredient: { ar: "موليبدينوم", en: "Molybdenum" }, amount: "0.2%" },
+    ],
+    origin: { ar: "إسبانيا", en: "Spain" },
+    properties: { ar: "مركب يحتوي على ثلاثة أنواع من الأوكسينات إضافة إلى البورون والموليبدينوم، لدعم خصوبة الأزهار والتلقيح والعقد وتقليل تساقط الثمار.", en: "A blend of three auxins with boron and molybdenum to support flower fertility, pollination and fruit set and reduce fruit drop." },
+    usageGlobal: [{ crop: { ar: "المحاصيل", en: "Crops" }, target: { ar: "تنشيط التزهير والعقد", en: "Flowering and fruit-set support" }, rate: { ar: "50 سم³ / 100 لتر ماء", en: "50 mL / 100 L water" } }],
+  },
+  "041": {
+    typeLabel: { ar: "منظم نمو", en: "Plant growth regulator" },
+    summary: { ar: "منظم نمو نباتي يحتوي على الكالسيوم والسيتوكينين والجبريليك أسيد.", en: "A plant growth regulator containing calcium, cytokinin and gibberellic acid." },
+    composition: [
+      { ingredient: { ar: "كالسيوم", en: "Calcium" }, amount: "4%" },
+      { ingredient: { ar: "سيتوكينين", en: "Cytokinin" }, amount: "2.5%" },
+      { ingredient: { ar: "جبريليك أسيد", en: "Gibberellic acid" }, amount: "1.8%" },
+    ],
+    origin: { ar: "إسبانيا", en: "Spain" },
+    properties: { ar: "منظم نمو نباتي يدعم الانقسامات الخلوية ويزيد حجم الخلايا وصلابة جدرانها بفضل الكالسيوم؛ مناسب للخضر الموجهة للتصنيع.", en: "A plant growth regulator supporting cell division and cell size; calcium strengthens cell walls. Suitable for vegetables grown for processing." },
+    usageGlobal: [{ crop: { ar: "المحاصيل", en: "Crops" }, target: { ar: "تحسين النمو والتحجيم", en: "Growth and sizing" }, rate: { ar: "50 سم³ / فدان", en: "50 mL / feddan" } }],
+  },
+  "042": {
+    typeLabel: { ar: "منظم نمو", en: "Plant growth regulator" },
+    summary: { ar: "منظم نمو يساعد على زيادة التفريع والانقسامات الخلوية وتنشيط النمو.", en: "A growth regulator that supports branching, cell division and plant growth." },
+    composition: [
+      { ingredient: { ar: "سيتوكينين", en: "Cytokinin" }, amount: "4%" },
+      { ingredient: { ar: "أوكسين", en: "Auxin" }, amount: "1%" },
+    ],
+    origin: { ar: "إسبانيا", en: "Spain" },
+    properties: { ar: "منظم نمو متخصص يساعد على زيادة التفريع والانقسامات الخلوية وتحسين الأحجام خلال فترات النمو والعقد والتحجيم.", en: "A specialist growth regulator supporting branching and cell division and improving size during growth, fruit-set and sizing stages." },
+    usageGlobal: [
+      { crop: { ar: "المحاصيل", en: "Crops" }, target: { ar: "تنشيط النمو", en: "Growth support" }, rate: { ar: "25 سم³ / 100 لتر ماء", en: "25 mL / 100 L water" } },
+      { crop: { ar: "الخضر والفاكهة", en: "Vegetables and fruit" }, target: { ar: "تنشيط النمو", en: "Growth support" }, rate: { ar: "35–50 سم³ / فدان", en: "35–50 mL / feddan" } },
+    ],
+  },
+  "043": {
+    typeLabel: { ar: "منظم نمو", en: "Plant growth regulator" },
+    summary: { ar: "مركب أوكسينات لدعم التزهير وزيادة العقد وتثبيته.", en: "An auxin blend to support flowering and fruit set." },
+    composition: [
+      { ingredient: { ar: "نفثوكسي أسيتيك أسيد", en: "Naphthoxyacetic acid" }, amount: "1.5%" },
+      { ingredient: { ar: "نفثالين أسيتاميد", en: "Naphthalene acetamide" }, amount: "1.3%" },
+      { ingredient: { ar: "نفثالين أسيتيك أسيد", en: "Naphthalene acetic acid" }, amount: "0.4%" },
+    ],
+    origin: { ar: "الصين", en: "China" },
+    properties: { ar: "مركب أوكسينات يساعد على تحفيز التزهير وزيادة العقد وتثبيته وتنظيم الإزهار وتقليل تعدد الأجيال.", en: "An auxin blend supporting flowering, fruit set and fruit retention, while helping regulate flowering cycles." },
+    mixingCompatibility: { ar: "قابل للخلط مع معظم الأسمدة الشائعة. يفضل عند بداية التزهير خلطه بالكالسيوم والبورون وتكرار المعاملة بعد أسبوع.", en: "Compatible with most common fertilisers. At the start of flowering, combine with calcium and boron and repeat after one week." },
+    usageGlobal: [
+      { crop: { ar: "المحاصيل", en: "Crops" }, target: { ar: "بداية التزهير", en: "At flowering onset" }, rate: { ar: "25–50 جم / 100 لتر ماء", en: "25–50 g / 100 L water" } },
+      { crop: { ar: "النباتات في بداية العمر", en: "Young plants" }, target: { ar: "تنشيط النمو", en: "Growth support" }, rate: { ar: "25 جم / 100 لتر ماء", en: "25 g / 100 L water" } },
+    ],
+  },
+  "044": {
+    typeLabel: { ar: "منظم نمو", en: "Plant growth regulator" },
+    summary: { ar: "منظم نمو يحتوي على الجبريليك أسيد والسيتوكينين وعناصر غذائية متعددة.", en: "A growth regulator containing gibberellic acid, cytokinin and multiple nutrients." },
+    composition: [
+      { ingredient: { ar: "بوتاسيوم", en: "Potassium" }, amount: "21%" },
+      { ingredient: { ar: "كالسيوم", en: "Calcium" }, amount: "8%" },
+      { ingredient: { ar: "بورون", en: "Boron" }, amount: "2%" },
+      { ingredient: { ar: "جبريليك أسيد", en: "Gibberellic acid" }, amount: "10%" },
+      { ingredient: { ar: "كبريت", en: "Sulphur" }, amount: "7.5%" },
+      { ingredient: { ar: "سيتوكينين", en: "Cytokinin" }, amount: "0.5%" },
+    ],
+    origin: { ar: "الصين", en: "China" },
+    properties: { ar: "منظم نمو يحتوي على الجبريليك أسيد والسيتوكينين وعناصر كبرى وصغرى؛ يستخدم لتنشيط النمو وتحجيم العنب وبنجر السكر.", en: "A growth regulator with gibberellic acid, cytokinin and macro- and micronutrients, used for growth support and sizing grapes and sugar beet." },
+    usageGlobal: [
+      { crop: { ar: "العنب", en: "Grapes" }, target: { ar: "التحجيم", en: "Fruit sizing" }, rate: { ar: "حسب التركيز المعتاد للصنف", en: "Use the normal concentration for the cultivar" } },
+      { crop: { ar: "بنجر السكر", en: "Sugar beet" }, target: { ar: "زيادة الإنتاجية على مرحلتين", en: "Yield support in two stages" }, rate: { ar: "20 جم / فدان لكل مرحلة", en: "20 g / feddan per stage" } },
+    ],
+  },
+  "045": {
+    typeLabel: { ar: "منظم نمو", en: "Plant growth regulator" },
+    summary: { ar: "منظم نمو يساعد على تسريع وتوحيد نضج المحاصيل وتلوين الثمار.", en: "A growth regulator used to advance and even crop maturity and fruit colouring." },
+    composition: [{ ingredient: { ar: "إيثيفون", en: "Ethephon" }, amount: "48%" }],
+    origin: { ar: "الصين", en: "China" },
+    properties: { ar: "منظم نمو لتحفيز النضج المبكر وتوحيد نضج الثمار وتركيز ألوانها، خاصة العنب الملون، كما يستخدم للطماطم والتفاح.", en: "A growth regulator for earlier and more uniform ripening and colour development, especially in coloured grapes; also used on tomatoes and apples." },
+    usageGlobal: [{ crop: { ar: "العنب", en: "Grapes" }, target: { ar: "تلوين العنب", en: "Grape colour development" }, rate: { ar: "50–75 سم³ / 100 لتر ماء", en: "50–75 mL / 100 L water" } }],
+  },
+  "046": {
+    typeLabel: { ar: "منظم نمو", en: "Plant growth regulator" },
+    summary: { ar: "منظم نمو لدعم نمو الجذور وتكوين الشعيرات الجذرية.", en: "A growth regulator for root growth and root-hair development." },
+    composition: [
+      { ingredient: { ar: "إندول بيوتيريك أسيد", en: "Indole-3-butyric acid" }, amount: "5%" },
+      { ingredient: { ar: "أوكسين", en: "Auxin" }, amount: "5%" },
+    ],
+    origin: { ar: "الصين", en: "China" },
+    properties: { ar: "منظم نمو أوكسيني يساعد على تكوين وتقوية الشعيرات الجذرية وزيادة عدد الدرنات والأفرع في بعض المحاصيل.", en: "An auxin growth regulator supporting root-hair development and strength and increasing tuber and branch numbers in some crops." },
+    advantages: [{ ar: "قابل للخلط مع معظم الأسمدة الشائعة.", en: "Compatible with most commonly used fertilisers." }],
+    usageGlobal: [
+      { crop: { ar: "محاصيل مختلفة", en: "Various crops" }, target: { ar: "تنشيط نمو الجذور", en: "Root growth" }, rate: { ar: "150–200 سم³ / فدان", en: "150–200 mL / feddan" } },
+      { crop: { ar: "الخضر", en: "Vegetables" }, target: { ar: "بعد الشتل بـ10–15 يومًا", en: "10–15 days after transplanting" }, rate: { ar: "150–200 سم³ / فدان", en: "150–200 mL / feddan" } },
+    ],
+  },
+  "047": {
+    typeLabel: { ar: "منظم نمو", en: "Plant growth regulator" },
+    summary: { ar: "منظم نمو يحتوي على إندول بيوتيريك أسيد لدعم نمو الجذور.", en: "A growth regulator containing indole-3-butyric acid to support root growth." },
+    composition: [{ ingredient: { ar: "إندول بيوتيريك أسيد", en: "Indole-3-butyric acid" }, amount: "2%" }],
+    origin: { ar: "الصين", en: "China" },
+    properties: { ar: "منظم نمو أوكسيني سائل تام الذوبان يساعد على استطالة وانقسام خلايا الجذور وتكوين الشعيرات الجذرية ورفع امتصاص الماء والعناصر بعد الشتل.", en: "A fully water-soluble liquid auxin regulator supporting root-cell elongation and division, root-hair formation and water and nutrient uptake after transplanting." },
+    usageGlobal: [{ crop: { ar: "المحاصيل", en: "Crops" }, target: { ar: "حقنًا لتنشيط نمو الجذور", en: "Root growth by injection" }, rate: { ar: "2–3 لتر / فدان", en: "2–3 L / feddan" } }],
+  },
+  "048": {
+    typeLabel: { ar: "منظم نمو", en: "Plant growth regulator" },
+    summary: { ar: "منظم نمو يحتوي على سيتوكينين لدعم نمو النباتات والتزهير والعقد.", en: "A cytokinin growth regulator for plant growth, flowering and fruit set." },
+    composition: [{ ingredient: { ar: "سيتوكينين (CPPU)", en: "Cytokinin (CPPU)" }, amount: "1%" }],
+    origin: { ar: "الصين", en: "China" },
+    properties: { ar: "منظم نمو نباتي ينشط النمو ويحسن العقد وجودة الثمار بزيادة الحجم والنضارة والصلابة، وفاعليته أعلى من مركبات سيتوكينين أخرى.", en: "A plant growth regulator that supports growth and fruit set and improves fruit size, freshness and firmness; more active than some other cytokinin compounds." },
+    usageGlobal: [{ crop: { ar: "المحاصيل", en: "Crops" }, target: { ar: "تحسين العقد وجودة الثمار", en: "Fruit set and quality" }, rate: { ar: "15–20 جم / 100 لتر ماء", en: "15–20 g / 100 L water" } }],
+  },
+  "049": {
+    typeLabel: { ar: "منظم نمو", en: "Plant growth regulator" },
+    summary: { ar: "منظم نمو يحتوي على سيتوكينين لتنشيط العمليات الحيوية ونمو النبات.", en: "A cytokinin growth regulator for plant growth and biological activity." },
+    composition: [{ ingredient: { ar: "سيتوكينين", en: "Cytokinin" }, amount: "10%" }],
+    origin: { ar: "الصين", en: "China" },
+    properties: { ar: "منشط نمو غني بالسيتوكينين يحفز الانقسامات الخلوية والبناء البروتيني والامتصاص، ويدعم النمو الخضري والتزهير والعقد ومقاومة الإجهاد.", en: "A cytokinin-rich growth stimulant supporting cell division, protein synthesis and nutrient uptake, vegetative growth, flowering, fruit set and stress tolerance." },
+    usageGlobal: [{ crop: { ar: "المحاصيل", en: "Crops" }, target: { ar: "تنشيط النمو", en: "Growth support" }, rate: { ar: "10 جم / 100 لتر ماء", en: "10 g / 100 L water" } }],
+  },
+  "050": {
+    typeLabel: { ar: "سماد", en: "Fertilizer" },
+    summary: {
+      ar: "مخصب طبيعي يحتوي على الطحالب البحرية والبوتاسيوم لدعم نمو النبات وتحسين استفادته من العناصر الغذائية.",
+      en: "A natural fertilizer containing seaweed and potassium to support plant growth and nutrient uptake.",
+    },
+    composition: [
+      { ingredient: { ar: "طحالب بحرية", en: "Seaweed" }, amount: "86%" },
+      { ingredient: { ar: "بوتاسيوم", en: "Potassium" }, amount: "14%" },
+    ],
+    origin: { ar: "إسبانيا", en: "Spain" },
+    properties: { ar: "مخصب من طحلب أسكوفيليوم نودوزم لدعم النمو المتوازن ومساعدة النبات على تحمل الإجهاد وتأخير الشيخوخة وتحسين الاستفادة من العناصر الغذائية.", en: "An Ascophyllum nodosum seaweed fertiliser supporting balanced growth, stress tolerance, delayed senescence and nutrient uptake." },
+  },
+  "051": {
+    typeLabel: { ar: "سماد", en: "Fertilizer" },
+    summary: { ar: "سماد يحتوي على البورون لدعم الإزهار والعقد وجودة الثمار.", en: "A boron fertilizer to support flowering, fruit set and fruit quality." },
+    composition: [{ ingredient: { ar: "بورون", en: "Boron" }, amount: "15%" }],
+    origin: { ar: "إسبانيا", en: "Spain" },
+    properties: { ar: "يدعم الإزهار والعقد وتكوين حبوب اللقاح وجودة الثمار، ويساعد على نقل السكريات داخل النبات.", en: "Supports flowering, fruit set, pollen formation and fruit quality, and helps move sugars within the plant." },
+    usageGlobal: [{ crop: { ar: "المحاصيل", en: "Crops" }, target: { ar: "دعم التزهير والعقد", en: "Flowering and fruit set" }, rate: { ar: "50–100 سم³ / 100 لتر ماء", en: "50–100 mL / 100 L water" } }],
+  },
+  "052": {
+    typeLabel: { ar: "سماد", en: "Fertilizer" },
+    summary: { ar: "سماد فوسفوري وبوتاسي لدعم التزهير ونمو الجذور وتحجيم الثمار.", en: "A phosphorus and potassium fertilizer for flowering, root growth and fruit sizing." },
+    composition: [
+      { ingredient: { ar: "فوسفور", en: "Phosphorus" }, amount: "42%" },
+      { ingredient: { ar: "بوتاسيوم", en: "Potassium" }, amount: "28%" },
+    ],
+    origin: { ar: "ليتوانيا", en: "Lithuania" },
+    properties: { ar: "فوسفور وبوتاسيوم في صورة فوسفايت لدعم الطاقة والتجذير والتحجيم ورفع مناعة النبات ضد البياض الزغبي وأعفان الجذور.", en: "Phosphorus and potassium in phosphite form to support energy, rooting and fruit sizing and improve plant resistance to downy mildew and root rots." },
+    usageGlobal: [{ crop: { ar: "المحاصيل", en: "Crops" }, target: { ar: "التزهير والتجذير والتحجيم", en: "Flowering, rooting and sizing" }, rate: { ar: "150–200 سم³ / 100 لتر ماء", en: "150–200 mL / 100 L water" } }],
+  },
+  "053": {
+    typeLabel: { ar: "سماد", en: "Fertilizer" },
+    summary: { ar: "سماد معلق بأكسيد الكالسيوم لدعم جودة الثمار ومعالجة أعراض نقص الكالسيوم.", en: "A calcium oxide suspension for fruit quality and calcium deficiency symptoms." },
+    composition: [{ ingredient: { ar: "أكسيد الكالسيوم", en: "Calcium oxide" }, amount: "35%" }],
+    origin: { ar: "إسبانيا", en: "Spain" },
+    properties: { ar: "سماد معلق من أكسيد الكالسيوم على أحماض كربوكسيلية، خالٍ من النيتروجين والسلفات؛ يحسن صلابة الثمار وامتصاص العناصر ويعالج أعراض نقص الكالسيوم.", en: "A calcium oxide suspension on carboxylic acids, free of nitrogen and sulphates; improves fruit firmness and nutrient uptake and addresses calcium deficiency symptoms." },
+    usageGlobal: [{ crop: { ar: "المحاصيل", en: "Crops" }, target: { ar: "دعم الكالسيوم", en: "Calcium support" }, rate: { ar: "1–1.5 كجم / فدان", en: "1–1.5 kg / feddan" } }],
+  },
+  "054": {
+    typeLabel: { ar: "سماد", en: "Fertilizer" },
+    summary: { ar: "مركب فوسفور وبوتاسيوم بصيغة فوسفايت، يذكر الكتالوج استخدامه لدعم مناعة النبات وتحمل الإجهاد.", en: "A phosphorus and potassium phosphite product; the catalogue describes it for plant resilience and stress tolerance." },
+    composition: [
+      { ingredient: { ar: "فوسفور", en: "Phosphorus" }, amount: "42%" },
+      { ingredient: { ar: "بوتاسيوم", en: "Potassium" }, amount: "28%" },
+    ],
+    origin: { ar: "إسبانيا", en: "Spain" },
+    properties: { ar: "فوسفايت يحفز دفاعات النبات وتكوين الفيتوألكسينات والسكريات المتعددة التي تدعم جدر الخلايا ومقاومة الفطريات.", en: "A phosphite that stimulates plant defences and phytoalexin and polysaccharide production, supporting cell walls and resistance to fungal attack." },
+    mixingCompatibility: { ar: "يقبل الخلط مع معظم الأسمدة والمبيدات، باستثناء مركبات النحاس والمركبات القلوية.", en: "Compatible with most fertilisers and pesticides except copper compounds and alkaline products." },
+  },
+  "055": {
+    typeLabel: { ar: "سماد", en: "Fertilizer" },
+    summary: { ar: "مخصب طبيعي يحتوي على حمض الفولفيك والبوتاسيوم والأحماض الأمينية.", en: "A natural fertilizer containing fulvic acid, potassium and amino acids." },
+    composition: [
+      { ingredient: { ar: "حمض الفولفيك", en: "Fulvic acid" }, amount: "60%" },
+      { ingredient: { ar: "بوتاسيوم", en: "Potassium" }, amount: "12%" },
+      { ingredient: { ar: "أحماض أمينية", en: "Amino acids" }, amount: "10%" },
+    ],
+    origin: { ar: "الصين", en: "China" },
+    properties: { ar: "مخصب طبيعي يحسن نمو الكائنات الدقيقة النافعة وسعة التربة التبادلية وتنظيم الحموضة حول الجذور، ويدعم امتصاص العناصر وتحمل الإجهاد.", en: "A natural fertiliser supporting beneficial soil microorganisms, cation exchange and pH balance around roots, nutrient uptake and stress tolerance." },
+    usageGlobal: [
+      { crop: { ar: "المحاصيل", en: "Crops" }, target: { ar: "حقن مع الري", en: "Fertigation" }, rate: { ar: "0.5–1 كجم / فدان", en: "0.5–1 kg / feddan" } },
+      { crop: { ar: "المحاصيل", en: "Crops" }, target: { ar: "رش ورقي", en: "Foliar spray" }, rate: { ar: "150 جم / 100 لتر ماء", en: "150 g / 100 L water" } },
+    ],
+  },
+  "056": {
+    typeLabel: { ar: "سماد", en: "Fertilizer" },
+    summary: { ar: "سماد بوتاسي مرتفع التركيز لدعم حجم الثمار وتبكير النضج.", en: "A high-potassium fertilizer to support fruit size and earlier maturity." },
+    composition: [{ ingredient: { ar: "بوتاسيوم", en: "Potassium" }, amount: "25%" }],
+    origin: { ar: "إسبانيا", en: "Spain" },
+    properties: { ar: "بوتاسيوم عالي في صورة نقية خالية من الكلوريد والسلفات، يدعم حجم الثمار وتبكير النضج والتلوين الطبيعي ورفع السكر.", en: "High-purity potassium free of chloride and sulphate, supporting fruit size, earlier maturity, natural colour and sugar content." },
+  },
+  "057": {
+    typeLabel: { ar: "سماد", en: "Fertilizer" },
+    summary: { ar: "سماد يحتوي على السيليكون والبوتاسيوم لدعم جودة المحصول وتحمل الظروف البيئية.", en: "A silicon and potassium fertilizer for crop quality and resilience to environmental conditions." },
+    composition: [
+      { ingredient: { ar: "سيليكون", en: "Silicon" }, amount: "22%" },
+      { ingredient: { ar: "بوتاسيوم", en: "Potassium" }, amount: "11%" },
+    ],
+    origin: { ar: "إيطاليا", en: "Italy" },
+    properties: { ar: "يساعد على تحمل البرودة والصقيع، ويحسن جودة وصلابة الثمار وقابليتها للتخزين، ويدعم مقاومة النبات والرقاد.", en: "Supports tolerance to cold and frost, improves fruit quality, firmness and storage, and strengthens plant resilience and lodging resistance." },
+    usageGlobal: [{ crop: { ar: "المحاصيل", en: "Crops" }, target: { ar: "دعم البوتاسيوم والسيليكون", en: "Potassium and silicon support" }, rate: { ar: "200–300 سم³ / 100 لتر ماء", en: "200–300 mL / 100 L water" } }],
+  },
+  "058": {
+    typeLabel: { ar: "سماد", en: "Fertilizer" },
+    summary: { ar: "مركب عناصر كبرى مدعوم بالطحالب البحرية لدعم نمو النبات وجودة المحصول.", en: "A major-nutrient blend supported by seaweed for plant growth and crop quality." },
+    composition: [
+      { ingredient: { ar: "طحالب بحرية", en: "Seaweed" }, amount: "30%" },
+      { ingredient: { ar: "بوتاسيوم", en: "Potassium" }, amount: "7.2%" },
+      { ingredient: { ar: "نيتروجين", en: "Nitrogen" }, amount: "7.2%" },
+      { ingredient: { ar: "فوسفور", en: "Phosphorus" }, amount: "4.8%" },
+    ],
+    origin: { ar: "إسبانيا", en: "Spain" },
+    properties: { ar: "مركب N-P-K مدعوم بالطحالب البحرية لدعم النبات خلال مراحل النمو الحرجة وتحسين جودة المحصول.", en: "An N-P-K blend supported by seaweed to support plants through critical growth stages and improve crop quality." },
+    mixingCompatibility: { ar: "يقبل الخلط مع معظم الأسمدة والمبيدات، باستثناء مركبات النحاس والمركبات القلوية.", en: "Compatible with most fertilisers and pesticides except copper compounds and alkaline products." },
+  },
+  "059": {
+    typeLabel: { ar: "سماد", en: "Fertilizer" },
+    summary: { ar: "تركيبة عناصر غذائية كبرى وصغرى مدعومة بالأحماض الأمينية.", en: "A blend of major and micronutrients supported by amino acids." },
+    composition: [
+      { ingredient: { ar: "أحماض أمينية", en: "Amino acids" }, amount: "24.68%" },
+      { ingredient: { ar: "كبريت", en: "Sulphur" }, amount: "4.8%" },
+      { ingredient: { ar: "بورون", en: "Boron" }, amount: "1%" },
+      { ingredient: { ar: "منجنيز", en: "Manganese" }, amount: "2%" },
+      { ingredient: { ar: "نيتروجين", en: "Nitrogen" }, amount: "10.15%" },
+      { ingredient: { ar: "زنك", en: "Zinc" }, amount: "3%" },
+      { ingredient: { ar: "حديد", en: "Iron" }, amount: "3.5%" },
+      { ingredient: { ar: "ماغنسيوم", en: "Magnesium" }, amount: "1%" },
+      { ingredient: { ar: "نحاس", en: "Copper" }, amount: "1%" },
+    ],
+    origin: { ar: "الصين", en: "China" },
+    properties: { ar: "تركيبة عناصر كبرى وصغرى وأحماض أمينية لدعم التغذية والنمو وتحمل الإجهاد.", en: "A macro- and micronutrient blend with amino acids for plant nutrition, growth and stress tolerance." },
+  },
+  "060": {
+    typeLabel: { ar: "سماد", en: "Fertilizer" },
+    summary: { ar: "تركيبة عناصر صغرى لعلاج نقص العناصر ودعم النبات في ظروف الإجهاد.", en: "A micronutrient blend for deficiency correction and plant support under stress." },
+    composition: [
+      { ingredient: { ar: "كبريت", en: "Sulphur" }, amount: "10.8%" },
+      { ingredient: { ar: "حديد", en: "Iron" }, amount: "7%" },
+      { ingredient: { ar: "منجنيز", en: "Manganese" }, amount: "7%" },
+      { ingredient: { ar: "زنك", en: "Zinc" }, amount: "5%" },
+      { ingredient: { ar: "نحاس", en: "Copper" }, amount: "1%" },
+      { ingredient: { ar: "بورون", en: "Boron" }, amount: "1%" },
+    ],
+    origin: { ar: "تركيا", en: "Türkiye" },
+    properties: { ar: "تركيبة عناصر صغرى تساعد على تصحيح أوجه النقص ودعم النمو.", en: "A micronutrient blend that helps correct deficiencies and support plant growth." },
+  },
+  "061": {
+    typeLabel: { ar: "سماد", en: "Fertilizer" },
+    summary: { ar: "سماد سائل متخصص لعلاج نقص الكالسيوم والبورون وتحسين جودة الثمار.", en: "A liquid fertilizer for calcium and boron deficiency and fruit quality." },
+    composition: [
+      { ingredient: { ar: "كالسيوم", en: "Calcium" }, amount: "11%" },
+      { ingredient: { ar: "بورون", en: "Boron" }, amount: "1%" },
+    ],
+    origin: { ar: "تركيا", en: "Türkiye" },
+    properties: { ar: "سماد سائل متخصص لنقص الكالسيوم والبورون؛ يحسن صلابة وحجم الثمار والعقد وخصوبة حبوب اللقاح، ويساعد على إطالة التخزين بعد الحصاد.", en: "A liquid fertiliser for calcium and boron deficiency; supports fruit firmness and size, fruit set and pollen fertility, and post-harvest storage." },
+    usageGlobal: [{ crop: { ar: "المحاصيل", en: "Crops" }, target: { ar: "رش ورقي لدعم الكالسيوم والبورون", en: "Foliar calcium and boron support" }, rate: { ar: "100–200 سم³ / 100 لتر ماء", en: "100–200 mL / 100 L water" } }],
+  },
+  "062": {
+    typeLabel: { ar: "سماد", en: "Fertilizer" },
+    summary: { ar: "تركيبة تحتوي على البورون والموليبدينوم والماغنسيوم والكبريت لزيادة التزهير ودعم العقد.", en: "A blend of boron, molybdenum, magnesium and sulphur to support flowering and fruit set." },
+    composition: [
+      { ingredient: { ar: "بورون", en: "Boron" }, amount: "4.5%" },
+      { ingredient: { ar: "ماغنسيوم", en: "Magnesium" }, amount: "3.5%" },
+      { ingredient: { ar: "موليبدينوم", en: "Molybdenum" }, amount: "6%" },
+      { ingredient: { ar: "كبريت", en: "Sulphur" }, amount: "4.3%" },
+      { ingredient: { ar: "حمض الستريك", en: "Citric acid" }, amount: "8%" },
+    ],
+    origin: { ar: "إسبانيا", en: "Spain" },
+    properties: { ar: "تركيبة بورون وموليبدينوم وماغنسيوم وكبريت مع حمض الستريك لدعم التزهير والإخصاب والعقد وتقليل تساقط الأزهار وسرعة امتصاص العناصر.", en: "Boron, molybdenum, magnesium and sulphur with citric acid to support flowering, fertilisation and fruit set, reduce flower drop and improve nutrient uptake." },
+  },
+  "063": {
+    typeLabel: { ar: "سماد", en: "Fertilizer" },
+    summary: { ar: "تركيبة من الكالسيوم والماغنسيوم والنيتروجين لدعم النمو وجودة المحاصيل.", en: "A calcium, magnesium and nitrogen blend for plant growth and crop quality." },
+    composition: [
+      { ingredient: { ar: "أكسيد كالسيوم", en: "Calcium oxide" }, amount: "14%" },
+      { ingredient: { ar: "نيتروجين", en: "Nitrogen" }, amount: "11.5%" },
+      { ingredient: { ar: "أكسيد ماغنسيوم", en: "Magnesium oxide" }, amount: "4.5%" },
+    ],
+    origin: { ar: "اليونان", en: "Greece" },
+    properties: { ar: "تركيبة متوازنة من الكالسيوم والماغنسيوم والنيتروجين تقوي جدر الخلايا وتدعم النمو وجودة المحاصيل وتساعد على تقليل ظاهرة Black Stem في العنب.", en: "A balanced calcium, magnesium and nitrogen blend that strengthens cell walls, supports growth and crop quality, and helps reduce black stem in grapes." },
+    usageGlobal: [{ crop: { ar: "المحاصيل", en: "Crops" }, target: { ar: "دعم النمو", en: "Growth support" }, rate: { ar: "200 سم³ / 100 لتر ماء", en: "200 mL / 100 L water" } }],
+  },
+  "064": {
+    typeLabel: { ar: "سماد", en: "Fertilizer" },
+    summary: { ar: "سماد سائل يحتوي على البورون والموليبدينوم ومستخلصات الطحالب البحرية.", en: "A liquid fertilizer containing boron, molybdenum and seaweed extracts." },
+    composition: [
+      { ingredient: { ar: "موليبدينوم", en: "Molybdenum" }, amount: "2.8%" },
+      { ingredient: { ar: "بورون", en: "Boron" }, amount: "1.1%" },
+    ],
+    origin: { ar: "إسبانيا", en: "Spain" },
+    properties: { ar: "سماد سائل ذائب يحتوي على البورون والموليبدينوم ومستخلصات الطحالب؛ يدعم اختزال النيتروجين والتزهير والتلقيح والعقد.", en: "A water-soluble liquid fertiliser with boron, molybdenum and seaweed extracts, supporting nitrogen reduction, flowering, pollination and fruit set." },
+    usageGlobal: [{ crop: { ar: "المحاصيل", en: "Crops" }, target: { ar: "دعم التزهير", en: "Flowering support" }, rate: { ar: "500 سم³ / فدان", en: "500 mL / feddan" } }],
+  },
+  "065": {
+    typeLabel: { ar: "سماد", en: "Fertilizer" },
+    summary: { ar: "سماد مركب كامل الذوبان يحتوي على النيتروجين والفوسفور والبوتاسيوم بنسب متوازنة.", en: "A fully water-soluble compound fertilizer with balanced nitrogen, phosphorus and potassium." },
+    composition: [
+      { ingredient: { ar: "نيتروجين", en: "Nitrogen" }, amount: "19%" },
+      { ingredient: { ar: "فوسفور", en: "Phosphorus" }, amount: "19%" },
+      { ingredient: { ar: "بوتاسيوم", en: "Potassium" }, amount: "19%" },
+    ],
+    origin: { ar: "تايوان", en: "Taiwan" },
+    properties: { ar: "سماد مركب N-P-K كامل الذوبان بلا رواسب؛ يدعم الشتلات والجذور والنمو الخضري ويمكن استخدامه رشًا أو مع التسميد الأرضي.", en: "A fully soluble N-P-K fertiliser with no residue, supporting seedlings, roots and vegetative growth; suitable for foliar or soil application." },
+  },
+  "066": {
+    typeLabel: { ar: "سماد", en: "Fertilizer" },
+    summary: { ar: "سماد مركب كامل الذوبان بتركيز مرتفع من البوتاسيوم لدعم نمو الثمار وجودتها.", en: "A fully soluble compound fertilizer with high potassium for fruit growth and quality." },
+    composition: [
+      { ingredient: { ar: "نيتروجين", en: "Nitrogen" }, amount: "5%" },
+      { ingredient: { ar: "فوسفور", en: "Phosphorus" }, amount: "8%" },
+      { ingredient: { ar: "بوتاسيوم", en: "Potassium" }, amount: "43%" },
+      { ingredient: { ar: "كبريت", en: "Sulphur" }, amount: "2.4%" },
+    ],
+    origin: { ar: "تايوان", en: "Taiwan" },
+    properties: { ar: "سماد كامل الذوبان غني بالبوتاسيوم لتحجيم الثمار وتحسين جودتها وقدرتها التخزينية؛ سريع الامتصاص عبر الجذور والأوراق.", en: "A fully soluble potassium-rich fertiliser for fruit sizing, quality and storage, rapidly absorbed through roots and leaves." },
+    usageGlobal: [{ crop: { ar: "المحاصيل", en: "Crops" }, target: { ar: "رش ورقي أو ري أرضي", en: "Foliar or soil application" }, rate: { ar: "250–350 جم / 100 لتر ماء للرش الورقي", en: "250–350 g / 100 L water for foliar spray" } }],
+  },
+  "067": {
+    typeLabel: { ar: "معالج ملوحة", en: "Salinity treatment" },
+    summary: {
+      ar: "معالج ملوحة يحتوي على حمض اللجنوسلفونيك والكالسيوم لتحسين التربة المتأثرة بالأملاح، خاصة أملاح الصوديوم.",
+      en: "A salinity treatment containing lignosulfonic acid and calcium for salt-affected soils, especially sodium salts.",
+    },
+    composition: [
+      { ingredient: { ar: "حمض اللجنوسلفونيك", en: "Lignosulfonic acid" }, amount: "36.6%" },
+      { ingredient: { ar: "كالسيوم", en: "Calcium" }, amount: "10%" },
+    ],
+    origin: { ar: "إسبانيا", en: "Spain" },
+    properties: { ar: "معالج ملوحة يساعد على تحسين بنية التربة باستبدال الصوديوم بالكالسيوم، وتحسين امتصاص العناصر وتقوية الجذور وتقليل الإجهاد الملحي.", en: "A salinity treatment that improves soil structure by replacing sodium with calcium, supporting nutrient uptake and root strength and reducing salt stress." },
+  },
+  "068": {
+    typeLabel: { ar: "معالج ملوحة", en: "Salinity treatment" },
+    summary: {
+      ar: "مركب لعلاج الملوحة وتحسين بنية التربة وكفاءة امتصاص العناصر.",
+      en: "A salinity treatment for improving soil structure and nutrient uptake.",
+    },
+    composition: [
+      { ingredient: { ar: "بوتاسيوم", en: "Potassium" }, amount: "17.5%" },
+      { ingredient: { ar: "كالسيوم", en: "Calcium" }, amount: "15%" },
+      { ingredient: { ar: "نيتروجين", en: "Nitrogen" }, amount: "8%" },
+      { ingredient: { ar: "كبريت", en: "Sulphur" }, amount: "15.5%" },
+      { ingredient: { ar: "حمض الستريك", en: "Citric acid" }, amount: "5%" },
+    ],
+    origin: { ar: "إسبانيا", en: "Spain" },
+    properties: { ar: "تركيبة عناصر متكاملة لتقليل أثر أملاح التربة وتحسين بنية التربة ونفاذيتها وكفاءة امتصاص النبات.", en: "A multi-nutrient blend that reduces the effects of soil salts and improves soil structure, permeability and plant uptake." },
+    usageGlobal: [{ crop: { ar: "الأراضي المتأثرة بالملوحة", en: "Saline soils" }, target: { ar: "ري بالتنقيط، وتكرر حسب حالة الأرض كل 15–20 يومًا", en: "Drip irrigation; repeat every 15–20 days depending on soil conditions" }, rate: { ar: "500 جم / فدان", en: "500 g / feddan" } }],
   },
 } satisfies Partial<Record<string, Partial<Product>>>;
 

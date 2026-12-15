@@ -7,7 +7,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { products } from "../../content/products";
 import type { LandingStrings } from "../../content/strings/types";
-import type { Category, PesticideSubtype } from "../../content/schema";
+import type { Category } from "../../content/schema";
 import { categoryPath, localizedPath, localePath, productPath } from "../lib/routes";
 import { QuoteDialog } from "./quote-dialog";
 
@@ -23,14 +23,6 @@ const categoryOrder: Category[] = [
   "fertilizers",
   "salinity-treatments",
 ];
-const subtypeOrder: PesticideSubtype[] = [
-  "nematicides",
-  "fungicides",
-  "insecticides",
-  "acaricides",
-  "herbicides",
-];
-
 function LanguageSwitcher({
   locale,
   href,
@@ -66,11 +58,13 @@ export function SiteHeader({ locale, strings, overlay = false }: Props) {
   const [selected, setSelected] = useState<Category>("pesticides");
   const openTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const selectedProducts = products.filter((product) => product.category === selected);
+  const selectedProducts = products
+    .filter((product) => product.category === selected)
+    .sort((a, b) => a.name[locale].localeCompare(b.name[locale], locale))
+    .slice(0, 20);
   const selectedCategory = strings.categories.items.find(
     (category) => category.slug === selected,
   );
-
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") {
@@ -117,25 +111,29 @@ export function SiteHeader({ locale, strings, overlay = false }: Props) {
           <Image src="/brand/crest-horizontal.svg" alt="" width={250} height={100} priority />
         </Link>
         <nav className="desktop-nav" aria-label={strings.nav.navigation}>
-          <Link href={homeHref} data-scroll-to-top>{strings.nav.home}</Link>
           <div
             className="mega-menu-wrap"
             onMouseEnter={scheduleOpen}
             onMouseLeave={scheduleClose}
             onFocus={scheduleOpen}
           >
-            <button
+            <Link
               className="nav-menu-trigger"
-              type="button"
+              href={productsHref}
+              data-scroll-to-top
               aria-expanded={menuOpen}
               aria-haspopup="true"
-              onClick={() => setMenuOpen((open) => !open)}
+              onClick={closeMenus}
             >
               {strings.nav.products}
               <ChevronDown size={16} aria-hidden="true" />
-            </button>
+            </Link>
             {menuOpen && (
-              <div className="mega-menu" role="region" aria-label={strings.nav.products}>
+              <div
+                className="mega-menu"
+                role="region"
+                aria-label={strings.nav.products}
+              >
                 <div className="mega-rail">
                   <Link
                     className="mega-all-link"
@@ -144,11 +142,9 @@ export function SiteHeader({ locale, strings, overlay = false }: Props) {
                     onClick={closeMenus}
                   >
                     {strings.nav.products}
-                    <span>{products.length.toString().padStart(2, "0")}</span>
                   </Link>
                   {categoryOrder.map((category) => {
                     const copy = strings.categories.items.find((item) => item.slug === category);
-                    const count = products.filter((product) => product.category === category).length;
                     return (
                       <button
                         key={category}
@@ -159,7 +155,6 @@ export function SiteHeader({ locale, strings, overlay = false }: Props) {
                         onClick={() => setSelected(category)}
                       >
                         {copy?.title}
-                        <span>{count.toString().padStart(2, "0")}</span>
                       </button>
                     );
                   })}
@@ -171,52 +166,25 @@ export function SiteHeader({ locale, strings, overlay = false }: Props) {
                       {selectedCategory?.title}
                     </Link>
                   </div>
-                  {selected === "pesticides" ? (
-                    <div className="mega-subtypes">
-                      {subtypeOrder.map((subtype) => {
-                        const label = strings.categories.subtypeLabels[subtype];
-                        const subtypeProducts = selectedProducts.filter(
-                          (product) => product.subtype === subtype,
-                        );
-                        return (
-                          <section key={subtype}>
-                            <Link
-                              className="mega-subtype-title"
-                              href={categoryPath(locale, "pesticides", subtype)}
-                              onClick={closeMenus}
-                            >
-                              {label}
-                            </Link>
-                            <div className="mega-subtype-products">
-                              {subtypeProducts.map((product) => (
-                                <Link
-                                  className="mega-product-link"
-                                  href={productPath(locale, product.id)}
-                                  key={product.id}
-                                  onClick={closeMenus}
-                                >
-                                  {product.name[locale]}
-                                </Link>
-                              ))}
-                            </div>
-                          </section>
-                        );
-                      })}
-                    </div>
-                  ) : (
-                    <div className="mega-product-list">
-                      {selectedProducts.map((product) => (
-                        <Link
-                          className="mega-product-link"
-                          href={productPath(locale, product.id)}
-                          key={product.id}
-                          onClick={closeMenus}
-                        >
-                          {product.name[locale]}
-                        </Link>
-                      ))}
-                    </div>
-                  )}
+                  <div className="mega-product-list">
+                    {selectedProducts.map((product) => (
+                      <Link
+                        className="mega-product-link"
+                        href={productPath(locale, product.id)}
+                        key={product.id}
+                        onClick={closeMenus}
+                      >
+                        {product.name[locale]}
+                      </Link>
+                    ))}
+                  </div>
+                  <Link
+                    className="mega-view-all"
+                    href={categoryPath(locale, selected)}
+                    onClick={closeMenus}
+                  >
+                    {strings.categories.viewAll}
+                  </Link>
                 </div>
               </div>
             )}
@@ -243,56 +211,38 @@ export function SiteHeader({ locale, strings, overlay = false }: Props) {
       </div>
       {mobileOpen && (
         <nav className="mobile-drawer" aria-label={strings.nav.openMenu}>
-          <Link href={homeHref} data-scroll-to-top onClick={closeMenus}>{strings.nav.home}</Link>
+          <Link href={productsHref} data-scroll-to-top onClick={closeMenus}>
+            {strings.nav.products}
+          </Link>
           <div className="mobile-accordions">
             {categoryOrder.map((category) => {
               const copy = strings.categories.items.find((item) => item.slug === category);
-              const categoryProducts = products.filter((product) => product.category === category);
+              const categoryProducts = products
+                .filter((product) => product.category === category)
+                .sort((a, b) => a.name[locale].localeCompare(b.name[locale], locale))
+                .slice(0, 20);
               return (
                 <details key={category}>
                   <summary>
                     {copy?.title}
                     <ChevronDown size={18} aria-hidden="true" />
                   </summary>
-                  {category === "pesticides"
-                    ? subtypeOrder.map((subtype) => {
-                        const label = strings.categories.subtypeLabels[subtype];
-                        return (
-                        <details className="mobile-subtype" key={subtype}>
-                          <summary>
-                            {label}
-                            <ChevronDown size={16} aria-hidden="true" />
-                          </summary>
-                          <Link
-                            className="mobile-subtype-all"
-                            href={categoryPath(locale, "pesticides", subtype)}
-                            onClick={closeMenus}
-                          >
-                            {strings.categories.link}
-                          </Link>
-                          {categoryProducts
-                            .filter((product) => product.subtype === subtype)
-                            .map((product) => (
-                              <Link
-                                key={product.id}
-                                href={productPath(locale, product.id)}
-                                onClick={closeMenus}
-                              >
-                                {product.name[locale]}
-                              </Link>
-                            ))}
-                        </details>
-                        );
-                      })
-                    : categoryProducts.map((product) => (
-                        <Link
-                          key={product.id}
-                          href={productPath(locale, product.id)}
-                          onClick={closeMenus}
-                        >
-                          {product.name[locale]}
-                        </Link>
-                      ))}
+                  {categoryProducts.map((product) => (
+                    <Link
+                      key={product.id}
+                      href={productPath(locale, product.id)}
+                      onClick={closeMenus}
+                    >
+                      {product.name[locale]}
+                    </Link>
+                  ))}
+                  <Link
+                    className="mobile-category-all"
+                    href={categoryPath(locale, category)}
+                    onClick={closeMenus}
+                  >
+                    {strings.categories.viewAll}
+                  </Link>
                 </details>
               );
             })}

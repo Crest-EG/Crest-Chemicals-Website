@@ -25,13 +25,20 @@ export function SiteFooter({ locale, strings }: Props) {
         <MagneticAction>
           <Link className={`footer-talk${locale === "ar" ? " footer-talk-ar" : ""}`} href={localePath(locale, "/contact/")}>
             <span>{locale === "ar" ? "خلّينا نتكلم" : "Let’s talk"}</span>
-            <ArrowUpRight size={25} aria-hidden="true" />
+            <ArrowUpRight className="directional-arrow" size={25} aria-hidden="true" />
           </Link>
         </MagneticAction>
       </div>
       <div className="footer-main">
         <div className="footer-brand">
-          <h2 className="footer-brand-title">{strings.siteName}</h2>
+          <h2 className="footer-brand-title">
+            <Image
+              src="/brand/crest-english-wordmark.svg"
+              alt={strings.siteName}
+              width={915}
+              height={108}
+            />
+          </h2>
           <p>{strings.footer.note}</p>
         </div>
         <div className="footer-address">
@@ -69,7 +76,9 @@ export function SiteFooter({ locale, strings }: Props) {
           <a href={siteConfig.social.linkedin} aria-label={strings.footer.socialNames.linkedin} target="_blank" rel="noreferrer"><span className="social-letter social-linkedin">in</span></a>
         </div>
       </div>
-      <div className="footer-wordmark" aria-hidden="true">CREST CHEMICALS</div>
+      <div className="footer-wordmark" aria-hidden="true">
+        <Image src="/brand/crest-english-wordmark.svg" alt="" width={915} height={108} />
+      </div>
       <div className="footer-legal">
         <span>© {year} {strings.siteName}. {strings.footer.rights}</span>
         <span className="footer-legal-links">

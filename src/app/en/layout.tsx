@@ -12,15 +12,14 @@ const arabic = localFont({
   variable: "--font-arabic",
   display: "swap",
   preload: false,
-  fallback: ["Tahoma", "Arial", "sans-serif"],
 });
 
-const latin = localFont({
-  src: "../../../public/fonts/inter-variable.woff2",
-  variable: "--font-latin",
-  weight: "100 900",
+const hero = localFont({
+  src: "../../../public/fonts/bodoni-moda-latin-variable.woff2",
+  weight: "400 700",
+  variable: "--font-hero",
   display: "swap",
-  fallback: ["Arial", "sans-serif"],
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -43,7 +42,7 @@ export const metadata: Metadata = {
 
 export default function EnglishLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" dir="ltr" data-scroll-behavior="smooth" className={`${arabic.variable} ${latin.variable}`}>
+    <html lang="en" dir="ltr" data-scroll-behavior="smooth" className={`${arabic.variable} ${hero.variable}`}>
       <body id="top">
         <RouteScrollReset />
         <GlobalStructuredData locale="en" />

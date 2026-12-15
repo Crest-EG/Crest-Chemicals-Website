@@ -177,10 +177,10 @@ interface Product {
 
 **About** — who Crest is (approved claims), how technical support works (engineers visit farms), **global agencies** grid (logos + country caption, from `content/suppliers.ts` + `public/suppliers/`). Vision/mission/values only if the user supplies text; otherwise omit (never filler).
 
-**Contact** — contact cards, social links, map, inline quote form, FAQ.
+**Contact** — contact cards, social links, direct map link beside the address, inline quote form, FAQ.
 - Phones: `(+2) 03 4277562` and `(+2) 01099887702` (`tel:` links in international format), email `info@crest-chemicals.com`, WhatsApp button.
 - Address AR: عمارات بانوراما (د)، نهاية كوبري 14 مايو، سموحة، الإسكندرية. EN: Panorama Buildings (D), end of 14th of May Bridge, Smouha, Alexandria, Egypt.
-- Map: lazy-loaded embed `https://maps.google.com/maps?q=31.2101152,29.9621744&z=16&output=embed` + button "Open in Google Maps" → `https://maps.app.goo.gl/x6yigG8QXXJu8n3C6`.
+- Map: link beside the address, "Open in Google Maps" → `https://maps.app.goo.gl/x6yigG8QXXJu8n3C6`; no embedded map.
 - **Do not display working hours.**
 - FAQ (accordion, 6–8 items), answers strictly from the approved claims: what Crest is; how to request a quotation; deferred/installment payment; engineers' farm visits; where to get technical sheets; where products are sourced from; how to reach us. No delivery, price or registration claims.
 
@@ -232,7 +232,7 @@ Not used as a source and no redirect map. The old WordPress site had little traf
 ## 15. Build & deploy (Cloudflare Pages)
 
 - `next.config`: `output: 'export'`, `trailingSlash: true`, `images.unoptimized: true`. Scripts: `dev`, `build`, `validate:content`. Add `.nvmrc`.
-- `public/_headers`: long cache for hashed assets, basic security headers, CSP allowing `youtube-nocookie.com` frames, `i.ytimg.com` images, the Google Maps embed, and the Apps Script endpoint.
+- `public/_headers`: long cache for hashed assets, basic security headers, CSP allowing `youtube-nocookie.com` frames, `i.ytimg.com` images, and the Apps Script endpoint.
 - `docs/DEPLOY.md` (short, step by step): push to GitHub → Cloudflare dashboard → Workers & Pages → Create → Pages → Connect to Git → preset **Next.js (Static HTML Export)**, build `npx next build`, output `out`, env `NEXT_PUBLIC_LEADS_WEBHOOK_URL` and `NODE_VERSION` → review on the temporary `*.pages.dev` URL → attach the custom domain last.
 - **Warning to include in DEPLOY.md:** `info@crest-chemicals.com` runs on the same domain. Don't change nameservers/DNS until the email records (MX, SPF, DKIM) are copied exactly into Cloudflare DNS; otherwise email stops.
 

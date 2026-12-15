@@ -25,7 +25,16 @@ export interface ProductStrings {
     productCode: string;
     requestQuote: string;
     technicalSheet: string;
+    technicalSupport: string;
     related: string;
+    dataPanelTitle: string;
+    facts: {
+      brand: string;
+      classification: string;
+      formulation: string;
+      packaging: string;
+      origin: string;
+    };
     sections: {
       summary: string;
       composition: string;
@@ -36,6 +45,7 @@ export interface ProductStrings {
       mixingCompatibility: string;
       ministryUsage: string;
       globalUsage: string;
+      applicationRates: string;
       packaging: string;
       origin: string;
     };
@@ -97,7 +107,16 @@ export const productStrings = {
       productCode: "كود المنتج",
       requestQuote: "اطلب عرض سعر",
       technicalSheet: "النشرة الفنية",
+      technicalSupport: "الدعم الفني",
       related: "منتجات ذات صلة",
+      dataPanelTitle: "مواصفات وتوصيات المنتج",
+      facts: {
+        brand: "العلامة التجارية",
+        classification: "التصنيف",
+        formulation: "التركيبة",
+        packaging: "العبوة",
+        origin: "بلد المنشأ",
+      },
       sections: {
         summary: "نبذة عن المنتج",
         composition: "التركيب",
@@ -108,6 +127,7 @@ export const productStrings = {
         mixingCompatibility: "التوافق عند الخلط",
         ministryUsage: "توصيات وزارة الزراعة",
         globalUsage: "بعض التوصيات العالمية للمادة الفعالة",
+        applicationRates: "معدلات الاستخدام",
         packaging: "العبوات",
         origin: "بلد المنشأ",
       },
@@ -167,7 +187,16 @@ export const productStrings = {
       productCode: "Product code",
       requestQuote: "Request a quotation",
       technicalSheet: "Technical sheet",
+      technicalSupport: "Technical support",
       related: "Related products",
+      dataPanelTitle: "Product specifications & recommendations",
+      facts: {
+        brand: "Brand",
+        classification: "Classification",
+        formulation: "Formulation",
+        packaging: "Packaging",
+        origin: "Country of origin",
+      },
       sections: {
         summary: "About this product",
         composition: "Composition",
@@ -178,6 +207,7 @@ export const productStrings = {
         mixingCompatibility: "Mixing compatibility",
         ministryUsage: "Ministry of Agriculture recommendations",
         globalUsage: "Global recommendations for the active ingredient",
+        applicationRates: "Application rates",
         packaging: "Packaging",
         origin: "Country of origin",
       },

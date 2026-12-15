@@ -26,14 +26,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { category } = await params;
   if (!categories.includes(category as Category)) notFound();
-  const typedCategory = category as Category;
-  const copy = productStrings.ar.catalog;
-  return pageMetadata({
-    locale: "ar",
-    path: `/products/category/${typedCategory}/`,
-    title: `${copy.categories[typedCategory]} | كرست للكيماويات`,
-    description: copy.categoryDescriptions[typedCategory],
-  });
+  return pageMetadata({ locale: "ar", path: `/products/category/${category}/`, title: productStrings.ar.catalog.categories[category as Category], description: productStrings.ar.catalog.categoryDescriptions[category as Category] });
 }
 
 export default async function ArabicCategoryPage({

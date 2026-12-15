@@ -1,10 +1,6 @@
 import Link from "next/link";
-import {
-  ArrowLeft,
-  ArrowRight,
-  ArrowUpLeft,
-  ArrowUpRight,
-} from "lucide-react";
+import Image from "next/image";
+import { ArrowUpRight } from "lucide-react";
 import { products } from "../../content/products";
 import { trials } from "../../content/trials";
 import type { Category } from "../../content/schema";
@@ -12,17 +8,16 @@ import type { LandingStrings } from "../../content/strings/types";
 import { siteConfig } from "../../site.config";
 import { categoryPath, localePath, productPath } from "../lib/routes";
 import { getProductImages } from "../lib/product-assets";
-import { MagneticAction } from "./magnetic-action";
 import { HeroStoryBackground } from "./hero-story-background";
 import { QuoteDialog } from "./quote-dialog";
 import { Reveal } from "./reveal";
 import { SiteFooter } from "./site-footer";
 import { SiteHeader } from "./site-header";
 import { TrialSection } from "./trial-section";
-import { WordRoll } from "./word-roll";
 import { WhyCrestSection } from "./why-crest-section";
 import { FeaturedProductsScene } from "./featured-products-scene";
 import { pageStrings } from "../../content/strings/pages";
+import { LandingCta } from "./landing-cta";
 
 type Props = {
   locale: "ar" | "en";
@@ -36,49 +31,51 @@ const categoryOrder: Category[] = [
   "salinity-treatments",
 ];
 
+const categoryImages: Record<Category, string> = {
+  pesticides: "/images/categories/Pesticides.webp",
+  "growth-regulators": "/images/categories/Growth Regulators.webp",
+  fertilizers: "/images/categories/Fertilizers.webp",
+  "salinity-treatments": "/images/categories/Salinity Treatments.webp",
+};
+
 export function HomePage({ locale, strings }: Props) {
   const categoryCopy = new Map(
     strings.categories.items.map((category) => [category.slug, category]),
   );
-  const featured = products.filter((product) => product.featured || product.id === "002").slice(0, 7);
-  const isArabic = locale === "ar";
-  const NextArrow = isArabic ? ArrowLeft : ArrowRight;
-  const UpArrow = isArabic ? ArrowUpLeft : ArrowUpRight;
+  const featuredIds = ["006", "018", "020", "030", "028", "037"];
+  const featured = featuredIds.flatMap((id) => {
+    const product = products.find((item) => item.id === id);
+    return product ? [product] : [];
+  });
+  const UpArrow = ArrowUpRight;
 
   return (
     <>
       <a className="skip-link" href="#main-content">{strings.nav.skipLink}</a>
       <SiteHeader locale={locale} strings={strings} overlay />
       <main id="main-content">
-        <HeroStoryBackground>
-          <section className="hero-section" aria-labelledby="hero-title">
+        <HeroStoryBackground
+          imageAlt={strings.hero.imageAlt}
+          actionsLabel={strings.cta.title}
+          hero={
             <div className="hero-content page-gutter">
               <div className="hero-copy">
-                <span className="eyebrow eyebrow-light">
-                  {strings.hero.eyebrow}
-                </span>
-                <h1 id="hero-title" aria-label={strings.hero.title}>
-                  {strings.hero.titleLead}<WordRoll words={strings.hero.titleWords} direction={isArabic ? "rtl" : "ltr"} />
-                </h1>
+                <span className="eyebrow eyebrow-light">{strings.hero.eyebrow}</span>
+                <h1 id="hero-title">{strings.hero.title}</h1>
                 <p>{strings.hero.text}</p>
               </div>
             </div>
-          </section>
-
-          <section className="hero-cta-section" id="contact" aria-label={strings.cta.title}>
-            <div className="scene-cta-actions">
-              <MagneticAction>
-                <QuoteDialog locale={locale} strings={strings} />
-              </MagneticAction>
-              <MagneticAction>
-                <a className="button scene-cta-secondary" href={`${siteConfig.whatsapp}?text=${encodeURIComponent(locale === "ar" ? "مرحبًا، أود الاستفسار عن منتجات كرست." : "Hello, I would like to enquire about Crest products.")}`} target="_blank" rel="noreferrer">
-                  {strings.cta.whatsapp}
-                  <UpArrow size={17} aria-hidden="true" />
-                </a>
-              </MagneticAction>
+          }
+          actions={
+            <div className="hero-actions">
+              <QuoteDialog locale={locale} strings={strings} />
+              <a className="button hero-whatsapp-button" href={`${siteConfig.whatsapp}?text=${encodeURIComponent(locale === "ar" ? "مرحبًا، أود الاستفسار عن منتجات كرست." : "Hello, I would like to enquire about Crest products.")}`} target="_blank" rel="noreferrer">
+                {strings.cta.whatsapp}
+                <UpArrow className="directional-arrow" size={17} aria-hidden="true" />
+              </a>
             </div>
-          </section>
-        </HeroStoryBackground>
+          }
+        />
 
         <section className="about-section page-gutter" id="about" aria-labelledby="about-title">
           <Reveal className="about-copy">
@@ -87,29 +84,30 @@ export function HomePage({ locale, strings }: Props) {
             <p>{strings.about.text}</p>
             <Link className="text-link" href={localePath(locale, "/about/")}>
               {strings.about.link}
-              <UpArrow size={17} aria-hidden="true" />
+              <UpArrow className="directional-arrow" size={17} aria-hidden="true" />
             </Link>
           </Reveal>
         </section>
 
         <section className="categories-section section-pad" id="categories" aria-labelledby="categories-title">
           <div className="page-gutter">
-            <Reveal className="section-heading">
-              <span className="eyebrow">{strings.categories.eyebrow}</span>
+            <Reveal className="section-heading category-heading">
               <h2 id="categories-title">{strings.categories.title}</h2>
             </Reveal>
-            <div className="category-list">
+            <div className="category-grid">
               {categoryOrder.map((category, index) => {
                 const copy = categoryCopy.get(category);
-                const count = products.filter((product) => product.category === category).length;
                 return (
                   <Reveal key={category} delay={index * 0.045}>
-                    <Link className="category-row" href={categoryPath(locale, category)}>
-                      <span className="category-number">{String(index + 1).padStart(2, "0")}</span>
-                      <span className="category-name">{copy?.title}</span>
-                      <span className="category-description">{copy?.description}</span>
-                      <span className="category-count">{String(count).padStart(2, "0")}</span>
-                      <span className="category-arrow" aria-hidden="true"><NextArrow size={19} /></span>
+                    <Link className="category-card" href={categoryPath(locale, category)} aria-label={copy?.title}>
+                      <Image
+                        className="category-card-image"
+                        src={categoryImages[category]}
+                        alt=""
+                        fill
+                        sizes="(max-width: 700px) 72vw, (max-width: 1100px) 42vw, 23vw"
+                      />
+                      <span className="category-card-name">{copy?.title}</span>
                     </Link>
                   </Reveal>
                 );
@@ -135,6 +133,8 @@ export function HomePage({ locale, strings }: Props) {
         <WhyCrestSection copy={strings.reasons} intro={strings.about.text} />
 
         <TrialSection locale={locale} copy={pageStrings[locale].trials} trials={trials} />
+
+        <LandingCta locale={locale} />
 
       </main>
       <SiteFooter locale={locale} strings={strings} />

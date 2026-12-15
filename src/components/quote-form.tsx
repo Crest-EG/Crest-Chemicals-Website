@@ -23,7 +23,6 @@ export function QuoteForm({
   mode,
   onSuccess,
 }: Props) {
-  const [channel, setChannel] = useState<"whatsapp" | "email">("whatsapp");
   const [selectedProductId, setSelectedProductId] = useState(initialProduct?.id ?? "");
   const [notice, setNotice] = useState("");
   const [submitted, setSubmitted] = useState(false);
@@ -37,6 +36,12 @@ export function QuoteForm({
     if (submitting.current) return;
 
     const form = event.currentTarget;
+    const nativeEvent = event.nativeEvent;
+    const submitter = "submitter" in nativeEvent ? nativeEvent.submitter : null;
+    const channel =
+      submitter instanceof HTMLButtonElement && submitter.value === "email"
+        ? "email"
+        : "whatsapp";
     const data = new FormData(form);
     const name = String(data.get("name") ?? "").trim();
     const phone = String(data.get("phone") ?? "").trim();
@@ -177,33 +182,25 @@ export function QuoteForm({
         Website
         <input name="website" tabIndex={-1} autoComplete="off" />
       </label>
-      <fieldset className="channel-options">
-        <legend>{strings.channel}</legend>
-        <label>
-          <input
-            type="radio"
-            name="channel"
-            value="whatsapp"
-            checked={channel === "whatsapp"}
-            onChange={() => setChannel("whatsapp")}
-          />
-          {strings.whatsapp}
-        </label>
-        <label>
-          <input
-            type="radio"
-            name="channel"
-            value="email"
-            checked={channel === "email"}
-            onChange={() => setChannel("email")}
-          />
-          {strings.emailChannel}
-        </label>
-      </fieldset>
       {notice && <p className="form-notice" role="alert">{notice}</p>}
-      <button className="button button-primary form-submit" type="submit" disabled={isSubmitting}>
-        {strings.submit}
-      </button>
+      <div className="form-submit-actions">
+        <button
+          className="button button-primary form-submit"
+          type="submit"
+          value="whatsapp"
+          disabled={isSubmitting}
+        >
+          {strings.whatsapp}
+        </button>
+        <button
+          className="button button-outline form-submit"
+          type="submit"
+          value="email"
+          disabled={isSubmitting}
+        >
+          {strings.emailChannel}
+        </button>
+      </div>
       <p className="form-consent">
         {strings.consentBeforeLink}{" "}
         <Link href={localePath(locale, "/privacy/")}>{strings.privacyLinkLabel}</Link>

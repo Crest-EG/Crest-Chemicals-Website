@@ -27,14 +27,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { category, subtype } = await params;
   if (category !== "pesticides" || !subtypes.includes(subtype as PesticideSubtype)) notFound();
-  const typedSubtype = subtype as PesticideSubtype;
-  const copy = productStrings.en.catalog;
-  return pageMetadata({
-    locale: "en",
-    path: `/products/category/pesticides/${typedSubtype}/`,
-    title: `${copy.subtypes[typedSubtype]} | Crest Chemicals`,
-    description: copy.subtypeDescriptions[typedSubtype],
-  });
+  return pageMetadata({ locale: "en", path: `/products/category/${category}/${subtype}/`, title: productStrings.en.catalog.subtypes[subtype as PesticideSubtype], description: productStrings.en.catalog.subtypeDescriptions[subtype as PesticideSubtype] });
 }
 
 export default async function EnglishPesticideSubtypePage({

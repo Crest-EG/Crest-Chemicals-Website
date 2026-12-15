@@ -11,15 +11,6 @@ const arabic = localFont({
   style: "normal",
   variable: "--font-arabic",
   display: "swap",
-  fallback: ["Tahoma", "Arial", "sans-serif"],
-});
-
-const latin = localFont({
-  src: "../../../public/fonts/inter-variable.woff2",
-  variable: "--font-latin",
-  weight: "100 900",
-  display: "swap",
-  fallback: ["Arial", "sans-serif"],
 });
 
 export const metadata: Metadata = {
@@ -42,7 +33,7 @@ export const metadata: Metadata = {
 
 export default function ArabicLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="ar" dir="rtl" data-scroll-behavior="smooth" className={`${arabic.variable} ${latin.variable}`}>
+    <html lang="ar" dir="rtl" data-scroll-behavior="smooth" className={arabic.variable}>
       <body id="top">
         <RouteScrollReset />
         <GlobalStructuredData locale="ar" />

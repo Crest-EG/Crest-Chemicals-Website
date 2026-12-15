@@ -4,15 +4,12 @@ import { products } from "@content/products";
 import { en } from "@content/strings/en";
 import { ProductPage } from "@/components/products/product-page";
 import { pageMetadata } from "@/lib/seo";
-import { getProductOpenGraphImage } from "@/lib/product-assets";
+import { productStrings } from "@content/strings/products";
 
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return [
-    ...products.map(({ id }) => ({ id })),
-    ...(process.env.NODE_ENV === "development" ? [{ id: "__demo" }] : []),
-  ];
+  return products.map(({ id }) => ({ id }));
 }
 
 export async function generateMetadata({
@@ -21,23 +18,9 @@ export async function generateMetadata({
   params: Promise<{ id: string }>;
 }): Promise<Metadata> {
   const { id } = await params;
-  const product = id === "__demo" && process.env.NODE_ENV === "development"
-    ? (await import("@content/dev-product")).demoProduct
-    : products.find((item) => item.id === id);
+  const product = products.find((item) => item.id === id);
   if (!product) notFound();
-  const name = product.name.en;
-  const description =
-    product.seo?.description?.en ??
-    `${name} from Crest Chemicals. Explore the product and request a quotation.`;
-  const image = getProductOpenGraphImage(product);
-  return pageMetadata({
-    locale: "en",
-    path: `/products/${product.id}/`,
-    title: product.seo?.title?.en ?? `${name} | Crest Chemicals`,
-    description,
-    image,
-    kind: "article",
-  });
+  return pageMetadata({ locale: "en", path: `/products/${id}/`, title: `${product.name.en} | ${productStrings.en.detail.breadcrumb}`, description: product.summary?.en ?? `${product.name.en} — ${productStrings.en.catalog.categories[product.category]}`, image: `/products/${id}/main.webp`, kind: "article" });
 }
 
 export default async function EnglishProductPage({
@@ -46,9 +29,6 @@ export default async function EnglishProductPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  const product = id === "__demo" && process.env.NODE_ENV === "development"
-    ? (await import("@content/dev-product")).demoProduct
-    : products.find((item) => item.id === id);
-  if (!product) notFound();
-  return <ProductPage locale="en" product={product} landingStrings={en} />;
+  if (!products.some((product) => product.id === id)) notFound();
+  return <ProductPage locale="en" landingStrings={en} itemId={id} />;
 }

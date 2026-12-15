@@ -27,14 +27,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { category, subtype } = await params;
   if (category !== "pesticides" || !subtypes.includes(subtype as PesticideSubtype)) notFound();
-  const typedSubtype = subtype as PesticideSubtype;
-  const copy = productStrings.ar.catalog;
-  return pageMetadata({
-    locale: "ar",
-    path: `/products/category/pesticides/${typedSubtype}/`,
-    title: `${copy.subtypes[typedSubtype]} | كرست للكيماويات`,
-    description: copy.subtypeDescriptions[typedSubtype],
-  });
+  return pageMetadata({ locale: "ar", path: `/products/category/${category}/${subtype}/`, title: productStrings.ar.catalog.subtypes[subtype as PesticideSubtype], description: productStrings.ar.catalog.subtypeDescriptions[subtype as PesticideSubtype] });
 }
 
 export default async function ArabicPesticideSubtypePage({
