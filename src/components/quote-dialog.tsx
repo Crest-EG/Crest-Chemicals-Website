@@ -23,7 +23,6 @@ export function QuoteDialog({
 }: Props) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const dialogTitleId = useId();
-  const [submitted, setSubmitted] = useState(false);
   const copy = strings.quoteDialog;
 
   useEffect(() => {
@@ -39,7 +38,6 @@ export function QuoteDialog({
   }, []);
 
   function openDialog() {
-    setSubmitted(false);
     dialogRef.current?.showModal();
   }
 
@@ -65,31 +63,14 @@ export function QuoteDialog({
         >
           <X size={20} aria-hidden="true" />
         </button>
-        {submitted ? (
-          <div className="dialog-success">
-            <span className="eyebrow">{copy.successTitle}</span>
-            <h2 id={dialogTitleId}>{copy.successText}</h2>
-            <button
-              className="button button-primary"
-              type="button"
-              onClick={() => dialogRef.current?.close()}
-            >
-              {copy.close}
-            </button>
-          </div>
-        ) : (
-          <>
-            <span className="eyebrow">{copy.title}</span>
-            <h2 id={dialogTitleId}>{copy.description}</h2>
-            <QuoteForm
-              locale={locale}
-              strings={copy}
-              initialProduct={product}
-              mode="dialog"
-              onSuccess={() => setSubmitted(true)}
-            />
-          </>
-        )}
+        <span className="eyebrow">{copy.title}</span>
+        <h2 id={dialogTitleId}>{copy.description}</h2>
+        <QuoteForm
+          locale={locale}
+          strings={copy}
+          initialProduct={product}
+          mode="dialog"
+        />
       </dialog>
     </>
   );

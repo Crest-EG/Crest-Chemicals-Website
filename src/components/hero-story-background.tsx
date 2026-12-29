@@ -40,7 +40,7 @@ export function HeroStoryBackground({
         aria-hidden="true"
         style={reduceMotion ? undefined : { scale: imageScale, y: imageY }}
       >
-        <Image className="hero-image" src="/images/era-residence.webp" alt={imageAlt} fill preload sizes="100vw" />
+        <Image className="hero-image" src="/images/hero.webp" alt={imageAlt} fill preload sizes="100vw" />
       </motion.div>
       <div className="hero-shade" aria-hidden="true" />
 

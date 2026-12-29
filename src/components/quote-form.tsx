@@ -13,7 +13,6 @@ type Props = {
   strings: LandingStrings["quoteDialog"];
   initialProduct?: Product;
   mode: "dialog" | "contact";
-  onSuccess?: () => void;
 };
 
 export function QuoteForm({
@@ -21,11 +20,9 @@ export function QuoteForm({
   strings,
   initialProduct,
   mode,
-  onSuccess,
 }: Props) {
   const [selectedProductId, setSelectedProductId] = useState(initialProduct?.id ?? "");
   const [notice, setNotice] = useState("");
-  const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const submitting = useRef(false);
   const selectedProduct = products.find((product) => product.id === selectedProductId);
@@ -112,17 +109,9 @@ export function QuoteForm({
     }
 
     form.reset();
-    setSubmitted(true);
-    onSuccess?.();
-  }
-
-  if (submitted && mode === "contact") {
-    return (
-      <div className="dialog-success contact-form-success" role="status">
-        <span className="eyebrow">{strings.successTitle}</span>
-        <p>{strings.successText}</p>
-      </div>
-    );
+    setSelectedProductId(initialProduct?.id ?? "");
+    submitting.current = false;
+    setIsSubmitting(false);
   }
 
   return (

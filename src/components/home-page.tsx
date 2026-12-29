@@ -18,6 +18,7 @@ import { WhyCrestSection } from "./why-crest-section";
 import { FeaturedProductsScene } from "./featured-products-scene";
 import { pageStrings } from "../../content/strings/pages";
 import { LandingCta } from "./landing-cta";
+import { LandingAbout } from "./landing-about";
 
 type Props = {
   locale: "ar" | "en";
@@ -77,17 +78,7 @@ export function HomePage({ locale, strings }: Props) {
           }
         />
 
-        <section className="about-section page-gutter" id="about" aria-labelledby="about-title">
-          <Reveal className="about-copy">
-            <span className="eyebrow">{strings.about.eyebrow}</span>
-            <h2 id="about-title">{strings.about.title}</h2>
-            <p>{strings.about.text}</p>
-            <Link className="text-link" href={localePath(locale, "/about/")}>
-              {strings.about.link}
-              <UpArrow className="directional-arrow" size={17} aria-hidden="true" />
-            </Link>
-          </Reveal>
-        </section>
+        <LandingAbout locale={locale} copy={strings.about} />
 
         <section className="categories-section section-pad" id="categories" aria-labelledby="categories-title">
           <div className="page-gutter">
@@ -107,7 +98,6 @@ export function HomePage({ locale, strings }: Props) {
                         fill
                         sizes="(max-width: 700px) 72vw, (max-width: 1100px) 42vw, 23vw"
                       />
-                      <span className="category-card-name">{copy?.title}</span>
                     </Link>
                   </Reveal>
                 );
