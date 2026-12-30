@@ -5,6 +5,11 @@
 /* Floor 0 FAIL · Reflex 0 · Finish 0 · structural 2 printed (F15: container widths and column gaps) */
 
 :root {
+  --crest-deep-teal: #17595e;
+  --crest-teal-light: #75b8b3;
+  --crest-overlay-navy: 12 30 52;
+  --crest-overlay-teal: 15 68 72;
+  --crest-off-white: #f5f8fb;
   --crest-navy: #24408a;
   --crest-sky: #41bbec;
   --crest-ink: #172958;
@@ -736,7 +741,6 @@ html[dir="rtl"] .hero-actions {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-shade,
   .hero-copy > .eyebrow,
   .hero-copy > h1,
   .hero-copy > p {
@@ -806,7 +810,7 @@ html[dir="rtl"] .text-link:hover svg {
 }
 
 .categories-section {
-  background: var(--crest-wash);
+  background: var(--crest-off-white);
 }
 
 .section-heading.category-heading {
@@ -844,6 +848,16 @@ html[dir="rtl"] .text-link:hover svg {
   border-radius: 30px;
   background: #d8e1e1;
   transition: transform 220ms ease;
+  isolation: isolate;
+}
+
+.category-card::after {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: linear-gradient(180deg, rgb(var(--crest-overlay-navy) / 12%), rgb(var(--crest-overlay-teal) / 18%) 60%, rgb(var(--crest-overlay-navy) / 25%));
+  content: "";
+  pointer-events: none;
 }
 
 .category-card:hover {
@@ -853,6 +867,7 @@ html[dir="rtl"] .text-link:hover svg {
 .category-card-image {
   z-index: 0;
   object-fit: cover;
+  filter: saturate(.86);
   transition: transform 500ms cubic-bezier(0.2, 0.75, 0.25, 1);
 }
 
@@ -919,7 +934,7 @@ html[dir="rtl"] .text-link:hover svg {
   min-height: 680px;
   overflow: clip;
   background:
-    radial-gradient(ellipse at 75% 47%, var(--crest-tone-72), transparent 48%),
+    radial-gradient(ellipse at 75% 47%, rgb(var(--crest-overlay-teal) / 65%), transparent 52%),
     linear-gradient(122deg, var(--crest-ink), var(--crest-navy));
 }
 
@@ -933,6 +948,7 @@ html[dir="rtl"] .text-link:hover svg {
 }
 
 .why-story-kicker {
+  color: var(--crest-teal-light);
   position: absolute;
   z-index: 2;
   inset-block-start: calc(var(--header-height) + 5svh);
@@ -980,6 +996,7 @@ html[dir="rtl"] .text-link:hover svg {
 
 .why-intro-kicker {
   margin-block-end: clamp(20px, 3svh, 36px);
+  color: var(--crest-teal-light);
 }
 
 .why-story-intro h2,
@@ -1060,6 +1077,7 @@ html[dir="rtl"] .text-link:hover svg {
   height: min(68svh, 720px);
   margin: 0;
   place-items: center;
+  background: radial-gradient(ellipse at center, rgb(var(--crest-overlay-teal) / 45%), transparent 68%);
 }
 
 .why-story-image-motion {
@@ -3406,7 +3424,7 @@ html[dir="rtl"] .supplier-item p {
   height: 205svh;
   padding: 0;
   overflow: clip;
-  background: var(--crest-wash);
+  background: var(--crest-off-white);
 }
 
 .featured-scene-sticky {
@@ -4827,7 +4845,7 @@ html[dir="rtl"] .landing-cta-content h2 {
 
 /* Landing page About section */
 .landing-about {
-  background: #fff;
+  background: var(--crest-off-white);
   padding: clamp(24px, 3vw, 54px) clamp(12px, 1.2vw, 24px);
 }
 
@@ -4856,6 +4874,7 @@ html[dir="rtl"] .landing-cta-content h2 {
 .landing-about-poster img,
 .landing-about-video {
   object-fit: cover;
+  filter: saturate(.78);
 }
 
 .landing-about-video {
@@ -4868,7 +4887,7 @@ html[dir="rtl"] .landing-cta-content h2 {
 }
 
 .landing-about-shade {
-  background: linear-gradient(110deg, rgb(17 30 45 / 50%), rgb(19 32 43 / 22%) 58%, rgb(17 30 45 / 36%));
+  background: linear-gradient(110deg, rgb(var(--crest-overlay-navy) / 58%), rgb(var(--crest-overlay-teal) / 34%) 58%, rgb(var(--crest-overlay-navy) / 48%));
   pointer-events: none;
 }
 
@@ -5028,7 +5047,7 @@ html[dir="rtl"] .landing-about-copy h2 {
 
 .supplier-strip {
   padding-block: clamp(28px, 3vw, 52px) clamp(38px, 4vw, 72px);
-  background: #fff;
+  background: var(--crest-off-white);
 }
 
 .supplier-strip-heading {
@@ -5074,10 +5093,22 @@ html[dir="rtl"] .landing-about-copy h2 {
   width: 76%;
   height: var(--logoloop-logoHeight);
   object-fit: contain;
+  filter: grayscale(1);
+  opacity: .65;
+  transition: filter 250ms ease, opacity 250ms ease;
+}
+
+.supplier-strip-loop .logoloop__item:hover img,
+.supplier-strip-loop .logoloop__item:focus-within img {
+  filter: none;
+  opacity: 1;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .supplier-strip-loop .logoloop__content {
+    transition: none;
+  }
+  .supplier-strip-loop .logoloop__item img {
     transition: none;
   }
 }
