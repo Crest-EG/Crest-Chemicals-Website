@@ -22,6 +22,8 @@
   --crest-white: #fff;
   --font-copy: var(--font-arabic), sans-serif;
   --page-gutter: clamp(22px, 6vw, 104px);
+  --landing-about-inline-space: clamp(12px, 1.2vw, 24px);
+  --landing-about-block-space: clamp(24px, 3vw, 54px);
   --header-height: 78px;
   --crest-tone-05: #4a5d7e;
   --crest-tone-06: #526687;
@@ -535,8 +537,29 @@ html[dir="rtl"] .mega-product-link:hover {
   overflow: hidden;
   width: 100%;
   aspect-ratio: 1700 / 1530;
-  background: var(--crest-ink);
+  background: var(--crest-off-white);
   contain: paint;
+}
+
+.hero-story-frame {
+  --hero-side: calc(var(--hero-exit, 0) * var(--landing-about-inline-space));
+  --hero-bottom: calc(var(--hero-exit, 0) * var(--landing-about-block-space));
+  --hero-radius: calc(var(--hero-exit, 0) * clamp(20px, 2vw, 38px));
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--crest-ink);
+  clip-path: inset(0 var(--hero-side) var(--hero-bottom) round var(--hero-radius));
+}
+
+.hero-exit-border {
+  position: absolute;
+  z-index: 5;
+  inset: 0 var(--hero-side) var(--hero-bottom);
+  border: 2px solid rgb(255 255 255 / 65%);
+  border-radius: var(--hero-radius);
+  pointer-events: none;
 }
 
 .hero-image-layer {
@@ -4848,7 +4871,7 @@ html[dir="rtl"] .landing-cta-content h2 {
 /* Landing page About section */
 .landing-about {
   background: var(--crest-off-white);
-  padding: clamp(24px, 3vw, 54px) clamp(12px, 1.2vw, 24px);
+  padding: var(--landing-about-block-space) var(--landing-about-inline-space);
 }
 
 .landing-about-scene {
