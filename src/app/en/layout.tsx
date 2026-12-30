@@ -7,7 +7,7 @@ import { RouteScrollReset } from "@/components/route-scroll-reset";
 import { LiquidNavigationProvider } from "@/components/products/liquid-navigation";
 
 const arabic = localFont({
-  src: "../../../public/fonts/ArbFONTS-GE-SS-Two-Bold.woff2",
+  src: "../../../public/fonts/Montserrat-Arabic-Regular.woff2",
   weight: "400",
   style: "normal",
   variable: "--font-arabic",
