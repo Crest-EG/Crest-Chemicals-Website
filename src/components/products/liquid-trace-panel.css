@@ -1,0 +1,41 @@
+.liquid-trace-panel {
+  position: fixed;
+  z-index: 1000;
+  bottom: 12px;
+  right: 12px;
+  display: grid;
+  justify-items: end;
+  gap: 8px;
+  max-width: calc(100vw - 24px);
+  color: #182a50;
+  font: 14px/1.4 system-ui, sans-serif;
+}
+.liquid-trace-body {
+  display: grid;
+  gap: 8px;
+  width: min(440px, calc(100vw - 24px));
+  padding: 12px;
+  background: white;
+  border: 1px solid #cad7e8;
+  border-radius: 10px;
+  box-shadow: 0 4px 24px #182a5033;
+}
+.liquid-trace-body textarea {
+  width: 100%;
+  height: min(38vh, 280px);
+  resize: vertical;
+  font: 12px/1.4 monospace;
+  color: #182a50;
+  background: #f4f7fb;
+}
+.liquid-trace-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.liquid-trace-panel button {
+  border: 1px solid #cad7e8;
+  border-radius: 6px;
+  background: white;
+  color: #182a50;
+  padding: 6px 10px;
+  cursor: pointer;
+  font: inherit;
+}
+.liquid-trace-panel .liquid-trace-toggle { background: #182a50; color: white; }

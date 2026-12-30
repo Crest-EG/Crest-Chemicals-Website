@@ -1,3 +1,5 @@
+import { liquidTrace, traceError } from "./liquid-trace";
+
 // Paint only the visible part of the page. No network requests or SVG decoding
 // are needed to prepare the small WebGL distortion band.
 export function captureProductScene(main = document.querySelector<HTMLElement>("main#main-content.product-detail-page")): HTMLCanvasElement | null {
@@ -17,6 +19,20 @@ export function captureProductScene(main = document.querySelector<HTMLElement>("
   const visible = (rect: DOMRect) =>
     rect.width > 0 && rect.height > 0 && rect.right > 0 && rect.left < width && rect.bottom > 0 && rect.top < height;
   const range = document.createRange();
+
+  function roundedRect(x: number, y: number, w: number, h: number, r: number) {
+    ctx!.beginPath();
+    ctx!.moveTo(x + r, y);
+    ctx!.lineTo(x + w - r, y);
+    ctx!.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx!.lineTo(x + w, y + h - r);
+    ctx!.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx!.lineTo(x + r, y + h);
+    ctx!.quadraticCurveTo(x, y + h, x, y + h - r);
+    ctx!.lineTo(x, y + r);
+    ctx!.quadraticCurveTo(x, y, x + r, y);
+    ctx!.closePath();
+  }
 
   function paintText(node: Text, style: CSSStyleDeclaration) {
     const text = node.data;
@@ -65,16 +81,14 @@ export function captureProductScene(main = document.querySelector<HTMLElement>("
       const radius = Math.min(parseFloat(style.borderTopLeftRadius) || 0, rect.width / 2, rect.height / 2);
       if (style.backgroundColor !== "rgba(0, 0, 0, 0)" && style.backgroundColor !== "transparent") {
         ctx!.fillStyle = style.backgroundColor;
-        ctx!.beginPath();
-        ctx!.roundRect(rect.left, rect.top, rect.width, rect.height, radius);
+        roundedRect(rect.left, rect.top, rect.width, rect.height, radius);
         ctx!.fill();
       }
       const border = parseFloat(style.borderTopWidth);
       if (border > 0 && style.borderTopStyle !== "none") {
         ctx!.strokeStyle = style.borderTopColor;
         ctx!.lineWidth = border;
-        ctx!.beginPath();
-        ctx!.roundRect(rect.left + border / 2, rect.top + border / 2, Math.max(0, rect.width - border), Math.max(0, rect.height - border), radius);
+        roundedRect(rect.left + border / 2, rect.top + border / 2, Math.max(0, rect.width - border), Math.max(0, rect.height - border), radius);
         ctx!.stroke();
       }
       if (element instanceof HTMLImageElement) {
@@ -104,7 +118,8 @@ export function captureProductScene(main = document.querySelector<HTMLElement>("
   try {
     paint(main, 1);
     return canvas;
-  } catch {
+  } catch (error) {
+    liquidTrace("scene.capture-error", { error: traceError(error) });
     return null;
   } finally {
     range.detach();

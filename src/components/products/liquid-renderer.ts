@@ -1,3 +1,5 @@
+import { liquidTrace } from "./liquid-trace";
+
 const vertex = `#version 300 es
 out vec2 uv;
 void main() {
@@ -70,13 +72,19 @@ function prepareProgram(canvas: HTMLCanvasElement): LiquidProgram | null {
   if (cached && !cached.gl.isContextLost()) return cached;
 
   const gl = canvas.getContext("webgl2", { alpha: false, antialias: false, depth: false });
-  if (!gl || gl.isContextLost()) return null;
+  if (!gl || gl.isContextLost()) {
+    liquidTrace("webgl.context-unavailable", { lost: gl?.isContextLost() ?? false });
+    return null;
+  }
+  liquidTrace("webgl.context-ready", { maxTextureSize: gl.getParameter(gl.MAX_TEXTURE_SIZE) as number });
   function shader(type: number, source: string) {
     const result = gl!.createShader(type);
     if (!result) return null;
     gl!.shaderSource(result, source);
     gl!.compileShader(result);
     if (!gl!.getShaderParameter(result, gl!.COMPILE_STATUS)) {
+      liquidTrace("webgl.shader-failed", { stage: type === gl!.VERTEX_SHADER ? "vertex" : "fragment", log: (gl!.getShaderInfoLog(result) || "").slice(0, 500) });
+      if (process.env.NODE_ENV === "development") console.warn("Liquid shader:", gl!.getShaderInfoLog(result));
       gl!.deleteShader(result);
       return null;
     }
@@ -97,6 +105,8 @@ function prepareProgram(canvas: HTMLCanvasElement): LiquidProgram | null {
   gl.deleteShader(vs);
   gl.deleteShader(fs);
   if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+    liquidTrace("webgl.link-failed", { log: (gl.getProgramInfoLog(program) || "").slice(0, 500) });
+    if (process.env.NODE_ENV === "development") console.warn("Liquid program:", gl.getProgramInfoLog(program));
     gl.deleteProgram(program);
     return null;
   }
@@ -124,12 +134,20 @@ function prepareProgram(canvas: HTMLCanvasElement): LiquidProgram | null {
     side: gl.getUniformLocation(program, "side"),
   };
   programs.set(canvas, result);
+  liquidTrace("webgl.program-ready");
   return result;
+}
+
+export function warmLiquidRenderer(canvas: HTMLCanvasElement) {
+  prepareProgram(canvas);
 }
 
 export function createLiquidRenderer(canvas: HTMLCanvasElement, oldScene: HTMLCanvasElement, newScene: HTMLCanvasElement, direction: "left" | "right", pointerY: number) {
   const state = prepareProgram(canvas);
-  if (!state) return null;
+  if (!state) {
+    liquidTrace("webgl.renderer-unavailable");
+    return null;
+  }
   const { gl, program, textures, progress, velocity } = state;
   gl.useProgram(program);
   [oldScene, newScene].forEach((scene, index) => {
@@ -138,11 +156,18 @@ export function createLiquidRenderer(canvas: HTMLCanvasElement, oldScene: HTMLCa
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, scene);
     gl.uniform1i(gl.getUniformLocation(program, index === 0 ? "oldPage" : "newPage"), index);
   });
+  const uploadError = gl.getError();
+  if (uploadError !== gl.NO_ERROR || gl.isContextLost()) {
+    liquidTrace("webgl.upload-failed", { code: uploadError, contextLost: gl.isContextLost() });
+    return null;
+  }
   gl.uniform1f(state.pointerY, pointerY);
   gl.uniform1f(state.side, direction === "right" ? 1 : -1);
   gl.viewport(0, 0, canvas.width, canvas.height);
+  liquidTrace("webgl.textures-uploaded", { width: canvas.width, height: canvas.height, contextLost: gl.isContextLost() });
   return {
     draw(value: number, speed = 0) {
+      if (gl.isContextLost()) throw new Error("WebGL context lost during animation");
       gl.uniform1f(progress, value);
       gl.uniform1f(velocity, speed);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
@@ -151,3 +176,4 @@ export function createLiquidRenderer(canvas: HTMLCanvasElement, oldScene: HTMLCa
     dispose() {},
   };
 }
+

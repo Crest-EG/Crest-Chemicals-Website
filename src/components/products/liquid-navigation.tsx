@@ -3,8 +3,10 @@
 import { createContext, useCallback, useContext, useEffect, useRef, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { holdProductPage, revealProductPage } from "./liquid-dom";
+import { holdProductPage, preloadLiquidRenderer, revealProductPage } from "./liquid-dom";
 import { captureProductScene } from "./liquid-scene";
+import { LiquidTracePanel } from "./liquid-trace-panel";
+import { liquidTrace, traceError } from "./liquid-trace";
 import "./liquid-navigation.css";
 
 type Direction = "left" | "right";
@@ -14,17 +16,23 @@ const warmedImages = new Map<string, HTMLImageElement>();
 
 function warmImage(src: string) {
   if (warmedImages.has(src)) return;
+  const started = performance.now();
+  liquidTrace("image.preload-start", { src });
   const image = new Image();
   image.decoding = "async";
   image.src = src;
   warmedImages.set(src, image);
   if (warmedImages.size > 8) warmedImages.delete(warmedImages.keys().next().value!);
-  void image.decode().catch(() => {
-    if (warmedImages.get(src) === image) warmedImages.delete(src);
-  });
+  void image.decode().then(
+    () => liquidTrace("image.preload-ready", { src, elapsedMs: Math.round(performance.now() - started) }),
+    (error: unknown) => {
+      liquidTrace("image.preload-failed", { src, error: traceError(error) });
+      if (warmedImages.get(src) === image) warmedImages.delete(src);
+    },
+  );
 }
 
-function waitForProduct(id: string): Promise<HTMLElement | null> {
+function waitForProduct(id: string, signal: AbortSignal): Promise<HTMLElement | null> {
   const find = () => {
     const main = document.querySelector<HTMLElement>("main#main-content.product-detail-page");
     return main?.dataset.productId === id ? main : null;
@@ -32,18 +40,20 @@ function waitForProduct(id: string): Promise<HTMLElement | null> {
   const current = find();
   if (current) return Promise.resolve(current);
   return new Promise<HTMLElement | null>((resolve) => {
+    const finish = (main: HTMLElement | null) => {
+      observer.disconnect();
+      window.clearTimeout(timeout);
+      signal.removeEventListener("abort", abort);
+      resolve(main);
+    };
+    const abort = () => finish(null);
     const observer = new MutationObserver(() => {
       const main = find();
-      if (main) {
-        observer.disconnect();
-        window.clearTimeout(timeout);
-        resolve(main);
-      }
+      if (main) finish(main);
     });
-    const timeout = window.setTimeout(() => {
-      observer.disconnect();
-      resolve(null);
-    }, 2500);
+    const timeout = window.setTimeout(abort, 15000);
+    if (signal.aborted) return abort();
+    signal.addEventListener("abort", abort, { once: true });
     observer.observe(document.body, {
       childList: true, subtree: true, attributes: true, attributeFilter: ["data-product-id"],
     });
@@ -54,22 +64,47 @@ export function LiquidNavigationProvider({ children }: { children: ReactNode }) 
   const router = useRouter();
   const transitioning = useRef(false);
 
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const warm = () => {
+      const started = performance.now();
+      try {
+        preloadLiquidRenderer();
+        liquidTrace("webgl.warm-finished", { elapsedMs: Math.round(performance.now() - started) });
+      } catch (error) {
+        liquidTrace("webgl.warm-error", { error: traceError(error) });
+      }
+    };
+    if (typeof window.requestIdleCallback === "function") {
+      const id = window.requestIdleCallback(warm, { timeout: 2000 });
+      return () => window.cancelIdleCallback(id);
+    }
+    const id = window.setTimeout(warm, 1000);
+    return () => window.clearTimeout(id);
+  }, []);
+
   const navigate = useCallback<Navigate>((href, direction, pointerY) => {
     if (transitioning.current) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      liquidTrace("navigation.reduced-motion");
       router.push(href);
       return;
     }
     transitioning.current = true;
     void (async () => {
-      let held: Awaited<ReturnType<typeof holdProductPage>> = null;
+      let held: ReturnType<typeof holdProductPage> = null;
       let pushed = false;
+      const controller = new AbortController();
+      const cancel = () => controller.abort();
+      window.addEventListener("popstate", cancel, { once: true });
       const loading: { element: HTMLDivElement | null } = { element: null };
       let loadingTimer: number | undefined;
-      const startingPath = window.location.pathname.replace(/\/+$/, "");
+      const started = performance.now();
       try {
+        liquidTrace("navigation.start", { target: new URL(href, location.href).pathname, direction });
         const oldScene = captureProductScene();
-        held = await holdProductPage();
+        liquidTrace("scene.old", { captured: !!oldScene, elapsedMs: Math.round(performance.now() - started) });
+        held = holdProductPage();
         const parts = new URL(href, window.location.href).pathname.split("/").filter(Boolean);
         const productId = parts[parts.length - 1];
         router.push(href, { scroll: false });
@@ -80,29 +115,30 @@ export function LiquidNavigationProvider({ children }: { children: ReactNode }) 
           loading.element.setAttribute("aria-hidden", "true");
           document.body.append(loading.element);
         }, 250);
-        const main = await waitForProduct(productId);
+        const main = await waitForProduct(productId, controller.signal);
+        liquidTrace("navigation.route", { committed: !!main, aborted: controller.signal.aborted, elapsedMs: Math.round(performance.now() - started) });
         window.clearTimeout(loadingTimer);
         loading.element?.remove();
-        if (!main) {
-          const currentPath = window.location.pathname.replace(/\/+$/, "");
-          const targetPath = new URL(href, window.location.href).pathname.replace(/\/+$/, "");
-          if (currentPath !== startingPath && currentPath !== targetPath) return;
-          window.location.assign(href);
-          return;
-        }
+        // Next owns navigation. A slow response must never force a full reload.
+        if (!main) return;
         const image = main.querySelector<HTMLImageElement>(".product-detail-image img");
         if (image) {
-          const ready = await Promise.race([
-            image.decode().then(() => true, () => false),
-            new Promise<boolean>((resolve) => window.setTimeout(() => resolve(false), 300)),
+          const decoding = performance.now();
+          const outcome = await Promise.race([
+            image.decode().then(() => "decoded", () => "failed"),
+            new Promise<string>((resolve) => window.setTimeout(() => resolve("timeout"), 8000)),
           ]);
-          if (!ready) return;
+          liquidTrace("image.decode", { outcome, elapsedMs: Math.round(performance.now() - decoding), complete: image.complete, width: image.naturalWidth });
+          if (outcome !== "decoded" || controller.signal.aborted) return;
         }
         if (!held) return;
-        await revealProductPage(direction, pointerY, oldScene, main);
-      } catch {
-        if (pushed) window.location.replace(href);
+        const result = await revealProductPage(direction, pointerY, oldScene, main);
+        liquidTrace("navigation.finished", { renderer: result ?? "unavailable", elapsedMs: Math.round(performance.now() - started) });
+      } catch (error) {
+        liquidTrace("navigation.error", { error: traceError(error), pushed });
+        // Animation failures should not interrupt the route transition.
       } finally {
+        window.removeEventListener("popstate", cancel);
         window.clearTimeout(loadingTimer);
         loading.element?.remove();
         held?.remove();
@@ -115,6 +151,7 @@ export function LiquidNavigationProvider({ children }: { children: ReactNode }) 
   return (
     <NavigationContext.Provider value={navigate}>
       {children}
+      <LiquidTracePanel />
     </NavigationContext.Provider>
   );
 }
@@ -131,8 +168,7 @@ export function LiquidProductLink({
 }) {
   const navigate = useContext(NavigationContext);
   useEffect(() => {
-    const timer = window.setTimeout(() => warmImage(imageSrc), 700);
-    return () => window.clearTimeout(timer);
+    warmImage(imageSrc);
   }, [imageSrc]);
   return (
     <Link
