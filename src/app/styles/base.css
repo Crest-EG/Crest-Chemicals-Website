@@ -1,0 +1,185 @@
+/* Hallmark · checked: 2026-12-09 · genre: modern-minimal (inferred) · redesign polish · v2.0.0 */
+
+/* critique: gradients, tracked labels, decorative motion and uneven spacing made the interface feel templated. */
+/* Floor 0 FAIL · Reflex 0 · Finish 0 · structural 2 printed (F15: container widths and column gaps) */
+
+:root {
+  --crest-deep-teal: #17595e;
+  --crest-teal-light: #75b8b3;
+  --crest-overlay-navy: 12 30 52;
+  --crest-overlay-teal: 15 68 72;
+  --crest-off-white: #f5f8fb;
+  --crest-navy: #24408a;
+  --crest-sky: #41bbec;
+  --crest-ink: #172958;
+  --crest-wash: #f3f8fc;
+  --crest-tint: #e8f2fa;
+  --crest-line: #dce8f3;
+  --catalog-accent: var(--crest-navy);
+  --catalog-accent-soft: var(--crest-tint);
+  --catalog-accent-line: var(--crest-line);
+  --crest-white: #fff;
+  --font-copy: var(--font-arabic), sans-serif;
+  --page-gutter: clamp(22px, 6vw, 104px);
+  --landing-about-inline-space: clamp(12px, 1.2vw, 24px);
+  --landing-about-block-space: clamp(24px, 3vw, 54px);
+  --header-height: 78px;
+  --crest-tone-05: #4a5d7e;
+  --crest-tone-06: #526687;
+  --crest-tone-07: #5b6d8b;
+  --crest-tone-09: #64799d;
+  --crest-tone-11: #71819b;
+  --crest-tone-13: #d3e2ef;
+  --crest-tone-15: #dce9f4;
+  --crest-tone-17: #eff5fa;
+  --crest-tone-23: rgb(17 33 70 / 82%);
+  --crest-tone-24: rgb(18 32 67 / 55%);
+  --crest-tone-25: rgb(23 41 88 / 10%);
+  --crest-tone-27: rgb(23 41 88 / 12%);
+  --crest-tone-31: rgb(23 41 88 / 25%);
+  --crest-tone-34: rgb(23 41 88 / 5%);
+  --crest-tone-35: rgb(23 41 88 / 62%);
+  --crest-tone-36: rgb(23 41 88 / 78%);
+  --crest-tone-39: rgb(23 41 88 / 96%);
+  --crest-tone-42: rgb(255 255 255 / 17%);
+  --crest-tone-44: rgb(255 255 255 / 24%);
+  --crest-tone-45: rgb(255 255 255 / 30%);
+  --crest-tone-49: rgb(255 255 255 / 55%);
+  --crest-tone-51: rgb(255 255 255 / 70%);
+  --crest-tone-53: rgb(255 255 255 / 75%);
+  --crest-tone-54: rgb(255 255 255 / 76%);
+  --crest-tone-55: rgb(255 255 255 / 78%);
+  --crest-tone-56: rgb(255 255 255 / 82%);
+  --crest-tone-58: rgb(255 255 255 / 84%);
+  --crest-tone-59: rgb(255 255 255 / 90%);
+  --crest-tone-61: rgb(255 255 255 / 94%);
+  --crest-tone-62: rgb(255 255 255 / 95%);
+  --crest-tone-63: rgb(255 255 255 / 96%);
+  --crest-tone-64: rgb(36 64 138 / 15%);
+  --crest-tone-65: rgb(36 64 138 / 23%);
+  --crest-tone-66: rgb(36 64 138 / 8%);
+  --crest-tone-67: rgb(36 64 138 / 86%);
+  --crest-tone-72: rgb(65 187 236 / 12%);
+  --crest-tone-73: rgb(65 187 236 / 14%);
+  --crest-tone-74: rgb(65 187 236 / 15%);
+  --crest-tone-77: rgb(65 187 236 / 9%);
+}
+
+html[dir="rtl"] .desktop-nav > a::after,
+html[dir="rtl"] .nav-menu-trigger::after {
+  transform-origin: right center;
+}
+
+@theme inline {
+  --color-crest-navy: var(--crest-navy);
+  --color-crest-sky: var(--crest-sky);
+  --color-crest-ink: var(--crest-ink);
+  --color-crest-wash: var(--crest-wash);
+  --font-sans: var(--font-copy);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+a:active,
+button:active {
+  transform: translateY(1px);
+}
+
+html {
+  overflow-x: clip;
+  overscroll-behavior-y: none;
+  background: var(--crest-white);
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-height) + 18px);
+}
+
+body {
+  overflow-x: clip;
+  overscroll-behavior-y: none;
+  min-width: 320px;
+  margin: 0;
+  background: var(--crest-white);
+  color: var(--crest-ink);
+  font-family: var(--font-copy);
+  font-size: 16px;
+  line-height: 1.65;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  color: inherit;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+::selection {
+  color: var(--crest-white);
+  background: var(--crest-navy);
+}
+
+:focus-visible {
+  outline: 3px solid var(--crest-sky);
+  outline-offset: 4px;
+}
+
+.page-gutter {
+  padding-inline: var(--page-gutter);
+}
+
+.section-pad {
+  padding-block: clamp(76px, 10vw, 152px);
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 100;
+  inset-block-start: 10px;
+  inset-inline-start: 10px;
+  padding: 8px 16px;
+  transform: translateY(-160%);
+  border-radius: 6px;
+  background: var(--crest-navy);
+  color: var(--crest-white);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+.site-header {
+  position: sticky;
+  z-index: 30;
+  inset-block-start: 0;
+  height: var(--header-height);
+  padding-block-start: 8px;
+  background: transparent;
+}
+

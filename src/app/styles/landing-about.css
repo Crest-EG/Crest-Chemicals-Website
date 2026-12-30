@@ -1,0 +1,299 @@
+/* Landing page About section */
+.landing-about {
+  background: var(--crest-off-white);
+  padding: var(--landing-about-block-space) var(--landing-about-inline-space);
+}
+
+.landing-about-scene {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  align-items: center;
+  min-height: clamp(520px, 46vw, 780px);
+  border-radius: clamp(20px, 2vw, 38px);
+  background: #394631;
+  color: white;
+}
+
+.landing-about-poster,
+.landing-about-poster img,
+.landing-about-video,
+.landing-about-shade {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.landing-about-poster img,
+.landing-about-video {
+  object-fit: cover;
+  filter: saturate(.78);
+}
+
+.landing-about-video {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.landing-about-video.is-playing {
+  opacity: 1;
+}
+
+.landing-about-shade {
+  background: linear-gradient(110deg, rgb(var(--crest-overlay-navy) / 58%), rgb(var(--crest-overlay-teal) / 34%) 58%, rgb(var(--crest-overlay-navy) / 48%));
+  pointer-events: none;
+}
+
+.landing-about-layout {
+  position: relative;
+  direction: ltr;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(32px, 5vw, 100px);
+  width: min(100%, 1480px);
+  margin-inline: auto;
+  padding: clamp(54px, 7vw, 120px) clamp(28px, 6vw, 110px);
+}
+
+.landing-about-copy {
+  max-width: 580px;
+  justify-self: center;
+  text-align: center;
+}
+
+.landing-about-eyebrow,
+.landing-about-panel-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #c1eaff;
+}
+
+.landing-about-copy h2 {
+  margin: 18px 0;
+  color: white;
+  font-size: clamp(38px, 4.8vw, 82px);
+  font-weight: 600;
+  line-height: 1.18;
+  letter-spacing: -0.045em;
+}
+
+html[dir="rtl"] .landing-about-copy h2 {
+  letter-spacing: 0;
+  line-height: 1.45;
+}
+
+.landing-about-copy p {
+  margin: 0 auto;
+  max-width: 510px;
+  font-size: clamp(15px, 1.3vw, 21px);
+  line-height: 1.85;
+  color: rgb(255 255 255 / 93%);
+}
+
+.landing-about-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-block-start: 28px;
+  padding: 13px 23px;
+  border-radius: 999px;
+  border: 1px solid rgb(255 255 255 / 75%);
+  background: rgb(255 255 255 / 90%);
+  color: var(--crest-navy);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.landing-about-link:hover {
+  background: white;
+  color: var(--crest-navy);
+}
+
+.landing-about-panel {
+  min-width: 0;
+  width: min(100%, 470px);
+  justify-self: center;
+  padding: clamp(22px, 2vw, 34px);
+  border: 1px solid rgb(255 255 255 / 25%);
+  border-radius: clamp(22px, 2vw, 36px);
+  background: rgb(28 43 53 / 48%);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+}
+
+.landing-about-stat {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 12px 18px;
+  margin-block-start: 10px;
+}
+
+.landing-about-number {
+  color: #fff;
+  font-size: clamp(50px, 4.8vw, 76px);
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: -0.055em;
+}
+
+.landing-about-stat h3 {
+  margin: 0;
+  color: white;
+  font-size: clamp(20px, 2vw, 32px);
+  font-weight: 600;
+}
+
+.landing-about-lines {
+  display: block;
+  width: 100%;
+  height: clamp(30px, 3vw, 48px);
+  margin-block: 10px;
+  fill: none;
+  stroke: #bce6ff;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.landing-about-lines path:last-child {
+  stroke: rgb(255 255 255 / 65%);
+}
+
+.landing-about-panel-text {
+  margin: 0;
+  color: rgb(255 255 255 / 94%);
+  font-size: clamp(15px, 1.15vw, 19px);
+  line-height: 1.8;
+}
+
+.landing-about-link:focus-visible {
+  outline: 3px solid #bce6ff;
+  outline-offset: 4px;
+}
+
+@media (max-width: 760px) {
+  .landing-about-layout {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding: 44px 20px;
+  }
+
+  .landing-about-copy h2 {
+    font-size: clamp(34px, 8vw, 48px);
+    margin-block: 12px;
+  }
+
+  .landing-about-panel {
+    padding: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-about-video {
+    display: none;
+  }
+}
+
+.supplier-strip {
+  padding-block: clamp(28px, 3vw, 52px) clamp(38px, 4vw, 72px);
+  background: var(--crest-off-white);
+}
+
+.supplier-strip-heading {
+  margin-block-end: clamp(20px, 2vw, 32px);
+  text-align: center;
+}
+
+.supplier-strip-heading span {
+  color: var(--crest-navy);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.supplier-strip-heading h2 {
+  margin: 6px 0 0;
+  color: var(--crest-navy);
+  font-size: clamp(26px, 3vw, 46px);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.supplier-strip-loop .logoloop {
+  padding-block: 5px;
+}
+
+.supplier-strip-loop .logoloop__content {
+  display: flex;
+  justify-content: center;
+  width: clamp(142px, 14vw, 200px);
+  height: 82px;
+  border: 1px solid #e0e8e6;
+  border-radius: 16px;
+  background: #fff;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.supplier-strip-loop .logoloop__content:hover {
+  border-color: #a8c4c0;
+  box-shadow: 0 4px 14px rgb(22 49 55 / 8%);
+}
+
+.supplier-strip-loop .logoloop__item img {
+  width: 76%;
+  height: var(--logoloop-logoHeight);
+  object-fit: contain;
+  filter: grayscale(1);
+  opacity: .65;
+  transition: filter 250ms ease, opacity 250ms ease;
+}
+
+.supplier-strip-loop .logoloop__item:hover img,
+.supplier-strip-loop .logoloop__item:focus-within img {
+  filter: none;
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .supplier-strip-loop .logoloop__content {
+    transition: none;
+  }
+  .supplier-strip-loop .logoloop__item img {
+    transition: none;
+  }
+}
+
+.supplier-strip-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-block-start: 10px;
+  padding: 5px 9px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--crest-navy);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.supplier-strip-toggle:hover {
+  background: #eef4f2;
+}
+
+.supplier-strip-toggle:focus-visible {
+  outline: 2px solid var(--crest-navy);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .supplier-strip-toggle {
+    display: none;
+  }
+}

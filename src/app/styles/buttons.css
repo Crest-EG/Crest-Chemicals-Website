@@ -1,0 +1,53 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 20px;
+  border: 1px solid transparent;
+  border-radius: 16px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  gap: 8px;
+  transition: transform 180ms ease, background 180ms ease, box-shadow 180ms ease, filter 180ms ease;
+}
+
+[dir="rtl"] .directional-arrow {
+  transform: scaleX(-1);
+}
+
+.button:hover {
+  transform: translateY(-2px);
+}
+
+.button-primary {
+  background:
+    linear-gradient(135deg, rgb(255 255 255 / 4%) 0%, transparent 48%),
+    linear-gradient(125deg, var(--crest-sky) 0%, var(--crest-navy) 100%);
+  background-clip: padding-box;
+  color: var(--crest-white);
+  box-shadow: 0 8px 18px var(--crest-tone-64);
+}
+
+.button-primary:hover {
+  background:
+    linear-gradient(135deg, rgb(255 255 255 / 5%) 0%, transparent 48%),
+    linear-gradient(125deg, var(--crest-sky) 0%, var(--crest-navy) 100%);
+  background-clip: padding-box;
+  box-shadow: 0 10px 22px var(--crest-tone-65);
+}
+
+.header-quote {
+  min-height: 42px;
+  padding-inline: 18px;
+  border-radius: 14px;
+  font-size: 12px;
+}
+
+.mobile-menu-toggle,
+.mobile-drawer {
+  display: none;
+}
+

@@ -9,7 +9,6 @@ import { siteConfig } from "../../site.config";
 import { categoryPath, localePath, productPath } from "../lib/routes";
 import { getProductImages } from "../lib/product-assets";
 import { HeroStoryBackground } from "./hero-story-background";
-import { QuoteDialog } from "./quote-dialog";
 import { Reveal } from "./reveal";
 import { SiteFooter } from "./site-footer";
 import { SiteHeader } from "./site-header";
@@ -70,7 +69,9 @@ export function HomePage({ locale, strings }: Props) {
           }
           actions={
             <div className="hero-actions">
-              <QuoteDialog locale={locale} strings={strings} />
+              <Link className="button button-primary quote-trigger" href={`${localePath(locale, "/contact/")}#quote-form`}>
+                {strings.nav.quote}
+              </Link>
               <a className="button hero-whatsapp-button" href={`${siteConfig.whatsapp}?text=${encodeURIComponent(locale === "ar" ? "مرحبًا، أود الاستفسار عن منتجات كرست." : "Hello, I would like to enquire about Crest products.")}`} target="_blank" rel="noreferrer">
                 {strings.cta.whatsapp}
                 <UpArrow className="directional-arrow" size={17} aria-hidden="true" />

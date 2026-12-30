@@ -9,7 +9,6 @@ import { products } from "../../content/products";
 import type { LandingStrings } from "../../content/strings/types";
 import type { Category } from "../../content/schema";
 import { categoryPath, localizedPath, localePath, productPath } from "../lib/routes";
-import { QuoteDialog } from "./quote-dialog";
 
 type Props = {
   locale: "ar" | "en";
@@ -194,7 +193,9 @@ export function SiteHeader({ locale, strings, overlay = false }: Props) {
         </nav>
         <div className="header-actions">
           <LanguageSwitcher locale={locale} href={switchHref} label={strings.nav.language} />
-          <QuoteDialog locale={locale} strings={strings} triggerClassName="header-quote" />
+          <Link className="button button-primary header-quote" href={`${contactHref}#quote-form`}>
+            {strings.nav.quote}
+          </Link>
           <button
             className="mobile-menu-toggle"
             type="button"

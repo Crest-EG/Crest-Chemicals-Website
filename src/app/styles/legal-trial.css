@@ -1,0 +1,244 @@
+.legal-content {
+  display: grid;
+  max-width: 900px;
+  gap: 40px;
+}
+
+.legal-content .content-page-lead {
+  margin-block-end: 8px;
+}
+
+.legal-content .text-link {
+  justify-self: start;
+}
+
+@media (max-width: 760px) {
+  .about-intro-grid,
+  .about-story-card,
+  .about-story-card-reverse {
+    grid-template-columns: 1fr;
+  }
+
+  .about-intro-grid {
+    gap: 32px;
+  }
+
+  .about-page-pillars {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .about-pillar {
+    min-height: 0;
+    border-inline-end: 1px solid var(--crest-line);
+  }
+
+  .about-pillar,
+  .about-pillar:last-child {
+    border-inline-end: 0;
+    border-block-end: 1px solid var(--crest-line);
+  }
+
+  .about-pillar:last-child {
+    border-block-end: 0;
+  }
+
+  .about-story-card-reverse .about-story-copy,
+  .about-story-card-reverse .about-story-image {
+    order: initial;
+  }
+
+  .about-story-image {
+    max-height: none;
+  }
+
+  .contact-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-details {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+}
+
+@media (max-width: 520px) {
+  .site-content-page {
+    padding-block-start: 40px;
+  }
+
+  .form-submit-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .about-pillar {
+    grid-template-columns: 36px minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .contact-details {
+    grid-template-columns: 1fr;
+  }
+
+  .faq-trigger {
+    font-size: 14px;
+  }
+}
+
+.trial-section {
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 82% 55%, var(--crest-tone-77), transparent 32%),
+    var(--crest-wash);
+}
+
+.trial-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.trial-card {
+  min-width: 0;
+  border: 1px solid var(--crest-line);
+  background: var(--crest-white);
+}
+
+.trial-media {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 0;
+  background: var(--crest-ink);
+  cursor: pointer;
+}
+
+.trial-media:disabled {
+  cursor: default;
+}
+
+.trial-media > img,
+.trial-preview {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.trial-preview {
+  opacity: 0;
+  transition: opacity 180ms ease;
+}
+
+.trial-preview.is-playing {
+  opacity: 1;
+}
+
+.trial-play-mark {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  display: grid;
+  width: 52px;
+  height: 52px;
+  transform: translate(-50%, -50%);
+  place-items: center;
+  border: 1px solid var(--crest-tone-51);
+  border-radius: 50%;
+  background: var(--crest-tone-36);
+  color: var(--crest-white);
+  font-size: 17px;
+  transition: scale 180ms ease;
+}
+
+.trial-media:hover .trial-play-mark {
+  scale: 1.08;
+}
+
+.trial-card-copy {
+  padding: 16px 20px 20px;
+}
+
+.trial-crop {
+  color: var(--crest-navy);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.trial-card-copy h3 {
+  margin: 8px 0;
+  color: var(--crest-ink);
+  font-size: 18px;
+  line-height: 1.45;
+}
+
+.trial-card-copy p {
+  margin: 0;
+  color: var(--crest-tone-06);
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+.trial-card-copy .trial-product {
+  margin-block-end: 8px;
+  color: var(--crest-tone-11);
+  font-size: 11px;
+}
+
+.trial-dialog {
+  position: fixed;
+  inset: 0;
+  width: min(100% - 32px, 1000px);
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: 56px 0 0;
+  overflow: visible;
+  border: 0;
+  background: transparent;
+}
+
+.trial-dialog::backdrop {
+  background: var(--crest-tone-23);
+  backdrop-filter: blur(5px);
+}
+
+.trial-dialog iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--crest-tone-45);
+  background: var(--crest-ink);
+}
+
+.trial-close {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: 0;
+  min-height: 40px;
+  padding-inline: 16px;
+  border: 1px solid var(--crest-tone-49);
+  background: var(--crest-ink);
+  color: var(--crest-white);
+  cursor: pointer;
+}
+
+@media (max-width: 900px) {
+  .trial-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .trial-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .trial-card-copy {
+    padding: 16px;
+  }
+}
+
