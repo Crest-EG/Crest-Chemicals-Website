@@ -37,7 +37,7 @@ export function LandingCta({ locale }: { locale: "ar" | "en" }) {
           aria-hidden="true"
           style={reduceMotion ? undefined : { scale: imageScale }}
         >
-          <Image src="/images/cta.jpg" alt="" fill sizes="(max-width: 700px) 100vw, 92vw" />
+          <Image src="/images/cta.webp" alt="" fill sizes="(max-width: 700px) 100vw, 92vw" />
         </motion.div>
         <div className="landing-cta-shade" aria-hidden="true" />
         <div className="landing-cta-content">

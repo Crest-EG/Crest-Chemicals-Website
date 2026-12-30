@@ -96,7 +96,7 @@ export function ProductDetailPrototype({
       />
       <a className="skip-link" href="#main-content">{landingStrings.nav.skipLink}</a>
       <SiteHeader locale={locale} strings={landingStrings} />
-      <main id="main-content" className="product-detail-page page-gutter">
+      <main id="main-content" className="product-detail-page page-gutter" data-product-id={product.id}>
         <nav className="breadcrumb" aria-label={locale === "ar" ? "مسار التنقل" : "Breadcrumb"}>
           <Link href={localePath(locale, "/")}>{landingStrings.nav.home}</Link>
           <span aria-hidden="true">/</span>

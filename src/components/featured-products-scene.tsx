@@ -22,7 +22,7 @@ function FloatingProduct({ item, index, progress, reduceMotion }: {
   return (
     <motion.article className={`product-orbit-card product-orbit-card-${index + 1}`} style={reduceMotion ? undefined : { x, y }}>
       <Link className="product-orbit-link" href={item.href}>
-        <span className="product-orbit-image"><ProductPackshot src={item.image} name={item.name} sizes="(max-width: 680px) 44vw, 240px" /></span>
+        <span className="product-orbit-image"><ProductPackshot src={item.image} name={item.name} sizes="(max-width: 680px) 96px, 240px" /></span>
       </Link>
     </motion.article>
   );

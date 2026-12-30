@@ -1,6 +1,5 @@
 // Capture the visible product page into an origin-clean texture for LiquidDrag.
-export async function captureProductScene(): Promise<HTMLCanvasElement | null> {
-  const main = document.querySelector<HTMLElement>("main.product-detail-page");
+export async function captureProductScene(main = document.querySelector<HTMLElement>("main#main-content.product-detail-page")): Promise<HTMLCanvasElement | null> {
   if (!main) return null;
   const viewportWidth = window.innerWidth;
   const viewportHeight = window.innerHeight;

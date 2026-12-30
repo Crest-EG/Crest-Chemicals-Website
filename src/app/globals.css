@@ -3549,11 +3549,13 @@ html[dir="rtl"] .supplier-item p {
   .featured-scene-inner { display: block; height: auto; }
   .featured-scene-heading { width: 100%; padding: 0 0 28px; }
   .featured-scene-heading h2 { font-size: clamp(36px, 10vw, 52px); }
-  .featured-orbit { position: relative; display: grid; width: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .featured-orbit { position: relative; display: grid; width: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 14px; }
   .product-orbit-card { position: static; width: auto; transform: none !important; }
   .product-orbit-card { aspect-ratio: auto; }
-  .product-orbit-link { height: 215px; }
+  .product-orbit-link { height: clamp(105px, 29vw, 140px); }
   .product-orbit-image { height: 100%; }
+  .product-orbit-image .product-packshot { display: block; width: min(64%, 96px); height: 100%; min-height: 0; }
+  .product-orbit-image .product-packshot img { display: block; width: 100%; height: 100%; object-fit: contain; }
   .featured-scene .mobile-only-link { display: inline-flex; margin-block-start: 24px; }
   .featured-scene .desktop-only-link { display: none; }
 }

@@ -1,0 +1,181 @@
+import { captureProductScene } from "./liquid-scene";
+import { createLiquidRenderer } from "./liquid-renderer";
+
+type Direction = "left" | "right";
+
+// Keep the page in the document so the browser uses its normal fonts and layout.
+function cloneScene(main = document.querySelector<HTMLElement>("main#main-content.product-detail-page")) {
+  if (!main) return null;
+  const bounds = main.getBoundingClientRect();
+  const scene = document.createElement("div");
+  scene.className = "product-liquid-scene";
+  scene.setAttribute("aria-hidden", "true");
+  scene.inert = true;
+  scene.style.backgroundColor = getComputedStyle(document.body).backgroundColor;
+
+  const content = document.createElement("div");
+  content.className = "product-liquid-content";
+  const copy = main.cloneNode(true) as HTMLElement;
+  const sourceImage = main.querySelector<HTMLImageElement>(".product-detail-image img");
+  const copiedImage = copy.querySelector<HTMLImageElement>(".product-detail-image img");
+  if (sourceImage && copiedImage) {
+    copiedImage.removeAttribute("srcset");
+    copiedImage.removeAttribute("sizes");
+    copiedImage.loading = "eager";
+    copiedImage.src = sourceImage.currentSrc || sourceImage.src;
+  }
+  copy.querySelectorAll(".product-edge-navigation, script").forEach((node) => node.remove());
+  copy.removeAttribute("id");
+  copy.querySelectorAll("[id]").forEach((node) => {
+    if (node instanceof HTMLElement) node.removeAttribute("id");
+  });
+  Object.assign(copy.style, {
+    position: "absolute",
+    inset: "auto",
+    insetInline: "auto",
+    insetBlock: "auto",
+    left: `${bounds.left}px`,
+    top: `${bounds.top}px`,
+    width: `${bounds.width}px`,
+    maxWidth: "none",
+    margin: "0",
+    boxSizing: "border-box",
+  });
+  content.append(copy);
+  const footer = document.querySelector<HTMLElement>(".site-footer");
+  if (footer) {
+    const rect = footer.getBoundingClientRect();
+    if (rect.top < window.innerHeight && rect.bottom > 0) {
+      const footerCopy = footer.cloneNode(true) as HTMLElement;
+      footerCopy.querySelectorAll("[id]").forEach((node) => node.removeAttribute("id"));
+      Object.assign(footerCopy.style, {
+        position: "absolute",
+        inset: "auto",
+        insetInline: "auto",
+        insetBlock: "auto",
+        left: `${rect.left}px`,
+        top: `${rect.top}px`,
+        width: `${rect.width}px`,
+        maxWidth: "none",
+        margin: "0",
+        boxSizing: "border-box",
+      });
+      content.append(footerCopy);
+    }
+  }
+  scene.append(content);
+  return { scene, content, copy, main };
+}
+
+type Scene = NonNullable<ReturnType<typeof cloneScene>>;
+
+function mountScene(scene: Scene) {
+  document.body.append(scene.scene);
+  // A sticky gallery can be displaced from its normal position when scrolled.
+  const original = scene.main.querySelector<HTMLElement>(".product-detail-image");
+  const image = scene.copy.querySelector<HTMLElement>(".product-detail-image");
+  if (original && image) {
+    const target = original.getBoundingClientRect();
+    image.style.position = "relative";
+    image.style.inset = "auto";
+    image.style.insetBlock = "auto";
+    image.style.insetInline = "auto";
+    const actual = image.getBoundingClientRect();
+    const offset = target.top - actual.top;
+    if (Math.abs(offset) > 0.5) image.style.transform = `translateY(${offset}px)`;
+  }
+}
+
+export async function holdProductPage() {
+  const old = cloneScene();
+  if (!old) return null;
+  const image = old.copy.querySelector<HTMLImageElement>(".product-detail-image img");
+  if (image) {
+    const ready = await Promise.race([
+      image.decode().then(() => true, () => false),
+      new Promise<boolean>((resolve) => window.setTimeout(() => resolve(false), 1500)),
+    ]);
+    if (!ready) return null;
+  }
+  old.scene.style.visibility = "hidden";
+  mountScene(old);
+  await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
+  old.scene.style.visibility = "visible";
+  await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
+  return { remove: () => old.scene.remove() };
+}
+
+export async function revealProductPage(direction: Direction, pointerY: number, oldScene: HTMLCanvasElement | null, main: HTMLElement) {
+  const next = cloneScene(main);
+  if (!next) return;
+  next.scene.classList.add("product-liquid-next");
+  next.scene.style.visibility = "hidden";
+  mountScene(next);
+
+  const canvas = document.createElement("canvas");
+  canvas.className = "product-liquid-webgl";
+  canvas.setAttribute("aria-hidden", "true");
+  let renderer: ReturnType<typeof createLiquidRenderer> = null;
+  try {
+    const newScene = oldScene ? await captureProductScene(main) : null;
+    if (oldScene && newScene && oldScene.width === newScene.width && oldScene.height === newScene.height) {
+      canvas.width = newScene.width;
+      canvas.height = newScene.height;
+      try {
+        renderer = createLiquidRenderer(canvas, oldScene, newScene, direction, pointerY);
+      } catch {
+        renderer = null;
+      }
+    }
+    if (renderer) document.body.append(canvas);
+
+    const width = window.innerWidth;
+    const height = window.innerHeight;
+    const sign = direction === "right" ? 1 : -1;
+    const render = (progress: number, t: number) => {
+      const speed = 1.8 * Math.sin(Math.PI * t);
+      const v = Math.min(1, Math.min(progress, 1 - progress) / 0.18);
+      const amount = v * v * (3 - 2 * v);
+      const points: [number, number][] = [];
+      for (let i = 0; i <= 32; i++) {
+        const y = i / 32;
+        const bow = Math.exp(-Math.pow((y - pointerY) * 3.45, 2));
+        const edge = 1.125 - 1.25 * progress + amount * (
+          0.017 * Math.cos(y * Math.PI * 2 - 0.45) + 0.035 * speed - 0.185 * Math.tanh(speed * 0.62) * bow
+        );
+        const x = (direction === "right" ? edge : 1 - edge) * width;
+        points.push([Math.max(0, Math.min(width, x)), y * height]);
+      }
+      const coordinates = points.map(([x, y]) => x + "px " + y + "px");
+      next.scene.style.clipPath = direction === "right"
+        ? "polygon(" + coordinates.join(", ") + ", 100% 100%, 100% 0)"
+        : "polygon(0 0, 0 100%, " + [...coordinates].reverse().join(", ") + ")";
+      next.content.style.transform = "translateX(" + sign * width * (1 - progress) + "px)";
+      if (renderer) {
+        renderer.draw(progress, speed);
+        const radius = width * 0.085 * amount;
+        const left = points.map(([x, y]) => Math.max(0, x - radius) + "px " + y + "px");
+        const right = points.map(([x, y]) => Math.min(width, x + radius) + "px " + y + "px").reverse();
+        canvas.style.clipPath = "polygon(" + [...left, ...right].join(", ") + ")";
+      }
+    };
+
+    render(0, 0);
+    next.scene.style.visibility = "visible";
+    await new Promise<void>((resolve) => {
+      let start: number | undefined;
+      const tick = (now: number) => {
+        start ??= now;
+        const t = Math.min(1, (now - start) / 650);
+        render(t * t * (3 - 2 * t), t);
+        if (t < 1) requestAnimationFrame(tick);
+        else resolve();
+      };
+      requestAnimationFrame(tick);
+    });
+  } finally {
+    renderer?.dispose();
+    canvas.remove();
+    next.scene.remove();
+  }
+}

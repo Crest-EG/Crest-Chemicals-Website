@@ -3,8 +3,8 @@
 import { createContext, useCallback, useContext, useLayoutEffect, useRef, type ReactNode } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import Link from "next/link";
+import { holdProductPage, revealProductPage } from "./liquid-dom";
 import { captureProductScene } from "./liquid-scene";
-import { createLiquidRenderer } from "./liquid-renderer";
 import "./liquid-navigation.css";
 
 type Direction = "left" | "right";
@@ -12,27 +12,35 @@ type Navigate = (href: string, direction: Direction, pointerY: number) => void;
 const NavigationContext = createContext<Navigate | null>(null);
 const frame = () => new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
 
-async function revealWithoutWebGL(preview: HTMLCanvasElement, direction: Direction) {
-  if (!preview.animate) return;
-  const frames = direction === "right"
-    ? [
-      { clipPath: "polygon(0 0, 100% 0, 100% 50%, 100% 100%, 0 100%)" },
-      { clipPath: "polygon(0 0, 48% 0, 42% 50%, 48% 100%, 0 100%)", offset: 0.5 },
-      { clipPath: "polygon(0 0, 0 0, 0 50%, 0 100%, 0 100%)" },
-    ]
-    : [
-      { clipPath: "polygon(0 0, 100% 0, 100% 100%, 0 100%, 0 50%)" },
-      { clipPath: "polygon(52% 0, 100% 0, 100% 100%, 52% 100%, 58% 50%)", offset: 0.5 },
-      { clipPath: "polygon(100% 0, 100% 0, 100% 100%, 100% 100%, 100% 50%)" },
-    ];
-  await preview.animate(frames, { duration: 520, easing: "cubic-bezier(.4, 0, .2, 1)" }).finished;
+function waitForProduct(id: string): Promise<HTMLElement | null> {
+  const find = () => {
+    const main = document.querySelector<HTMLElement>("main#main-content.product-detail-page");
+    return main?.dataset.productId === id ? main : null;
+  };
+  const current = find();
+  if (current) return Promise.resolve(current);
+  return new Promise<HTMLElement | null>((resolve) => {
+    const observer = new MutationObserver(() => {
+      const main = find();
+      if (main) {
+        observer.disconnect();
+        window.clearTimeout(timeout);
+        resolve(main);
+      }
+    });
+    const timeout = window.setTimeout(() => {
+      observer.disconnect();
+      resolve(null);
+    }, 4000);
+    observer.observe(document.body, {
+      childList: true, subtree: true, attributes: true, attributeFilter: ["data-product-id"],
+    });
+  });
 }
 
 export function LiquidNavigationProvider({ children }: { children: ReactNode }) {
   const router = useRouter();
   const pathname = usePathname();
-  const layer = useRef<HTMLCanvasElement>(null);
-  const hold = useRef<HTMLCanvasElement>(null);
   const pending = useRef<{ path: string; resolve: () => void } | null>(null);
   const transitioning = useRef(false);
 
@@ -45,26 +53,18 @@ export function LiquidNavigationProvider({ children }: { children: ReactNode }) 
 
   const navigate = useCallback<Navigate>((href, direction, pointerY) => {
     if (transitioning.current) return;
-    const canvas = layer.current;
-    const preview = hold.current;
-    if (!canvas || !preview || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       router.push(href);
       return;
     }
     transitioning.current = true;
     void (async () => {
       let navigated = false;
-      let renderer: ReturnType<typeof createLiquidRenderer> = null;
+      let held: Awaited<ReturnType<typeof holdProductPage>> = null;
       try {
         const oldScene = await captureProductScene();
-        if (!oldScene) return;
-        preview.width = oldScene.width;
-        preview.height = oldScene.height;
-        const context = preview.getContext("2d");
-        if (!context) return;
-        context.drawImage(oldScene, 0, 0);
-        preview.style.visibility = "visible";
-        await frame();
+        held = await holdProductPage();
+        if (!held) return;
         const arrived = new Promise<boolean>((resolve) => {
           const timeout = window.setTimeout(() => {
             pending.current = null;
@@ -78,51 +78,25 @@ export function LiquidNavigationProvider({ children }: { children: ReactNode }) 
         router.push(href, { scroll: false });
         navigated = true;
         if (!(await arrived)) return;
+        const parts = new URL(href, window.location.href).pathname.split("/").filter(Boolean);
+        const productId = parts[parts.length - 1];
+        const main = await waitForProduct(productId);
+        if (!main) return;
         await frame();
-        const image = document.querySelector<HTMLImageElement>(".product-detail-image img");
+        const image = main.querySelector<HTMLImageElement>(".product-detail-image img");
         if (image) {
-          await Promise.race([
-            image.decode().catch(() => {}),
-            new Promise<void>((resolve) => window.setTimeout(resolve, 500)),
+          const ready = await Promise.race([
+            image.decode().then(() => true, () => false),
+            new Promise<boolean>((resolve) => window.setTimeout(() => resolve(false), 2000)),
           ]);
+          if (!ready) return;
         }
         await frame();
-        const newScene = await captureProductScene();
-        if (!newScene || newScene.width !== oldScene.width || newScene.height !== oldScene.height) {
-          await revealWithoutWebGL(preview, direction);
-          return;
-        }
-        canvas.width = newScene.width;
-        canvas.height = newScene.height;
-        try {
-          renderer = createLiquidRenderer(canvas, oldScene, newScene, direction, pointerY);
-        } catch {
-          renderer = null;
-        }
-        if (!renderer) {
-          await revealWithoutWebGL(preview, direction);
-          return;
-        }
-        renderer.draw(0);
-        canvas.style.visibility = "visible";
-        preview.style.visibility = "hidden";
-        await new Promise<void>((resolve) => {
-          let start: number | undefined;
-          const tick = (now: number) => {
-            start ??= now;
-            const t = Math.min(1, (now - start) / 650);
-            renderer?.draw(t * t * (3 - 2 * t), 1.8 * Math.sin(Math.PI * t));
-            if (t < 1) requestAnimationFrame(tick);
-            else resolve();
-          };
-          requestAnimationFrame(tick);
-        });
+        await revealProductPage(direction, pointerY, oldScene, main);
       } catch {
-        // Navigation remains available if capture or WebGL is unavailable.
+        // The destination remains available if the animation cannot run.
       } finally {
-        canvas.style.visibility = "hidden";
-        preview.style.visibility = "hidden";
-        renderer?.dispose();
+        held?.remove();
         pending.current = null;
         transitioning.current = false;
         if (!navigated) router.push(href);
@@ -133,8 +107,6 @@ export function LiquidNavigationProvider({ children }: { children: ReactNode }) 
   return (
     <NavigationContext.Provider value={navigate}>
       {children}
-      <canvas ref={hold} className="product-liquid-layer" aria-hidden="true" />
-      <canvas ref={layer} className="product-liquid-layer" aria-hidden="true" />
     </NavigationContext.Provider>
   );
 }
