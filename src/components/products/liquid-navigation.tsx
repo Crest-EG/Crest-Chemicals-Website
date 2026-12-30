@@ -1,7 +1,7 @@
 "use client";
 
-import { createContext, useCallback, useContext, useLayoutEffect, useRef, type ReactNode } from "react";
-import { usePathname, useRouter } from "next/navigation";
+import { createContext, useCallback, useContext, useEffect, useRef, type ReactNode } from "react";
+import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { holdProductPage, revealProductPage } from "./liquid-dom";
 import { captureProductScene } from "./liquid-scene";
@@ -10,7 +10,19 @@ import "./liquid-navigation.css";
 type Direction = "left" | "right";
 type Navigate = (href: string, direction: Direction, pointerY: number) => void;
 const NavigationContext = createContext<Navigate | null>(null);
-const frame = () => new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
+const warmedImages = new Map<string, HTMLImageElement>();
+
+function warmImage(src: string) {
+  if (warmedImages.has(src)) return;
+  const image = new Image();
+  image.decoding = "async";
+  image.src = src;
+  warmedImages.set(src, image);
+  if (warmedImages.size > 8) warmedImages.delete(warmedImages.keys().next().value!);
+  void image.decode().catch(() => {
+    if (warmedImages.get(src) === image) warmedImages.delete(src);
+  });
+}
 
 function waitForProduct(id: string): Promise<HTMLElement | null> {
   const find = () => {
@@ -31,7 +43,7 @@ function waitForProduct(id: string): Promise<HTMLElement | null> {
     const timeout = window.setTimeout(() => {
       observer.disconnect();
       resolve(null);
-    }, 4000);
+    }, 2500);
     observer.observe(document.body, {
       childList: true, subtree: true, attributes: true, attributeFilter: ["data-product-id"],
     });
@@ -40,16 +52,7 @@ function waitForProduct(id: string): Promise<HTMLElement | null> {
 
 export function LiquidNavigationProvider({ children }: { children: ReactNode }) {
   const router = useRouter();
-  const pathname = usePathname();
-  const pending = useRef<{ path: string; resolve: () => void } | null>(null);
   const transitioning = useRef(false);
-
-  useLayoutEffect(() => {
-    if (pending.current && pathname.replace(/\/+$/, "") === pending.current.path) {
-      pending.current.resolve();
-      pending.current = null;
-    }
-  }, [pathname]);
 
   const navigate = useCallback<Navigate>((href, direction, pointerY) => {
     if (transitioning.current) return;
@@ -59,47 +62,52 @@ export function LiquidNavigationProvider({ children }: { children: ReactNode }) 
     }
     transitioning.current = true;
     void (async () => {
-      let navigated = false;
       let held: Awaited<ReturnType<typeof holdProductPage>> = null;
+      let pushed = false;
+      const loading: { element: HTMLDivElement | null } = { element: null };
+      let loadingTimer: number | undefined;
+      const startingPath = window.location.pathname.replace(/\/+$/, "");
       try {
-        const oldScene = await captureProductScene();
+        const oldScene = captureProductScene();
         held = await holdProductPage();
-        if (!held) return;
-        const arrived = new Promise<boolean>((resolve) => {
-          const timeout = window.setTimeout(() => {
-            pending.current = null;
-            resolve(false);
-          }, 4000);
-          pending.current = {
-            path: href.replace(/\/+$/, ""),
-            resolve: () => { window.clearTimeout(timeout); resolve(true); },
-          };
-        });
-        router.push(href, { scroll: false });
-        navigated = true;
-        if (!(await arrived)) return;
         const parts = new URL(href, window.location.href).pathname.split("/").filter(Boolean);
         const productId = parts[parts.length - 1];
+        router.push(href, { scroll: false });
+        pushed = true;
+        loadingTimer = window.setTimeout(() => {
+          loading.element = document.createElement("div");
+          loading.element.className = "product-liquid-loading";
+          loading.element.setAttribute("aria-hidden", "true");
+          document.body.append(loading.element);
+        }, 250);
         const main = await waitForProduct(productId);
-        if (!main) return;
-        await frame();
+        window.clearTimeout(loadingTimer);
+        loading.element?.remove();
+        if (!main) {
+          const currentPath = window.location.pathname.replace(/\/+$/, "");
+          const targetPath = new URL(href, window.location.href).pathname.replace(/\/+$/, "");
+          if (currentPath !== startingPath && currentPath !== targetPath) return;
+          window.location.assign(href);
+          return;
+        }
         const image = main.querySelector<HTMLImageElement>(".product-detail-image img");
         if (image) {
           const ready = await Promise.race([
             image.decode().then(() => true, () => false),
-            new Promise<boolean>((resolve) => window.setTimeout(() => resolve(false), 2000)),
+            new Promise<boolean>((resolve) => window.setTimeout(() => resolve(false), 300)),
           ]);
           if (!ready) return;
         }
-        await frame();
+        if (!held) return;
         await revealProductPage(direction, pointerY, oldScene, main);
       } catch {
-        // The destination remains available if the animation cannot run.
+        if (pushed) window.location.replace(href);
       } finally {
+        window.clearTimeout(loadingTimer);
+        loading.element?.remove();
         held?.remove();
-        pending.current = null;
         transitioning.current = false;
-        if (!navigated) router.push(href);
+        if (!pushed) router.push(href);
       }
     })();
   }, [router]);
@@ -112,24 +120,32 @@ export function LiquidNavigationProvider({ children }: { children: ReactNode }) 
 }
 
 export function LiquidProductLink({
-  href, direction, className, label, children,
+  href, imageSrc, direction, className, label, children,
 }: {
   href: string;
+  imageSrc: string;
   direction: Direction;
   className: string;
   label: string;
   children: ReactNode;
 }) {
   const navigate = useContext(NavigationContext);
+  useEffect(() => {
+    const timer = window.setTimeout(() => warmImage(imageSrc), 700);
+    return () => window.clearTimeout(timer);
+  }, [imageSrc]);
   return (
     <Link
       href={href}
       className={className}
       aria-label={label}
       prefetch
+      onPointerEnter={() => warmImage(imageSrc)}
+      onFocus={() => warmImage(imageSrc)}
       onClick={(event) => {
         if (!navigate || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
+        warmImage(imageSrc);
         navigate(href, direction, event.detail ? Math.max(0, Math.min(1, event.clientY / window.innerHeight)) : 0.5);
       }}
     >

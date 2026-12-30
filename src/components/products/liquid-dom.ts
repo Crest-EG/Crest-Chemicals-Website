@@ -2,6 +2,7 @@ import { captureProductScene } from "./liquid-scene";
 import { createLiquidRenderer } from "./liquid-renderer";
 
 type Direction = "left" | "right";
+let sharedCanvas: HTMLCanvasElement | null = null;
 
 // Keep the page in the document so the browser uses its normal fonts and layout.
 function cloneScene(main = document.querySelector<HTMLElement>("main#main-content.product-detail-page")) {
@@ -93,15 +94,13 @@ export async function holdProductPage() {
   if (image) {
     const ready = await Promise.race([
       image.decode().then(() => true, () => false),
-      new Promise<boolean>((resolve) => window.setTimeout(() => resolve(false), 1500)),
+      new Promise<boolean>((resolve) => window.setTimeout(() => resolve(false), 100)),
     ]);
     if (!ready) return null;
   }
   old.scene.style.visibility = "hidden";
   mountScene(old);
-  await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
   old.scene.style.visibility = "visible";
-  await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
   return { remove: () => old.scene.remove() };
 }
 
@@ -112,15 +111,19 @@ export async function revealProductPage(direction: Direction, pointerY: number, 
   next.scene.style.visibility = "hidden";
   mountScene(next);
 
-  const canvas = document.createElement("canvas");
+  if (!sharedCanvas) {
+    sharedCanvas = document.createElement("canvas");
+    sharedCanvas.addEventListener("webglcontextlost", () => { sharedCanvas = null; }, { once: true });
+  }
+  const canvas = sharedCanvas;
   canvas.className = "product-liquid-webgl";
   canvas.setAttribute("aria-hidden", "true");
   let renderer: ReturnType<typeof createLiquidRenderer> = null;
   try {
     const newScene = oldScene ? await captureProductScene(main) : null;
     if (oldScene && newScene && oldScene.width === newScene.width && oldScene.height === newScene.height) {
-      canvas.width = newScene.width;
-      canvas.height = newScene.height;
+      if (canvas.width !== newScene.width) canvas.width = newScene.width;
+      if (canvas.height !== newScene.height) canvas.height = newScene.height;
       try {
         renderer = createLiquidRenderer(canvas, oldScene, newScene, direction, pointerY);
       } catch {

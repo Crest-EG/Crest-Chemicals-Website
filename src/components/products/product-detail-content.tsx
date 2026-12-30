@@ -5,6 +5,7 @@ import type { Product, Category, PesticideSubtype } from "../../../content/schem
 import type { LandingStrings } from "../../../content/strings/types";
 import type { ProductStrings } from "../../../content/strings/products";
 import { localePath, productPath } from "../../lib/routes";
+import { getProductImages } from "../../lib/product-assets";
 import { ProductPackshot } from "./product-packshot";
 import { MagneticArrow } from "./magnetic-arrow";
 import { LiquidProductLink } from "./liquid-navigation";
@@ -254,6 +255,7 @@ export function ProductDetailContent({
         <LiquidProductLink
           className="product-edge-link product-edge-previous"
           href={productPath(locale, previousProduct.id)}
+          imageSrc={getProductImages(previousProduct).main}
           label={`${copy.catalog.previous}: ${previousProduct.name[locale]}`}
           direction={locale === "ar" ? "right" : "left"}
         >
@@ -264,6 +266,7 @@ export function ProductDetailContent({
         <LiquidProductLink
           className="product-edge-link product-edge-next"
           href={productPath(locale, nextProduct.id)}
+          imageSrc={getProductImages(nextProduct).main}
           label={`${copy.catalog.next}: ${nextProduct.name[locale]}`}
           direction={locale === "ar" ? "left" : "right"}
         >

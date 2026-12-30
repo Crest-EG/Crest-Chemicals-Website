@@ -53,9 +53,24 @@ void main() {
   fragColor = vec4(color, 1.0);
 }`;
 
-export function createLiquidRenderer(canvas: HTMLCanvasElement, oldScene: HTMLCanvasElement, newScene: HTMLCanvasElement, direction: "left" | "right", pointerY: number) {
+type LiquidProgram = {
+  gl: WebGL2RenderingContext;
+  program: WebGLProgram;
+  textures: WebGLTexture[];
+  progress: WebGLUniformLocation | null;
+  velocity: WebGLUniformLocation | null;
+  pointerY: WebGLUniformLocation | null;
+  side: WebGLUniformLocation | null;
+};
+
+const programs = new WeakMap<HTMLCanvasElement, LiquidProgram>();
+
+function prepareProgram(canvas: HTMLCanvasElement): LiquidProgram | null {
+  const cached = programs.get(canvas);
+  if (cached && !cached.gl.isContextLost()) return cached;
+
   const gl = canvas.getContext("webgl2", { alpha: false, antialias: false, depth: false });
-  if (!gl) return null;
+  if (!gl || gl.isContextLost()) return null;
   function shader(type: number, source: string) {
     const result = gl!.createShader(type);
     if (!result) return null;
@@ -70,7 +85,12 @@ export function createLiquidRenderer(canvas: HTMLCanvasElement, oldScene: HTMLCa
   const vs = shader(gl.VERTEX_SHADER, vertex);
   const fs = shader(gl.FRAGMENT_SHADER, fragment);
   const program = gl.createProgram();
-  if (!vs || !fs || !program) return null;
+  if (!vs || !fs || !program) {
+    if (vs) gl.deleteShader(vs);
+    if (fs) gl.deleteShader(fs);
+    if (program) gl.deleteProgram(program);
+    return null;
+  }
   gl.attachShader(program, vs);
   gl.attachShader(program, fs);
   gl.linkProgram(program);
@@ -80,23 +100,46 @@ export function createLiquidRenderer(canvas: HTMLCanvasElement, oldScene: HTMLCa
     gl.deleteProgram(program);
     return null;
   }
-  gl.useProgram(program);
-  const textures = [oldScene, newScene].map((scene, index) => {
+  const textures: WebGLTexture[] = [];
+  for (let i = 0; i < 2; i++) {
     const texture = gl.createTexture();
-    gl.activeTexture(gl.TEXTURE0 + index);
+    if (!texture) {
+      textures.forEach((item) => gl.deleteTexture(item));
+      gl.deleteProgram(program);
+      return null;
+    }
+    textures.push(texture);
+    gl.activeTexture(gl.TEXTURE0 + i);
     gl.bindTexture(gl.TEXTURE_2D, texture);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  }
+  const result = {
+    gl, program, textures,
+    progress: gl.getUniformLocation(program, "progress"),
+    velocity: gl.getUniformLocation(program, "velocity"),
+    pointerY: gl.getUniformLocation(program, "pointerY"),
+    side: gl.getUniformLocation(program, "side"),
+  };
+  programs.set(canvas, result);
+  return result;
+}
+
+export function createLiquidRenderer(canvas: HTMLCanvasElement, oldScene: HTMLCanvasElement, newScene: HTMLCanvasElement, direction: "left" | "right", pointerY: number) {
+  const state = prepareProgram(canvas);
+  if (!state) return null;
+  const { gl, program, textures, progress, velocity } = state;
+  gl.useProgram(program);
+  [oldScene, newScene].forEach((scene, index) => {
+    gl.activeTexture(gl.TEXTURE0 + index);
+    gl.bindTexture(gl.TEXTURE_2D, textures[index]);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, scene);
     gl.uniform1i(gl.getUniformLocation(program, index === 0 ? "oldPage" : "newPage"), index);
-    return texture;
   });
-  const progress = gl.getUniformLocation(program, "progress");
-  const velocity = gl.getUniformLocation(program, "velocity");
-  gl.uniform1f(gl.getUniformLocation(program, "pointerY"), pointerY);
-  gl.uniform1f(gl.getUniformLocation(program, "side"), direction === "right" ? 1 : -1);
+  gl.uniform1f(state.pointerY, pointerY);
+  gl.uniform1f(state.side, direction === "right" ? 1 : -1);
   gl.viewport(0, 0, canvas.width, canvas.height);
   return {
     draw(value: number, speed = 0) {
@@ -104,9 +147,7 @@ export function createLiquidRenderer(canvas: HTMLCanvasElement, oldScene: HTMLCa
       gl.uniform1f(velocity, speed);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     },
-    dispose() {
-      textures.forEach((texture) => gl.deleteTexture(texture));
-      gl.deleteProgram(program);
-    },
+    // The program and textures are reused on the next transition.
+    dispose() {},
   };
 }

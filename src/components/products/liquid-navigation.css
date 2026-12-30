@@ -23,6 +23,36 @@
   pointer-events: none;
 }
 
+.product-liquid-loading {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 40;
+  height: 2px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.product-liquid-loading::after {
+  content: "";
+  display: block;
+  width: 30%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--crest-navy), var(--crest-sky));
+  animation: product-liquid-loading 900ms ease-in-out infinite;
+}
+
+@keyframes product-liquid-loading {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(335%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .product-liquid-loading::after {
+    animation: none;
+    width: 100%;
+  }
+}
+
 .product-liquid-content {
   position: absolute;
   inset: 0;
