@@ -19,6 +19,7 @@ import { FeaturedProductsScene } from "./featured-products-scene";
 import { pageStrings } from "../../content/strings/pages";
 import { LandingCta } from "./landing-cta";
 import { LandingAbout } from "./landing-about";
+import { SupplierStrip } from "./supplier-strip";
 
 type Props = {
   locale: "ar" | "en";
@@ -79,6 +80,8 @@ export function HomePage({ locale, strings }: Props) {
         />
 
         <LandingAbout locale={locale} copy={strings.about} />
+
+        <SupplierStrip locale={locale} />
 
         <section className="categories-section section-pad" id="categories" aria-labelledby="categories-title">
           <div className="page-gutter">

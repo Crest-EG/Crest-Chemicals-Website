@@ -7,6 +7,7 @@ import type { LandingStrings } from "../../content/strings/types";
 import { products } from "../../content/products";
 import { localePath } from "../lib/routes";
 import { siteConfig } from "../../site.config";
+import { FoldSend, type FoldSendHandle } from "./fold-send";
 
 type Props = {
   locale: "ar" | "en";
@@ -23,14 +24,14 @@ export function QuoteForm({
 }: Props) {
   const [selectedProductId, setSelectedProductId] = useState(initialProduct?.id ?? "");
   const [notice, setNotice] = useState("");
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const submitting = useRef(false);
+  const whatsappButton = useRef<FoldSendHandle>(null);
+  const emailButton = useRef<FoldSendHandle>(null);
   const selectedProduct = products.find((product) => product.id === selectedProductId);
   const variants = selectedProduct?.variants ?? [];
 
   function submitQuote(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (submitting.current) return;
+    if (whatsappButton.current?.isBusy() || emailButton.current?.isBusy()) return;
 
     const form = event.currentTarget;
     const nativeEvent = event.nativeEvent;
@@ -54,8 +55,6 @@ export function QuoteForm({
       return;
     }
 
-    submitting.current = true;
-    setIsSubmitting(true);
     setNotice("");
     const sourceUrl = window.location.href;
     const productName = selectedProduct?.name[locale] ?? "";
@@ -108,10 +107,9 @@ export function QuoteForm({
       });
     }
 
+    (channel === "whatsapp" ? whatsappButton : emailButton).current?.play();
     form.reset();
     setSelectedProductId(initialProduct?.id ?? "");
-    submitting.current = false;
-    setIsSubmitting(false);
   }
 
   return (
@@ -173,22 +171,18 @@ export function QuoteForm({
       </label>
       {notice && <p className="form-notice" role="alert">{notice}</p>}
       <div className="form-submit-actions">
-        <button
-          className="button button-primary form-submit"
-          type="submit"
+        <FoldSend
+          ref={whatsappButton}
           value="whatsapp"
-          disabled={isSubmitting}
-        >
-          {strings.whatsapp}
-        </button>
-        <button
-          className="button button-outline form-submit"
-          type="submit"
+          label={strings.whatsapp}
+          successLabel={locale === "ar" ? "تم التجهيز" : "Ready"}
+        />
+        <FoldSend
+          ref={emailButton}
           value="email"
-          disabled={isSubmitting}
-        >
-          {strings.emailChannel}
-        </button>
+          label={strings.emailChannel}
+          successLabel={locale === "ar" ? "تم التجهيز" : "Ready"}
+        />
       </div>
       <p className="form-consent">
         {strings.consentBeforeLink}{" "}

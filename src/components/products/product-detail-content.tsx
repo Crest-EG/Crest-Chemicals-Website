@@ -6,6 +6,8 @@ import type { LandingStrings } from "../../../content/strings/types";
 import type { ProductStrings } from "../../../content/strings/products";
 import { localePath, productPath } from "../../lib/routes";
 import { ProductPackshot } from "./product-packshot";
+import { MagneticArrow } from "./magnetic-arrow";
+import { LiquidProductLink } from "./liquid-navigation";
 
 type ProductCard = {
   product: Product;
@@ -240,9 +242,35 @@ export function ProductDetailContent({
   const subtypeLabel = subtype ? copy.catalog.subtypes[subtype] : undefined;
   const relatedById = new Map(related.map(({ product: item, image: src }) => [item.id, src]));
   const relatedProducts = getRelatedProducts(product, allProducts);
+  const orderedProducts = [...allProducts].sort((a, b) => a.order - b.order);
+  const productIndex = orderedProducts.findIndex((item) => item.id === product.id);
+  const previousProduct = orderedProducts[productIndex - 1];
+  const nextProduct = orderedProducts[productIndex + 1];
 
   return (
     <>
+    <nav className="product-edge-navigation" aria-label={locale === "ar" ? "التنقل بين المنتجات" : "Product navigation"}>
+      {previousProduct && (
+        <LiquidProductLink
+          className="product-edge-link product-edge-previous"
+          href={productPath(locale, previousProduct.id)}
+          label={`${copy.catalog.previous}: ${previousProduct.name[locale]}`}
+          direction={locale === "ar" ? "right" : "left"}
+        >
+          <MagneticArrow direction={locale === "ar" ? "right" : "left"} />
+        </LiquidProductLink>
+      )}
+      {nextProduct && (
+        <LiquidProductLink
+          className="product-edge-link product-edge-next"
+          href={productPath(locale, nextProduct.id)}
+          label={`${copy.catalog.next}: ${nextProduct.name[locale]}`}
+          direction={locale === "ar" ? "left" : "right"}
+        >
+          <MagneticArrow direction={locale === "ar" ? "left" : "right"} />
+        </LiquidProductLink>
+      )}
+    </nav>
     <article className="product-detail-content">
       <div className="product-detail-image">
         <ProductPackshot src={image} name={product.name[locale]} priority />

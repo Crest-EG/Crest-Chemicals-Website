@@ -171,31 +171,33 @@ export function AboutPage({
                   alt={locale === "ar" ? "توافر المنتجات الزراعية" : "Agricultural product availability"}
                   width={1600}
                   height={1067}
-                  className="about-story-image"
+                  className="about-story-image-last"
                 />
               </article>
             </AnimatedContent>
           </section>
 
-          {suppliers.length > 0 && (
-            <section className="supplier-section" aria-labelledby="supplier-heading">
-              <h2 id="supplier-heading">{copy.suppliersTitle}</h2>
-              <div className="supplier-grid">
-                {suppliers.map((supplier) => (
-                  <article className="supplier-item" key={supplier.id}>
+          <section className="supplier-section" aria-labelledby="supplier-heading">
+            <div className="supplier-section-heading">
+              <span className="eyebrow">{locale === "ar" ? "OUR SUPPLIERS" : "Global sourcing"}</span>
+              <h2 id="supplier-heading">{locale === "ar" ? "وكالات حول العالم" : "Our suppliers"}</h2>
+            </div>
+            <div className="supplier-grid" dir={locale === "ar" ? "rtl" : "ltr"}>
+              {suppliers.map((supplier) => (
+                <article className="supplier-item" key={supplier.id}>
+                  <div className="supplier-logo">
                     <Image
                       src={supplier.logo}
                       alt={supplier.name[locale]}
-                      width={220}
-                      height={72}
+                      fill
+                      sizes="(max-width: 600px) 35vw, (max-width: 1000px) 22vw, 160px"
                     />
-                    <h3>{supplier.name[locale]}</h3>
-                    <p>{supplier.country[locale]}</p>
-                  </article>
-                ))}
-              </div>
-            </section>
-          )}
+                  </div>
+                  <p>{supplier.country[locale]}</p>
+                </article>
+              ))}
+            </div>
+          </section>
         </div>
       </PageFrame>
     </>

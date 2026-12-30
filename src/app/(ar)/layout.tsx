@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
-import "../globals.css";
+import "../site.css";
 import { siteConfig } from "../../../site.config";
 import { GlobalStructuredData } from "@/components/structured-data";
 import { RouteScrollReset } from "@/components/route-scroll-reset";
+import { LiquidNavigationProvider } from "@/components/products/liquid-navigation";
 
 const arabic = localFont({
   src: "../../../public/fonts/Montserrat-Arabic-Regular.woff2",
@@ -37,7 +38,7 @@ export default function ArabicLayout({ children }: Readonly<{ children: React.Re
       <body id="top">
         <RouteScrollReset />
         <GlobalStructuredData locale="ar" />
-        {children}
+        <LiquidNavigationProvider>{children}</LiquidNavigationProvider>
       </body>
     </html>
   );
