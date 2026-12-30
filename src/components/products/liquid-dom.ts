@@ -1,6 +1,5 @@
 import { captureProductScene } from "./liquid-scene";
 import { createLiquidRenderer, warmLiquidRenderer } from "./liquid-renderer";
-import { liquidTrace, traceError } from "./liquid-trace";
 
 type Direction = "left" | "right";
 let sharedCanvas: HTMLCanvasElement | null = null;
@@ -9,7 +8,6 @@ function getLiquidCanvas() {
   if (!sharedCanvas) {
     const canvas = document.createElement("canvas");
     canvas.addEventListener("webglcontextlost", () => {
-      liquidTrace("webgl.context-lost");
       if (sharedCanvas === canvas) sharedCanvas = null;
     }, { once: true });
     sharedCanvas = canvas;
@@ -113,9 +111,9 @@ export function holdProductPage() {
   return { remove: () => old.scene.remove() };
 }
 
-export async function revealProductPage(direction: Direction, pointerY: number, oldScene: HTMLCanvasElement | null, main: HTMLElement): Promise<"webgl" | "dom" | "unavailable"> {
+export async function revealProductPage(direction: Direction, pointerY: number, oldScene: HTMLCanvasElement | null, main: HTMLElement): Promise<void> {
   const next = cloneScene(main);
-  if (!next) return "unavailable";
+  if (!next) return;
   next.scene.classList.add("product-liquid-next");
   next.scene.style.visibility = "hidden";
   mountScene(next);
@@ -125,20 +123,16 @@ export async function revealProductPage(direction: Direction, pointerY: number, 
   canvas.setAttribute("aria-hidden", "true");
   let renderer: ReturnType<typeof createLiquidRenderer> = null;
   try {
-    const captureStart = performance.now();
     const newScene = oldScene ? captureProductScene(main) : null;
-    liquidTrace("scene.new", { captured: !!newScene, elapsedMs: Math.round(performance.now() - captureStart) });
     if (oldScene && newScene && oldScene.width === newScene.width && oldScene.height === newScene.height) {
       if (canvas.width !== newScene.width) canvas.width = newScene.width;
       if (canvas.height !== newScene.height) canvas.height = newScene.height;
       try {
         renderer = createLiquidRenderer(canvas, oldScene, newScene, direction, pointerY);
-      } catch (error) {
-        liquidTrace("webgl.setup-error", { error: traceError(error) });
+      } catch {
         renderer = null;
       }
     }
-    liquidTrace("animation.start", { renderer: renderer ? "webgl" : "dom", sameSize: !!oldScene && !!newScene && oldScene.width === newScene.width && oldScene.height === newScene.height });
     if (renderer) document.body.append(canvas);
 
     const width = window.innerWidth;
@@ -176,14 +170,8 @@ export async function revealProductPage(direction: Direction, pointerY: number, 
     next.scene.style.visibility = "visible";
     await new Promise<void>((resolve, reject) => {
       let start: number | undefined;
-      let previous: number | undefined;
-      let frames = 0;
-      let longestFrame = 0;
       const tick = (now: number) => {
         start ??= now;
-        if (previous !== undefined) longestFrame = Math.max(longestFrame, now - previous);
-        previous = now;
-        frames++;
         const t = Math.min(1, (now - start) / 650);
         try {
           render(t * t * (3 - 2 * t), t);
@@ -192,14 +180,10 @@ export async function revealProductPage(direction: Direction, pointerY: number, 
           return;
         }
         if (t < 1) requestAnimationFrame(tick);
-        else {
-          liquidTrace("animation.frames", { frames, longestFrameMs: Math.round(longestFrame), durationMs: Math.round(now - start) });
-          resolve();
-        }
+        else resolve();
       };
       requestAnimationFrame(tick);
     });
-    return renderer ? "webgl" : "dom";
   } finally {
     renderer?.dispose();
     canvas.remove();

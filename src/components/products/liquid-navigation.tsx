@@ -5,8 +5,6 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { holdProductPage, preloadLiquidRenderer, revealProductPage } from "./liquid-dom";
 import { captureProductScene } from "./liquid-scene";
-import { LiquidTracePanel } from "./liquid-trace-panel";
-import { liquidTrace, traceError } from "./liquid-trace";
 import "./liquid-navigation.css";
 
 type Direction = "left" | "right";
@@ -16,20 +14,14 @@ const warmedImages = new Map<string, HTMLImageElement>();
 
 function warmImage(src: string) {
   if (warmedImages.has(src)) return;
-  const started = performance.now();
-  liquidTrace("image.preload-start", { src });
   const image = new Image();
   image.decoding = "async";
   image.src = src;
   warmedImages.set(src, image);
   if (warmedImages.size > 8) warmedImages.delete(warmedImages.keys().next().value!);
-  void image.decode().then(
-    () => liquidTrace("image.preload-ready", { src, elapsedMs: Math.round(performance.now() - started) }),
-    (error: unknown) => {
-      liquidTrace("image.preload-failed", { src, error: traceError(error) });
-      if (warmedImages.get(src) === image) warmedImages.delete(src);
-    },
-  );
+  void image.decode().catch(() => {
+    if (warmedImages.get(src) === image) warmedImages.delete(src);
+  });
 }
 
 function waitForProduct(id: string, signal: AbortSignal): Promise<HTMLElement | null> {
@@ -68,14 +60,12 @@ function navigateToProduct(href: string, router: ReturnType<typeof useRouter>) {
   if (main && current && next && target.origin === window.location.origin && current[1] === next[1]) {
     try {
       window.history.pushState(null, "", href);
-      liquidTrace("navigation.local-history");
       return;
-    } catch (error) {
-      liquidTrace("navigation.history-error", { error: traceError(error) });
+    } catch {
+      // Fall back to the Next router if history cannot be updated.
     }
   }
   router.push(href, { scroll: false });
-  liquidTrace("navigation.next-router");
 }
 
 export function LiquidNavigationProvider({ children }: { children: ReactNode }) {
@@ -85,13 +75,7 @@ export function LiquidNavigationProvider({ children }: { children: ReactNode }) 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const warm = () => {
-      const started = performance.now();
-      try {
-        preloadLiquidRenderer();
-        liquidTrace("webgl.warm-finished", { elapsedMs: Math.round(performance.now() - started) });
-      } catch (error) {
-        liquidTrace("webgl.warm-error", { error: traceError(error) });
-      }
+      try { preloadLiquidRenderer(); } catch { /* WebGL may be unavailable. */ }
     };
     if (typeof window.requestIdleCallback === "function") {
       const id = window.requestIdleCallback(warm, { timeout: 2000 });
@@ -104,7 +88,6 @@ export function LiquidNavigationProvider({ children }: { children: ReactNode }) 
   const navigate = useCallback<Navigate>((href, direction, pointerY, scrollToTop) => {
     if (transitioning.current) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      liquidTrace("navigation.reduced-motion");
       navigateToProduct(href, router);
       if (scrollToTop) window.scrollTo({ top: 0, behavior: "instant" });
       return;
@@ -118,11 +101,8 @@ export function LiquidNavigationProvider({ children }: { children: ReactNode }) 
       window.addEventListener("popstate", cancel, { once: true });
       const loading: { element: HTMLDivElement | null } = { element: null };
       let loadingTimer: number | undefined;
-      const started = performance.now();
       try {
-        liquidTrace("navigation.start", { target: new URL(href, location.href).pathname, direction });
         const oldScene = captureProductScene();
-        liquidTrace("scene.old", { captured: !!oldScene, elapsedMs: Math.round(performance.now() - started) });
         held = holdProductPage();
         const parts = new URL(href, window.location.href).pathname.split("/").filter(Boolean);
         const productId = parts[parts.length - 1];
@@ -136,26 +116,21 @@ export function LiquidNavigationProvider({ children }: { children: ReactNode }) 
           document.body.append(loading.element);
         }, 250);
         const main = await waitForProduct(productId, controller.signal);
-        liquidTrace("navigation.route", { committed: !!main, aborted: controller.signal.aborted, elapsedMs: Math.round(performance.now() - started) });
         window.clearTimeout(loadingTimer);
         loading.element?.remove();
         // Next owns navigation. A slow response must never force a full reload.
         if (!main) return;
         const image = main.querySelector<HTMLImageElement>(".product-detail-image img");
         if (image) {
-          const decoding = performance.now();
           const outcome = await Promise.race([
             image.decode().then(() => "decoded", () => "failed"),
             new Promise<string>((resolve) => window.setTimeout(() => resolve("timeout"), 8000)),
           ]);
-          liquidTrace("image.decode", { outcome, elapsedMs: Math.round(performance.now() - decoding), complete: image.complete, width: image.naturalWidth });
           if (outcome !== "decoded" || controller.signal.aborted) return;
         }
         if (!held) return;
-        const result = await revealProductPage(direction, pointerY, oldScene, main);
-        liquidTrace("navigation.finished", { renderer: result ?? "unavailable", elapsedMs: Math.round(performance.now() - started) });
-      } catch (error) {
-        liquidTrace("navigation.error", { error: traceError(error), pushed });
+        await revealProductPage(direction, pointerY, oldScene, main);
+      } catch {
         // Animation failures should not interrupt the route transition.
       } finally {
         window.removeEventListener("popstate", cancel);
@@ -171,7 +146,6 @@ export function LiquidNavigationProvider({ children }: { children: ReactNode }) 
   return (
     <NavigationContext.Provider value={navigate}>
       {children}
-      <LiquidTracePanel />
     </NavigationContext.Provider>
   );
 }

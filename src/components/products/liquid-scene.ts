@@ -1,5 +1,3 @@
-import { liquidTrace, traceError } from "./liquid-trace";
-
 // Paint only the visible part of the page. No network requests or SVG decoding
 // are needed to prepare the small WebGL distortion band.
 export function captureProductScene(main = document.querySelector<HTMLElement>("main#main-content.product-detail-page")): HTMLCanvasElement | null {
@@ -118,8 +116,7 @@ export function captureProductScene(main = document.querySelector<HTMLElement>("
   try {
     paint(main, 1);
     return canvas;
-  } catch (error) {
-    liquidTrace("scene.capture-error", { error: traceError(error) });
+  } catch {
     return null;
   } finally {
     range.detach();
