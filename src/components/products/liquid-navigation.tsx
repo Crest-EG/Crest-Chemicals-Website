@@ -10,7 +10,7 @@ import { liquidTrace, traceError } from "./liquid-trace";
 import "./liquid-navigation.css";
 
 type Direction = "left" | "right";
-type Navigate = (href: string, direction: Direction, pointerY: number) => void;
+type Navigate = (href: string, direction: Direction, pointerY: number, scrollToTop?: boolean) => void;
 const NavigationContext = createContext<Navigate | null>(null);
 const warmedImages = new Map<string, HTMLImageElement>();
 
@@ -60,6 +60,24 @@ function waitForProduct(id: string, signal: AbortSignal): Promise<HTMLElement | 
   });
 }
 
+function navigateToProduct(href: string, router: ReturnType<typeof useRouter>) {
+  const main = document.querySelector<HTMLElement>("main[data-liquid-local]");
+  const current = window.location.pathname.match(/^(\/(?:en\/)?products\/)[^/]+\/?$/);
+  const target = new URL(href, window.location.href);
+  const next = target.pathname.match(/^(\/(?:en\/)?products\/)[^/]+\/?$/);
+  if (main && current && next && target.origin === window.location.origin && current[1] === next[1]) {
+    try {
+      window.history.pushState(null, "", href);
+      liquidTrace("navigation.local-history");
+      return;
+    } catch (error) {
+      liquidTrace("navigation.history-error", { error: traceError(error) });
+    }
+  }
+  router.push(href, { scroll: false });
+  liquidTrace("navigation.next-router");
+}
+
 export function LiquidNavigationProvider({ children }: { children: ReactNode }) {
   const router = useRouter();
   const transitioning = useRef(false);
@@ -83,11 +101,12 @@ export function LiquidNavigationProvider({ children }: { children: ReactNode }) 
     return () => window.clearTimeout(id);
   }, []);
 
-  const navigate = useCallback<Navigate>((href, direction, pointerY) => {
+  const navigate = useCallback<Navigate>((href, direction, pointerY, scrollToTop) => {
     if (transitioning.current) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       liquidTrace("navigation.reduced-motion");
-      router.push(href);
+      navigateToProduct(href, router);
+      if (scrollToTop) window.scrollTo({ top: 0, behavior: "instant" });
       return;
     }
     transitioning.current = true;
@@ -107,8 +126,9 @@ export function LiquidNavigationProvider({ children }: { children: ReactNode }) 
         held = holdProductPage();
         const parts = new URL(href, window.location.href).pathname.split("/").filter(Boolean);
         const productId = parts[parts.length - 1];
-        router.push(href, { scroll: false });
+        navigateToProduct(href, router);
         pushed = true;
+        if (scrollToTop) window.scrollTo({ top: 0, behavior: "instant" });
         loadingTimer = window.setTimeout(() => {
           loading.element = document.createElement("div");
           loading.element.className = "product-liquid-loading";
@@ -143,7 +163,7 @@ export function LiquidNavigationProvider({ children }: { children: ReactNode }) 
         loading.element?.remove();
         held?.remove();
         transitioning.current = false;
-        if (!pushed) router.push(href);
+        if (!pushed) navigateToProduct(href, router);
       }
     })();
   }, [router]);
@@ -157,7 +177,7 @@ export function LiquidNavigationProvider({ children }: { children: ReactNode }) 
 }
 
 export function LiquidProductLink({
-  href, imageSrc, direction, className, label, children,
+  href, imageSrc, direction, className, label, children, warmOnMount = true, scrollToTop = false,
 }: {
   href: string;
   imageSrc: string;
@@ -165,24 +185,26 @@ export function LiquidProductLink({
   className: string;
   label: string;
   children: ReactNode;
+  warmOnMount?: boolean;
+  scrollToTop?: boolean;
 }) {
   const navigate = useContext(NavigationContext);
   useEffect(() => {
-    warmImage(imageSrc);
-  }, [imageSrc]);
+    if (warmOnMount) warmImage(imageSrc);
+  }, [imageSrc, warmOnMount]);
   return (
     <Link
       href={href}
       className={className}
       aria-label={label}
-      prefetch
+      prefetch={false}
       onPointerEnter={() => warmImage(imageSrc)}
       onFocus={() => warmImage(imageSrc)}
       onClick={(event) => {
         if (!navigate || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
         warmImage(imageSrc);
-        navigate(href, direction, event.detail ? Math.max(0, Math.min(1, event.clientY / window.innerHeight)) : 0.5);
+        navigate(href, direction, event.detail ? Math.max(0, Math.min(1, event.clientY / window.innerHeight)) : 0.5, scrollToTop);
       }}
     >
       {children}

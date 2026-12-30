@@ -48,7 +48,10 @@ export function RouteScrollReset() {
 
   useLayoutEffect(() => {
     if (previousPathname.current === pathname) return;
+    const productDetailPath = /^(?:\/en)?\/products\/[^/]+\/?$/;
+    const previous = previousPathname.current;
     previousPathname.current = pathname;
+    if (previous && pathname && productDetailPath.test(previous) && productDetailPath.test(pathname)) return;
     if (window.location.hash) return;
 
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });
